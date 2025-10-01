@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect fill="#FE8600" width="512" height="512" rx="96"/>
+  <text x="256" y="280" font-family="Arial, sans-serif" font-size="150" font-weight="bold" fill="white" text-anchor="middle">TCCD</text>
+  <text x="256" y="380" font-family="Arial, sans-serif" font-size="64" fill="white" text-anchor="middle" opacity="0.95">QUIZ</text>
+  <circle cx="256" cy="120" r="80" fill="none" stroke="white" stroke-width="12" opacity="0.3"/>
+  <path d="M 256 60 L 256 120" stroke="white" stroke-width="12" stroke-linecap="round" opacity="0.5"/>
+  <path d="M 256 120 L 280 140" stroke="white" stroke-width="12" stroke-linecap="round" opacity="0.5"/>
+</svg>

@@ -1,0 +1,23 @@
+import { Navbar, Container, Nav } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
+
+export function Navigation() {
+  return (
+    <Navbar bg="primary" variant="dark" expand="lg" className="mb-4">
+      <Container>
+        <Navbar.Brand as={Link} to="/">
+          <strong>TCCD Quiz Trainer</strong>
+        </Navbar.Brand>
+        <Navbar.Toggle aria-controls="basic-navbar-nav" />
+        <Navbar.Collapse id="basic-navbar-nav">
+          <Nav className="ms-auto">
+            <Nav.Link as={Link} to="/">Home</Nav.Link>
+            <Nav.Link as={Link} to="/quiz/new">Neues Quiz</Nav.Link>
+            <Nav.Link as={Link} to="/stats">Statistiken</Nav.Link>
+            <Nav.Link as={Link} to="/questions">Fragen verwalten</Nav.Link>
+          </Nav>
+        </Navbar.Collapse>
+      </Container>
+    </Navbar>
+  );
+}

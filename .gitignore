@@ -1,0 +1,30 @@
+# dependencies
+node_modules
+
+# logs
+*.log
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+dist
+dist-ssr
+
+# Generated files
+src/version.ts
+
+# Local env files
+.env.local
+.env.*.local
