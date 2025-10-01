@@ -254,8 +254,17 @@ export function QuizPage() {
         <Col md={10} lg={8}>
           <Card className="shadow">
             <Card.Header className="bg-light">
-              <Badge bg="info" className="me-2">{currentQuestion.category}</Badge>
-              <Badge bg="secondary">{currentQuestion.difficulty}</Badge>
+              <div className="d-flex justify-content-between align-items-center">
+                <div>
+                  <Badge bg="info" className="me-2">{currentQuestion.category}</Badge>
+                  <Badge bg="secondary">{currentQuestion.difficulty}</Badge>
+                </div>
+                {currentQuestion.pdfPage && (
+                  <small className="text-muted" title="TCCD Study Guide Seitenzahl">
+                    📖 PDF S. {currentQuestion.pdfPage}
+                  </small>
+                )}
+              </div>
             </Card.Header>
             <Card.Body>
               <Card.Title className="h5 mb-4" style={{ whiteSpace: 'pre-line' }}>
@@ -317,6 +326,13 @@ export function QuizPage() {
                   <p className="mb-0" style={{ whiteSpace: 'pre-line' }}>
                     {currentQuestion.explanation}
                   </p>
+                  {currentQuestion.pdfPage && (
+                    <div className="mt-3 pt-3 border-top">
+                      <small className="text-muted">
+                        📖 Mehr Details im TCCD Study Guide auf Seite {currentQuestion.pdfPage}
+                      </small>
+                    </div>
+                  )}
                 </Alert>
               )}
 

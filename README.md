@@ -13,6 +13,7 @@ Interaktiver Quiz-Trainer für die **TYPO3 CMS Certified Developer (TCCD)** Zert
 - 🎯 **Erfolgsrate-basiert**: Fragen mit niedriger Erfolgsrate (< 30%) werden 4x häufiger gezeigt
 - 📈 **Lernfortschritt-Tracking**: Detaillierte Statistiken zu jedem Themenbereich
 - 📚 **Historie**: Alle Quiz-Sessions werden gespeichert und ausgewertet
+- 📖 **PDF-Referenzen**: Jede Frage zeigt die Seitenzahl aus dem TCCD Study Guide
 
 ### Flexible Konfiguration
 - 🔧 **Schwierigkeitsgrade**: Einfach, Mittel, Schwer, Gemischt
@@ -33,31 +34,63 @@ Interaktiver Quiz-Trainer für die **TYPO3 CMS Certified Developer (TCCD)** Zert
 
 ## 📚 Inhalt
 
-Die App enthält aktuell **15 Beispiel-Fragen** aus folgenden Kategorien:
+Die App enthält aktuell **113 Prüfungsfragen** aus folgenden Kategorien:
 
 ### Kategorien
-1. **Programming Basics** (2 Fragen)
+1. **Programming Basics** (10 Fragen)
+   - PHP Basics: Namespaces, Type Declarations, Data Types
+   - Coding Standards: TYPO3 CGL, PSR-12
    - Semantic Versioning
-   - PHP Coding Standards (PSR-12)
 
-2. **General TYPO3 Knowledge** (3 Fragen)
-   - Terminologie (TCA, DBAL, CRUD)
+2. **Version Control & Package Management** (14 Fragen)
+   - Git: init, log, commit, push, pull, merge conflicts
+   - Composer: require, install, update, dependencies, autoloading
 
-3. **Version Control** (1 Frage)
-   - Git Basics
+3. **General TYPO3 Knowledge** (12 Fragen)
+   - Terminologie: DBAL, TCA, CRUD, FAL, MVC, TCE
+   - Deprecation Policy
+   - Extension Scanner
+   - Application Context
 
-4. **TYPO3 Core Architecture** (1 Frage)
+4. **TYPO3 Core Architecture & APIs** (14 Fragen)
+   - Extensions, Plugins, Modules
+   - Extension Files: ext_emconf, ext_localconf, ext_tables
+   - Registry API
    - Flash Messages
+   - Annotations: @internal, @deprecated
+   - Middleware
 
-5. **Building TYPO3 Extensions** (2 Fragen)
-   - Extbase Controller
-   - Controller Actions
+5. **Extension Software Architecture** (14 Fragen)
+   - Extension States
+   - TCA (Table Configuration Array)
+   - File Structure & Conventions
+   - Caching Framework
+   - Upgrade Wizards
 
-6. **Templating and Outputs** (6 Fragen)
-   - Fluid Basics
-   - ViewHelpers
+6. **Building TYPO3 Extensions** (24 Fragen)
+   - Extbase MVC: Controllers, Models, Repositories
+   - Domain-Driven Design
+   - Object Persistence
+   - DataHandler (TYPO3 Core Engine)
+   - FlexForms & T3DataStructure
+   - Hooks and Events
+
+7. **Templating and Outputs** (15 Fragen)
+   - Fluid Basics: Layouts, Templates, Partials
+   - ViewHelpers: Built-in & Custom
    - Inline Notation
-   - ViewHelper Development
+   - Namespace Imports
+
+8. **Security** (8 Fragen)
+   - TYPO3 Security Team
+   - Security Advisories
+   - Vulnerabilities: SQL Injection, XSS
+   - Password Hashing
+   - OWASP Guidelines
+
+9. **TypoScript** (2 Fragen)
+   - Configuration
+   - FlexForm Integration
 
 Alle Fragen basieren auf dem **TCCD Study Guide (3rd Edition)** von Michael Schams.
 
@@ -92,21 +125,31 @@ Alle Fragen basieren auf dem **TCCD Study Guide (3rd Edition)** von Michael Scha
    ```
    App läuft auf der DDEV-URL
 
-### Build-Varianten
+### Build-Varianten & Versionierung
 
 ```bash
-# Normaler Build (erhöht Version automatisch)
-ddev npm run build
+# Normaler Build (erhöht Patch-Version automatisch)
+ddev npm run build                # 2.0.3 → 2.0.4
 
-# Build ohne Version-Erhöhung (für Testing)
+# Build ohne Version-Erhöhung
 ddev npm run build:no-bump
+
+# Nur Version erhöhen (ohne Build)
+ddev npm run bump                 # Patch: 2.0.3 → 2.0.4
+ddev npm run bump:patch           # Patch: 2.0.3 → 2.0.4
+ddev npm run bump:minor           # Minor: 2.0.3 → 2.1.0
+ddev npm run bump:major           # Major: 2.0.3 → 3.0.0
+
+# Spezifische Version setzen
+ddev npm run bump 2.5.0           # Setzt auf 2.5.0
+ddev npm run bump 3.0.0-beta.1    # Pre-Release
 ```
 
 ## 🎓 Verwendung
 
 ### Erster Start
 1. App öffnen im Browser
-2. Datenbank wird automatisch initialisiert (15 Fragen)
+2. Datenbank wird automatisch initialisiert (113 Fragen)
 3. "Neues Quiz" starten und loslegen!
 
 ### Quiz-Konfiguration
@@ -121,6 +164,7 @@ ddev npm run build:no-bump
 - 🎯 Wechsle zum **Prüfungsmodus** wenn du dich sicher fühlst
 - ⏱️ Die echte TCCD-Prüfung: **75 Fragen** in **90 Minuten**
 - ✅ Zum Bestehen sind **mindestens 70%** erforderlich
+- 📖 Nutze die **PDF-Seitenzahlen** zum Nachschlagen im Study Guide
 
 ## 🏗️ Projektstruktur
 
@@ -138,7 +182,20 @@ TCCD/
 │   │   └── QuestionsPage.tsx
 │   ├── db/                 # Datenbank-Layer
 │   │   ├── database.ts     # Dexie Schema
-│   │   └── questions.ts    # Fragen-Daten
+│   │   ├── questions.ts    # Zentrale Fragen-Datei
+│   │   └── questions/      # Kategorie-spezifische Fragen
+│   │       ├── 01-programming-basics.ts
+│   │       ├── 02-version-control.ts
+│   │       ├── 03-general-typo3-knowledge.ts
+│   │       ├── 04-typo3-core-architecture.ts
+│   │       ├── 05-extension-architecture.ts
+│   │       ├── 06-building-extensions.ts
+│   │       ├── 07-templating-outputs.ts
+│   │       ├── 08-security.ts
+│   │       ├── 09-typoscript.ts
+│   │       ├── README.md
+│   │       ├── PDF_PAGE_MAPPING.md
+│   │       └── PDF_PAGES_README.md
 │   ├── utils/              # Utility-Funktionen
 │   │   └── quizLogic.ts    # Quiz-Logik & Algorithmen
 │   ├── hooks/              # Custom React Hooks
@@ -152,7 +209,8 @@ TCCD/
 │   ├── pwa-512x512.svg     # PWA Icon
 │   └── favicon.svg         # Favicon
 ├── scripts/                # Build-Scripts
-│   └── bump-version.js     # Automatisches Version-Bump
+│   ├── bump-version.js     # Automatisches Version-Bump
+│   └── README.md           # Bump-Script Dokumentation
 ├── dist/                   # Build Output (docroot)
 ├── package.json            # Dependencies
 ├── vite.config.ts          # Vite + PWA Config
@@ -193,20 +251,24 @@ Das System passt die Häufigkeit der Fragen automatisch an:
 
 ## 🔄 Versionierung
 
-Die App verwendet automatisches Semantic Versioning:
-- **Major.Minor.Patch** (z.B. 1.0.5)
-- Bei jedem Build wird die **Patch-Version automatisch erhöht**
-- Major und Minor müssen manuell in `package.json` angepasst werden
-- Version wird im Footer angezeigt
+Die App verwendet automatisches Semantic Versioning mit erweiterten Optionen:
 
 ```bash
-# Beispiel
-1.0.0 → 1.0.1 → 1.0.2 → ... → 1.0.10 → 1.0.11
+# Automatisches Bump (Standard: Patch)
+npm run build                     # Erhöht Patch + Build
 
-# Manuelle Anpassung für Major/Minor
-# Bearbeite package.json: "version": "2.0.0"
-# Nächster Build: 2.0.0 → 2.0.1
+# Manuelles Bump
+npm run bump                      # Patch: 2.0.3 → 2.0.4
+npm run bump:patch                # Patch: 2.0.3 → 2.0.4
+npm run bump:minor                # Minor: 2.0.3 → 2.1.0
+npm run bump:major                # Major: 2.0.3 → 3.0.0
+
+# Spezifische Version setzen
+npm run bump 2.5.0                # Direkt auf 2.5.0
+npm run bump 3.0.0-beta.1         # Pre-Release Version
 ```
+
+Version wird im Footer der App angezeigt.
 
 ## 🎨 Anpassungen
 
@@ -223,7 +285,8 @@ Ersetze Dateien in `/public`:
 - `pwa-512x512.svg` - PWA Icon (groß)
 
 ### Weitere Fragen hinzufügen
-Bearbeite `src/db/questions.ts`:
+Bearbeite die entsprechende Kategorie-Datei in `src/db/questions/`:
+
 ```typescript
 {
   category: 'Kategorie Name',
@@ -235,7 +298,8 @@ Bearbeite `src/db/questions.ts`:
   ],
   correctAnswerIndices: [0],  // Indices der richtigen Antworten
   explanation: 'Erklärung zur Frage',
-  difficulty: 'easy' | 'medium' | 'hard'
+  difficulty: 'easy' | 'medium' | 'hard',
+  pdfPage: 123  // Optional: Seitenzahl im TCCD Study Guide
 }
 ```
 
@@ -282,6 +346,87 @@ ddev npm run build
 
 ## 📋 Release Notes
 
+### Version 2.1.0 - Vollständiger Fragen-Import mit PDF-Referenzen (01.10.2025)
+
+**🎉 Major Update - Produktionsreif für TCCD-Vorbereitung!**
+
+**Neue Features:**
+- ✨ **113 Prüfungsfragen** importiert (150% der echten Prüfung mit 75 Fragen!)
+- 📖 **PDF-Seitenzahlen** bei jeder Frage zum Nachschlagen im Study Guide
+- 🗂️ **Modulare Struktur**: Fragen in 9 Kategorie-Dateien organisiert
+- 📚 **Vollständige Syllabus-Abdeckung**: Alle TCCD-Themen enthalten
+- 🔧 **Erweitertes Versions-Management**: Spezifische Versionen setzen möglich
+
+**Fragen-Statistik:**
+- Programming Basics: 10 Fragen (9%)
+- Version Control: 14 Fragen (12%)
+- General TYPO3 Knowledge: 12 Fragen (11%)
+- TYPO3 Core Architecture: 14 Fragen (12%)
+- Extension Architecture: 14 Fragen (12%)
+- Building Extensions: 24 Fragen (21%)
+- Templating/Outputs: 15 Fragen (13%)
+- Security: 8 Fragen (7%)
+- TypoScript: 2 Fragen (2%)
+
+**Schwierigkeitsverteilung:**
+- 🟢 Easy: ~36 Fragen (32%)
+- 🟡 Medium: ~65 Fragen (58%)
+- 🔴 Hard: ~12 Fragen (10%)
+
+**Technische Verbesserungen:**
+- 📖 Jede Frage enthält Seitenzahl aus TCCD PDF Study Guide
+- 🎨 UI zeigt PDF-Referenz dezent im Card-Header
+- 📝 Zusätzliche Referenz in der Erklärung nach dem Feedback
+- 🗂️ Fragen in separate Kategorie-Dateien ausgelagert (Wartbarkeit++)
+- 📚 Ausführliche Dokumentation in `src/db/questions/README.md`
+- 🗺️ Vollständige Seitenzahlen-Zuordnung in `PDF_PAGE_MAPPING.md`
+
+**Version Bump Script Verbesserungen:**
+- ✅ Spezifische Versionen setzen: `npm run bump 2.5.0`
+- ✅ Bump-Typen: major, minor, patch
+- ✅ Validierung und Warnungen bei Downgrade
+- ✅ Hilfreiche Fehlermeldungen
+- ✅ Dokumentation in `scripts/README.md`
+
+**Neue npm-Befehle:**
+```bash
+npm run bump              # Patch bump
+npm run bump:major        # Major bump
+npm run bump:minor        # Minor bump
+npm run bump:patch        # Patch bump
+npm run bump 2.5.0        # Spezifische Version
+```
+
+**Datei-Struktur:**
+```
+src/db/questions/
+├── 01-programming-basics.ts        (10 Fragen)
+├── 02-version-control.ts          (14 Fragen)
+├── 03-general-typo3-knowledge.ts  (12 Fragen)
+├── 04-typo3-core-architecture.ts  (14 Fragen)
+├── 05-extension-architecture.ts   (14 Fragen)
+├── 06-building-extensions.ts      (24 Fragen)
+├── 07-templating-outputs.ts       (15 Fragen)
+├── 08-security.ts                 ( 8 Fragen)
+├── 09-typoscript.ts               ( 2 Fragen)
+├── README.md                      (Übersicht)
+├── PDF_PAGE_MAPPING.md            (Seitenzahlen-Zuordnung)
+└── PDF_PAGES_README.md            (Implementierungs-Guide)
+```
+
+**Breaking Changes:**
+- ⚠️ Database Schema erweitert (neues Feld `pdfPage?: number`)
+- ⚠️ Alte questions.ts Struktur durch modulare Struktur ersetzt
+- 💡 Empfehlung: Datenbank zurücksetzen für saubere Migration
+
+**Verbesserungen:**
+- Bessere Code-Organisation durch Kategorie-Dateien
+- Einfachere Wartung und Erweiterung
+- Vollständige Abdeckung aller TCCD-Syllabus-Themen
+- Professionelle Lern-Experience mit PDF-Referenzen
+
+---
+
 ### Version 1.1.1 - Erste MVP-Version (01.10.2025)
 
 **Neue Features:**
@@ -303,34 +448,11 @@ ddev npm run build
 - React Router v6 für Navigation
 - vite-plugin-pwa für Service Worker
 
-**Kategorien & Fragen:**
-- Programming Basics: 2 Fragen
-- General TYPO3 Knowledge: 3 Fragen
-- Version Control: 1 Frage
-- TYPO3 Core Architecture: 1 Frage
-- Building TYPO3 Extensions: 2 Fragen
-- Templating and Outputs: 6 Fragen
-
-**Bekannte Einschränkungen:**
-- Nur 15 Beispiel-Fragen (echte Prüfung hat 75)
-- Kein Timer im Prüfungsmodus
-- Keine Bild-Uploads für Fragen
-- Daten gehen bei Browser-Cache-Löschung verloren (lokal gespeichert)
-
-**Installation:**
-```bash
-ddev npm install
-ddev npm run build
-ddev start
-```
-
-Die App ist produktionsreif und sofort einsatzbereit!
-
 ---
 
 ## 🤝 Beitragen
 
-Weitere Fragen aus dem Study Guide können jederzeit hinzugefügt werden. Die Struktur ist darauf ausgelegt, leicht erweiterbar zu sein.
+Weitere Fragen aus dem Study Guide können jederzeit hinzugefügt werden. Die modulare Struktur ist darauf ausgelegt, leicht erweiterbar zu sein.
 
 ## 📄 Lizenz
 

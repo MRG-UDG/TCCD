@@ -8,6 +8,7 @@ export interface Question {
   correctAnswerIndices: number[];
   explanation: string;
   difficulty: 'easy' | 'medium' | 'hard';
+  pdfPage?: number; // Seitenzahl aus dem TCCD PDF Study Guide
 }
 
 export interface Answer {
