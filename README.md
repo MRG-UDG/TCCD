@@ -346,6 +346,102 @@ ddev npm run build
 
 ## 📋 Release Notes
 
+### Version 3.0.0 - UI/UX-Verbesserungen, PDF-Integration & Quiz-Fortsetzen (02.10.2025)
+
+**🎉 Major Update - Professionelles Design & Erweiterte Funktionalität**
+
+**TYPO3 Orange Branding:**
+- 🎨 TYPO3 Orange (#FE8600) als primäre Brand-Farbe implementiert
+- 🟠 Header, Buttons, Links und alle UI-Elemente in TYPO3 Orange
+- 🎭 Custom CSS Properties für Orange-Varianten
+- 📱 Theme-Color in PWA Manifest aktualisiert
+- ✨ Custom Scrollbar in TYPO3 Orange (Webkit)
+
+**Animationen & Visuelles Feedback:**
+- 📈 **Counter-Animationen**: Zahlen zählen beim Laden hoch (useCountUp Hook)
+- 📊 **Animierte Progress Bars**: Balken füllen sich gestaffelt (useProgressBar Hook)
+- ⏱️ Smooth Easing-Funktionen für professionelle Übergänge
+- 🎭 Gestaffelte Animationen mit individuellen Delays
+
+**Mobile-First Optimierungen:**
+- 📱 Responsive 2x2 Grid für Statistik-Boxen auf Mobile (xs={6})
+- 📅 Datum/Uhrzeit zweizeilig auf Mobile, einzeilig auf Desktop
+- 📊 Spaltenüberschriften gekürzt ("Schwierigkeit" → "Level")
+- 🔄 Umbruch-Optimierung für Ergebnis-Anzeige (4 / 5<br>(80%))
+- 👆 Verbesserte Touch-Targets mit horizontalem Padding
+
+**Statistik-Tabelle Redesign:**
+- 🎨 **Pastellfarben**: Grün für bestanden, Gelb für nicht bestanden
+- 🔳 Hintergrundfarben richtig implementiert (backgroundColor: 'inherit')
+- 🏷️ Legende mit Farberärung unter der Tabelle
+- ❌ Kein Hover-Effekt mehr auf Zeilen (cursor: default)
+- 📉 Fortschrittsanzeige "3 / 10" statt "Nicht abgeschlossen"
+- 📱 Offene Sessions haben weißen Hintergrund (nicht mehr grau)
+
+**Quiz-Fortsetzen Feature:**
+- ▶️ **Fortsetzen-Button** für unterbrochene Quiz in Statistik-Tabelle
+- 🗑️ **Lösch-Button** für offene Sessions
+- 💾 **Automatische Speicherung**: Fortschritt wird nach jeder Frage gesichert
+- 🔄 **Neue ResumeQuizPage**: Nahtlose Fortsetzung unterbrochener Quiz
+- 📏 Datenbank-Schema erweitert (questionIds, currentQuestionIndex, selectedAnswersMap)
+- 🏷️ Badge "🔄 Fortgesetzt" zeigt an, dass Quiz fortgesetzt wurde
+
+**Statistiken zurücksetzen:**
+- ⚠️ **Gefahrenzone** mit Reset-Funktion am Ende der StatsPage
+- 🔒 **Doppelte Sicherheitsabfrage** vor dem Löschen
+- 🗑️ Löscht alle Sessions und Fragenstatistiken
+- ✅ Fragen selbst bleiben erhalten
+- 🔴 Roter Card-Header mit deutlicher Warnung
+
+**PDF-Integration (Offline-fähig):**
+- 📚 **Study Guide PDF** vollständig in PWA integriert (5.3 MB)
+- 💾 **Offline verfügbar**: PDF wird automatisch gecacht
+- 📄 **Neue PDFViewerPage** mit mobilem Fokus
+- 📱 **PWA-Erkennung**: Optimale UX für Standalone-Apps
+- 🖥️ **Desktop**: Iframe-Viewer mit voller Höhe
+- 📲 **Mobile**: Klare Anleitung für Browser-Zurück-Navigation
+- ⚠️ Warnhinweis mit Gesten-Anleitung (iOS: Wischen, Android: Button)
+- 🔗 Navigation-Link "📚 Study Guide" hinzugefügt
+- 📦 maximumFileSizeToCacheInBytes auf 10 MB erhöht
+
+**Versionsverwaltung:**
+- ⏱️ **Frühe Versionsprüfung**: Synchron beim App-Start (vor React-Rendering)
+- 🚫 **Blockierender Modal**: App wird erst nach Bestätigung geladen
+- 🎉 Keine Animationen mehr vor Versions-Bestätigung
+- 💬 Release-Notes werden im Modal angezeigt
+
+**Bugfixes & Verbesserungen:**
+- ✅ Ungenutzten useEffect Import entfernt
+- ✅ ProgressBar Import in StatsPage entfernt  
+- ✅ HTML-Entity für < in Legende ("Nicht bestanden <70%")
+- ✅ Gefahrenzone korrekt an Ende der Seite positioniert
+- ✅ Pointer-Events für Version-Modal korrigiert
+- ✅ Horizontal Padding für PDF-Viewer Buttons auf Mobile
+- ✅ Responsive Breakpoints durchgehend optimiert
+
+**Technische Änderungen:**
+- 🎨 Neue CSS Custom Properties für TYPO3 Orange-Varianten
+- 🧬 Neue Hooks: useCountUp.ts, useProgressBar.ts
+- 🧩 Neue Komponente: AnimatedProgressBar.tsx
+- 📄 Neue Seite: PDFViewerPage.tsx, ResumeQuizPage.tsx
+- 🛣️ Neue Route: /pdf, /quiz/resume
+- 💾 Datenbank-Schema erweitert für Quiz-Fortsetzen
+- ⚡ Verbesserte Performance durch optimierte Re-Renders
+
+**Breaking Changes:**
+- ⚠️ QuizSession Interface erweitert (questionIds, currentQuestionIndex, selectedAnswersMap)
+- ⚠️ VersionChangeNotification.tsx wird nicht mehr verwendet
+
+**Nutzererfahrung:**
+- 🎯 Professionelles, modernes Design im TYPO3 Corporate Identity
+- 🚀 Flüssige Animationen für besseres visuelles Feedback
+- 📱 Optimale Mobile-Erfahrung mit klaren Anleitungen
+- 🔄 Kein Verlust mehr bei unterbrochenen Quiz
+- 📚 Offline-Zugriff auf Study Guide für Lernen unterwegs
+- ⚡ Schnellere Ladezeiten durch optimierte Assets
+
+---
+
 ### Version 2.1.0 - Vollständiger Fragen-Import mit PDF-Referenzen (01.10.2025)
 
 **🎉 Major Update - Produktionsreif für TCCD-Vorbereitung!**

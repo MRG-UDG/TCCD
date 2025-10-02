@@ -39,7 +39,10 @@ export function QuizPage() {
       difficulty: config.difficulty,
       totalQuestions: selected.length,
       correctAnswers: 0,
-      questionResults: []
+      questionResults: [],
+      questionIds: selected.map(q => q.id!),
+      currentQuestionIndex: 0,
+      selectedAnswersMap: {}
     });
     setSessionId(id as number);
     setQuestionStartTime(Date.now());
@@ -96,10 +99,19 @@ export function QuizPage() {
 
   const nextQuestion = () => {
     if (currentQuestionIndex < questions.length - 1) {
-      setCurrentQuestionIndex(currentQuestionIndex + 1);
+      const nextIndex = currentQuestionIndex + 1;
+      setCurrentQuestionIndex(nextIndex);
       setSelectedAnswers([]);
       setShowFeedback(false);
       setQuestionStartTime(Date.now());
+      
+      // Speichere aktuellen Fortschritt
+      if (sessionId) {
+        db.sessions.update(sessionId, {
+          currentQuestionIndex: nextIndex,
+          selectedAnswersMap: Object.fromEntries(allAnswers)
+        });
+      }
     } else {
       // Im Dry-Run Modus: allAnswers ist bereits gefüllt durch checkAnswer
       finishQuiz(allAnswers, Math.floor((Date.now() - questionStartTime) / 1000));

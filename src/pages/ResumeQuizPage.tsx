@@ -1,0 +1,361 @@
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Container, Row, Col, Card, Button, Form, Alert, ProgressBar, Badge } from 'react-bootstrap';
+import { Question, QuestionResult, db } from '../db/database';
+import { updateQuestionStats } from '../utils/quizLogic';
+
+interface ResumeQuizState {
+  sessionId: number;
+  questions: Question[];
+  currentQuestionIndex: number;
+  selectedAnswersMap: { [questionIndex: number]: number[] };
+  mode: 'dry-run' | 'exam';
+  difficulty: string;
+}
+
+export function ResumeQuizPage() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const state = location.state as ResumeQuizState;
+
+  const [questions] = useState<Question[]>(state?.questions || []);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(state?.currentQuestionIndex || 0);
+  const [selectedAnswers, setSelectedAnswers] = useState<number[]>([]);
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [allAnswers, setAllAnswers] = useState<Map<number, number[]>>(
+    new Map(Object.entries(state?.selectedAnswersMap || {}).map(([k, v]) => [parseInt(k), v]))
+  );
+  const [questionStartTime, setQuestionStartTime] = useState(Date.now());
+  const [isFinished, setIsFinished] = useState(false);
+  const [results, setResults] = useState<QuestionResult[]>([]);
+
+  useEffect(() => {
+    if (!state || !state.sessionId) {
+      navigate('/stats');
+      return;
+    }
+  }, [state, navigate]);
+
+  const currentQuestion = questions[currentQuestionIndex];
+  const progress = questions.length > 0 ? ((currentQuestionIndex + 1) / questions.length) * 100 : 0;
+
+  const handleAnswerToggle = (index: number) => {
+    if (showFeedback && state.mode === 'dry-run') return;
+
+    if (selectedAnswers.includes(index)) {
+      setSelectedAnswers(selectedAnswers.filter(i => i !== index));
+    } else {
+      setSelectedAnswers([...selectedAnswers, index]);
+    }
+  };
+
+  const checkAnswer = () => {
+    if (selectedAnswers.length === 0) return;
+
+    const timeSpent = Math.floor((Date.now() - questionStartTime) / 1000);
+    const isCorrect = areAnswersCorrect(selectedAnswers, currentQuestion.correctAnswerIndices);
+
+    if (state.mode === 'dry-run') {
+      setShowFeedback(true);
+      
+      const newAnswers = new Map(allAnswers);
+      newAnswers.set(currentQuestionIndex, selectedAnswers);
+      setAllAnswers(newAnswers);
+      
+      if (currentQuestion.id) {
+        updateQuestionStats(currentQuestion.id, isCorrect, timeSpent);
+      }
+    } else {
+      const newAnswers = new Map(allAnswers);
+      newAnswers.set(currentQuestionIndex, selectedAnswers);
+      setAllAnswers(newAnswers);
+
+      if (currentQuestionIndex < questions.length - 1) {
+        const nextIndex = currentQuestionIndex + 1;
+        setCurrentQuestionIndex(nextIndex);
+        setSelectedAnswers([]);
+        setQuestionStartTime(Date.now());
+        
+        // Speichere Fortschritt
+        db.sessions.update(state.sessionId, {
+          currentQuestionIndex: nextIndex,
+          selectedAnswersMap: Object.fromEntries(newAnswers)
+        });
+      } else {
+        finishQuiz(newAnswers, timeSpent);
+      }
+    }
+  };
+
+  const nextQuestion = () => {
+    if (currentQuestionIndex < questions.length - 1) {
+      const nextIndex = currentQuestionIndex + 1;
+      setCurrentQuestionIndex(nextIndex);
+      setSelectedAnswers([]);
+      setShowFeedback(false);
+      setQuestionStartTime(Date.now());
+      
+      // Speichere Fortschritt
+      db.sessions.update(state.sessionId, {
+        currentQuestionIndex: nextIndex,
+        selectedAnswersMap: Object.fromEntries(allAnswers)
+      });
+    } else {
+      finishQuiz(allAnswers, Math.floor((Date.now() - questionStartTime) / 1000));
+    }
+  };
+
+  const finishQuiz = async (answers: Map<number, number[]>, lastQuestionTime: number) => {
+    const questionResults: QuestionResult[] = [];
+    let correctCount = 0;
+
+    for (let i = 0; i < questions.length; i++) {
+      const question = questions[i];
+      const userAnswers = answers.get(i) || [];
+      const isCorrect = areAnswersCorrect(userAnswers, question.correctAnswerIndices);
+      
+      if (isCorrect) correctCount++;
+
+      const result: QuestionResult = {
+        questionId: question.id!,
+        selectedAnswers: userAnswers,
+        correct: isCorrect,
+        timeSpent: i === questions.length - 1 ? lastQuestionTime : 60
+      };
+      
+      questionResults.push(result);
+
+      if (state.mode === 'exam' && question.id) {
+        await updateQuestionStats(question.id, isCorrect, result.timeSpent);
+      }
+    }
+
+    // Session aktualisieren
+    await db.sessions.update(state.sessionId, {
+      completedAt: new Date(),
+      correctAnswers: correctCount,
+      questionResults
+    });
+
+    setResults(questionResults);
+    setIsFinished(true);
+  };
+
+  const areAnswersCorrect = (selected: number[], correct: number[]): boolean => {
+    if (selected.length !== correct.length) return false;
+    const sortedSelected = [...selected].sort();
+    const sortedCorrect = [...correct].sort();
+    return sortedSelected.every((val, idx) => val === sortedCorrect[idx]);
+  };
+
+  if (!currentQuestion) {
+    return (
+      <Container className="py-5">
+        <div className="text-center">
+          <div className="spinner-border text-primary" role="status">
+            <span className="visually-hidden">Lade Quiz...</span>
+          </div>
+        </div>
+      </Container>
+    );
+  }
+
+  if (isFinished) {
+    const correctCount = results.filter(r => r.correct).length;
+    const percentage = (correctCount / results.length) * 100;
+    const passed = percentage >= 70;
+
+    return (
+      <Container className="py-4">
+        <Row className="justify-content-center">
+          <Col md={8}>
+            <Card className={`shadow ${passed ? 'border-success' : 'border-warning'}`}>
+              <Card.Header className={passed ? 'bg-success text-white' : 'bg-warning text-dark'}>
+                <h3 className="mb-0">
+                  {passed ? '✅ Quiz bestanden!' : '⚠️ Quiz abgeschlossen'}
+                </h3>
+              </Card.Header>
+              <Card.Body>
+                <div className="text-center mb-4">
+                  <h1 className="display-3">{percentage.toFixed(1)}%</h1>
+                  <p className="lead">
+                    {correctCount} von {results.length} Fragen richtig beantwortet
+                  </p>
+                </div>
+
+                <Alert variant={passed ? 'success' : 'warning'}>
+                  {passed ? (
+                    <p className="mb-0">
+                      <strong>Sehr gut!</strong> Du hast die 70% Grenze überschritten und würdest 
+                      die echte Prüfung bestehen. Weiter so!
+                    </p>
+                  ) : (
+                    <p className="mb-0">
+                      <strong>Noch nicht ganz.</strong> Für die TCCD-Prüfung benötigst du mindestens 70%.
+                      Schau dir deine Schwachstellen an und übe weiter!
+                    </p>
+                  )}
+                </Alert>
+
+                <div className="d-grid gap-2 mt-4">
+                  <Button variant="primary" onClick={() => navigate('/quiz/new')} size="lg">
+                    Neues Quiz starten
+                  </Button>
+                  <Button variant="info" onClick={() => navigate('/stats')}>
+                    Detaillierte Statistiken ansehen
+                  </Button>
+                  <Button variant="outline-secondary" onClick={() => navigate('/')}>
+                    Zur Startseite
+                  </Button>
+                </div>
+              </Card.Body>
+            </Card>
+          </Col>
+        </Row>
+      </Container>
+    );
+  }
+
+  return (
+    <Container className="py-4">
+      <Row className="mb-3">
+        <Col>
+          <div className="d-flex justify-content-between align-items-center mb-2">
+            <Badge bg="warning" className="me-2">
+              🔄 Fortgesetzt
+            </Badge>
+            <Badge bg="secondary">
+              {state.mode === 'dry-run' ? 'Übungsmodus' : 'Prüfungsmodus'}
+            </Badge>
+            <span className="text-muted">
+              Frage {currentQuestionIndex + 1} von {questions.length}
+            </span>
+          </div>
+          <ProgressBar now={progress} variant="primary" />
+        </Col>
+      </Row>
+
+      <Row className="justify-content-center">
+        <Col md={10} lg={8}>
+          <Card className="shadow">
+            <Card.Header className="bg-light">
+              <div className="d-flex justify-content-between align-items-center">
+                <div>
+                  <Badge bg="info" className="me-2">{currentQuestion.category}</Badge>
+                  <Badge bg="secondary">{currentQuestion.difficulty}</Badge>
+                </div>
+                {currentQuestion.pdfPage && (
+                  <small className="text-muted" title="TCCD Study Guide Seitenzahl">
+                    📖 PDF S. {currentQuestion.pdfPage}
+                  </small>
+                )}
+              </div>
+            </Card.Header>
+            <Card.Body>
+              <Card.Title className="h5 mb-4" style={{ whiteSpace: 'pre-line' }}>
+                {currentQuestion.question}
+              </Card.Title>
+
+              <Form>
+                {currentQuestion.answers.map((answer, index) => {
+                  const isSelected = selectedAnswers.includes(index);
+                  const isCorrectAnswer = currentQuestion.correctAnswerIndices.includes(index);
+                  const showAsCorrect = showFeedback && isCorrectAnswer;
+                  const showAsWrong = showFeedback && isSelected && !isCorrectAnswer;
+                  const isDisabled = showFeedback && state.mode === 'dry-run';
+
+                  return (
+                    <div
+                      key={index}
+                      className={`p-3 mb-2 border rounded ${
+                        showAsCorrect ? 'border-success bg-success-subtle' :
+                        showAsWrong ? 'border-danger bg-danger-subtle' :
+                        isSelected ? 'border-primary bg-primary-subtle' :
+                        'border-secondary'
+                      }`}
+                    >
+                      <div
+                        style={{ cursor: isDisabled ? 'not-allowed' : 'pointer' }}
+                        onClick={() => {
+                          if (!isDisabled) {
+                            handleAnswerToggle(index);
+                          }
+                        }}
+                      >
+                        <Form.Check
+                          type="checkbox"
+                          id={`answer-${index}`}
+                          label={answer.text}
+                          checked={isSelected}
+                          onChange={() => {}}
+                          readOnly
+                          style={{ cursor: isDisabled ? 'not-allowed' : 'pointer', pointerEvents: 'none' }}
+                        />
+                      </div>
+                      {showAsCorrect && <small className="text-success d-block mt-1">✓ Richtig</small>}
+                      {showAsWrong && <small className="text-danger d-block mt-1">✗ Falsch</small>}
+                    </div>
+                  );
+                })}
+              </Form>
+
+              {showFeedback && state.mode === 'dry-run' && (
+                <Alert variant={areAnswersCorrect(selectedAnswers, currentQuestion.correctAnswerIndices) ? 'success' : 'danger'} className="mt-4">
+                  <Alert.Heading>
+                    {areAnswersCorrect(selectedAnswers, currentQuestion.correctAnswerIndices) ? 
+                      '✅ Richtig!' : 
+                      '❌ Leider falsch'
+                    }
+                  </Alert.Heading>
+                  <hr />
+                  <p className="mb-0" style={{ whiteSpace: 'pre-line' }}>
+                    {currentQuestion.explanation}
+                  </p>
+                  {currentQuestion.pdfPage && (
+                    <div className="mt-3 pt-3 border-top">
+                      <small className="text-muted">
+                        📖 Mehr Details im TCCD Study Guide auf Seite {currentQuestion.pdfPage}
+                      </small>
+                    </div>
+                  )}
+                </Alert>
+              )}
+
+              <div className="d-grid gap-2 mt-4">
+                {!showFeedback ? (
+                  <Button 
+                    variant="primary" 
+                    size="lg" 
+                    onClick={checkAnswer}
+                    disabled={selectedAnswers.length === 0}
+                  >
+                    {state.mode === 'dry-run' ? 'Antwort überprüfen' : 
+                     currentQuestionIndex === questions.length - 1 ? 'Quiz beenden' : 'Nächste Frage'}
+                  </Button>
+                ) : (
+                  <Button 
+                    variant="primary" 
+                    size="lg" 
+                    onClick={nextQuestion}
+                  >
+                    {currentQuestionIndex === questions.length - 1 ? 'Quiz beenden' : 'Nächste Frage'}
+                  </Button>
+                )}
+                <Button 
+                  variant="outline-danger" 
+                  onClick={() => {
+                    if (window.confirm('Möchtest du das Quiz wirklich abbrechen?')) {
+                      navigate('/');
+                    }
+                  }}
+                >
+                  Quiz abbrechen
+                </Button>
+              </div>
+            </Card.Body>
+          </Card>
+        </Col>
+      </Row>
+    </Container>
+  );
+}

@@ -5,31 +5,26 @@ import { getReleaseNote } from '../releaseNotes';
 
 const VERSION_KEY = 'app-last-seen-version';
 
+// Prüfe Version sofort beim Modul-Import (vor React-Rendering)
+const checkVersion = () => {
+  const lastSeenVersion = localStorage.getItem(VERSION_KEY);
+  const hasNewVersion = lastSeenVersion && lastSeenVersion !== APP_VERSION;
+  const releaseNote = hasNewVersion ? getReleaseNote(APP_VERSION) : null;
+  
+  return {
+    hasNewVersion,
+    releaseMessage: releaseNote?.message || (hasNewVersion ? 'Die App wurde aktualisiert.' : null)
+  };
+};
+
+// Führe Check sofort aus
+const versionCheck = checkVersion();
+
 export function VersionChangeNotification() {
-  const [show, setShow] = useState(false);
-  const [releaseMessage, setReleaseMessage] = useState<string | null>(null);
+  const [show, setShow] = useState(!!versionCheck.hasNewVersion);
+  const [releaseMessage] = useState<string | null>(versionCheck.releaseMessage);
 
   useEffect(() => {
-    // Hole die zuletzt gesehene Version aus localStorage
-    const lastSeenVersion = localStorage.getItem(VERSION_KEY);
-    
-    // Wenn es eine neue Version ist
-    if (lastSeenVersion && lastSeenVersion !== APP_VERSION) {
-      console.log(`Version gewechselt von ${lastSeenVersion} zu ${APP_VERSION}`);
-      
-      // Prüfe ob es Release-Notes für diese Version gibt
-      const releaseNote = getReleaseNote(APP_VERSION);
-      
-      if (releaseNote) {
-        setReleaseMessage(releaseNote.message);
-        setShow(true);
-      } else {
-        // Auch ohne Release-Note einen generischen Hinweis zeigen
-        setReleaseMessage('Die App wurde aktualisiert.');
-        setShow(true);
-      }
-    }
-    
     // Speichere die aktuelle Version (auch beim ersten Start)
     localStorage.setItem(VERSION_KEY, APP_VERSION);
   }, []);

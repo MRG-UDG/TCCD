@@ -19,6 +19,108 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '3.0.0',
+    message: 'Umfassende UI/UX-Verbesserungen und PDF-Integration',
+    date: '2025-10-02'
+  },
+
+  {
+    version: '2.5.5',
+    message: 'CSS fixes',
+    date: '2025-10-02'
+  },
+
+  {
+    version: '2.5.3',
+    message: 'Neue PDF-Viewer-Seite',
+    date: '2025-10-02'
+  },
+
+  {
+    version: '2.5.2',
+    message: 'Bootstrap Modal für Versionsupdate',
+    date: '2025-10-02'
+  },
+
+  {
+    version: '2.5.1',
+    message: 'Overlay und Modal getrennt',
+    date: '2025-10-02'
+  },
+
+  {
+    version: '2.5.0',
+    message: 'PDF Integration',
+    date: '2025-10-02'
+  },
+
+  {
+    version: '2.4.4',
+    message: 'Versionsprüfung verschoben',
+    date: '2025-10-02'
+  },
+
+  {
+    version: '2.4.2',
+    message: 'Letzte Quiz-Sessions besser eingefärbt',
+    date: '2025-10-02'
+  },
+
+  {
+    version: '2.4.1',
+    message: 'Neue Reihenfolge auf der StatsPage',
+    date: '2025-10-02'
+  },
+
+  {
+    version: '2.4.0',
+    message: 'Gefahrenzone Features',
+    date: '2025-10-02'
+  },
+
+  {
+    version: '2.3.2',
+    message: 'Responsive Datums-/Uhrzeitanzeige',
+    date: '2025-10-02'
+  },
+
+  {
+    version: '2.3.1',
+    message: 'Optimierungen für mobile Ansicht',
+    date: '2025-10-02'
+  },
+
+  {
+    version: '2.3.0',
+    message: 'Quiz fortsetzen & Löschen',
+    date: '2025-10-02'
+  },
+
+  {
+    version: '2.2.6',
+    message: 'Balkenanimation',
+    date: '2025-10-02'
+  },
+
+  {
+    version: '2.2.5',
+    message: 'kleine Spielerei mit Zahlenanimationen',
+    date: '2025-10-02'
+  },
+
+  {
+    version: '2.2.4',
+    message: 'Noch bessere Responsivität.',
+    date: '2025-10-02'
+  },
+
+  {
+    version: '2.2.3',
+    message: 'Resp. Verbesserungen',
+    date: '2025-10-02'
+  },
+
+  {
     version: '2.2.2',
     message: 'Icon verbessert',
     date: '2025-10-02'

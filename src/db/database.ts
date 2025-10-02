@@ -25,6 +25,10 @@ export interface QuizSession {
   correctAnswers: number;
   completedAt?: Date;
   questionResults: QuestionResult[];
+  // Für fortsetzen eines unterbrochenen Quiz
+  questionIds?: number[]; // IDs der Fragen in diesem Quiz
+  currentQuestionIndex?: number; // Aktuelle Fragenposition
+  selectedAnswersMap?: { [questionIndex: number]: number[] }; // Bereits gegebene Antworten
 }
 
 export interface QuestionResult {

@@ -10,7 +10,8 @@ export default defineConfig({
       workbox: {
         clientsClaim: true,
         skipWaiting: true,
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff2,pdf}'],
+        maximumFileSizeToCacheInBytes: 10 * 1024 * 1024, // 10 MB (für das PDF)
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/cdn\.jsdelivr\.net\/.*/i,
@@ -28,7 +29,7 @@ export default defineConfig({
           }
         ]
       },
-      includeAssets: ['vite.svg', 'pwa-192x192.svg', 'pwa-512x512.svg'],
+      includeAssets: ['vite.svg', 'pwa-192x192.svg', 'pwa-512x512.svg', 'typo3-certified-developer-3rd-edition-en.pdf'],
       manifest: {
         name: 'TCCD Quiz Trainer',
         short_name: 'TCCD Quiz',

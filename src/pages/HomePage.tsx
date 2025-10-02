@@ -2,6 +2,7 @@ import { Container, Row, Col, Card, Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { calculateOverallStats } from '../utils/quizLogic';
+import { useCountUp } from '../hooks/useCountUp';
 
 export function HomePage() {
   const navigate = useNavigate();
@@ -15,6 +16,26 @@ export function HomePage() {
     const data = await calculateOverallStats();
     setStats(data);
   };
+
+  // Animierte Counter nur wenn stats geladen sind
+  const sessionsCount = useCountUp({ 
+    end: stats?.totalSessionsCompleted || 0, 
+    duration: 1200 
+  });
+  const questionsCount = useCountUp({ 
+    end: stats?.totalQuestionsAsked || 0, 
+    duration: 1500 
+  });
+  const successRate = useCountUp({ 
+    end: stats?.averageSuccessRate || 0, 
+    duration: 1800,
+    decimals: 1
+  });
+  const averageScore = useCountUp({ 
+    end: stats?.averageScore || 0, 
+    duration: 1800,
+    decimals: 1
+  });
 
   return (
     <Container className="py-5">
@@ -30,28 +51,36 @@ export function HomePage() {
       </Row>
 
       {stats && stats.totalQuestionsAsked > 0 && (
-        <Row className="mb-4">
-          <Col>
-            <Card className="bg-light">
+        <Row className="mb-4 g-3">
+          <Col xs={6} md={3}>
+            <Card className="text-center h-100">
               <Card.Body>
-                <Row className="text-center">
-                  <Col md={3}>
-                    <h3 className="text-primary">{stats.totalSessionsCompleted}</h3>
-                    <small className="text-muted">Abgeschlossene Quiz</small>
-                  </Col>
-                  <Col md={3}>
-                    <h3 className="text-primary">{stats.totalQuestionsAsked}</h3>
-                    <small className="text-muted">Beantwortete Fragen</small>
-                  </Col>
-                  <Col md={3}>
-                    <h3 className="text-primary">{stats.averageSuccessRate.toFixed(1)}%</h3>
-                    <small className="text-muted">Erfolgsrate</small>
-                  </Col>
-                  <Col md={3}>
-                    <h3 className="text-primary">{stats.averageScore.toFixed(1)}%</h3>
-                    <small className="text-muted">Durchschnitt</small>
-                  </Col>
-                </Row>
+                <h3 className="text-primary mb-2">{sessionsCount}</h3>
+                <small className="text-muted">Abgeschlossene Quiz</small>
+              </Card.Body>
+            </Card>
+          </Col>
+          <Col xs={6} md={3}>
+            <Card className="text-center h-100">
+              <Card.Body>
+                <h3 className="text-primary mb-2">{questionsCount}</h3>
+                <small className="text-muted">Beantwortete Fragen</small>
+              </Card.Body>
+            </Card>
+          </Col>
+          <Col xs={6} md={3}>
+            <Card className="text-center h-100">
+              <Card.Body>
+                <h3 className="text-primary mb-2">{successRate}%</h3>
+                <small className="text-muted">Erfolgsrate</small>
+              </Card.Body>
+            </Card>
+          </Col>
+          <Col xs={6} md={3}>
+            <Card className="text-center h-100">
+              <Card.Body>
+                <h3 className="text-primary mb-2">{averageScore}%</h3>
+                <small className="text-muted">Durchschnitt</small>
               </Card.Body>
             </Card>
           </Col>
