@@ -3,9 +3,25 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import * as readline from 'readline';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
+
+// Hilfsfunktion für interaktive Eingabe
+function question(query) {
+  const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+  });
+
+  return new Promise(resolve => {
+    rl.question(query, (answer) => {
+      rl.close();
+      resolve(answer);
+    });
+  });
+}
 
 // Lese package.json
 const packagePath = join(__dirname, '..', 'package.json');
@@ -16,7 +32,30 @@ let newVersion;
 
 // Parse Command-Line Arguments
 const args = process.argv.slice(2);
-const bumpType = args[0]; // 'major', 'minor', 'patch', or specific version like '2.1.0'
+const interactiveMode = args.includes('--interactive') || args.includes('-i');
+let bumpType = args.find(arg => !arg.startsWith('-')); // 'major', 'minor', 'patch', or specific version like '2.1.0'
+let releaseMessage = '';
+
+// Interaktiver Modus
+if (interactiveMode) {
+  console.log('\n📦 Interaktiver Version-Bump\n');
+  console.log(`Aktuelle Version: ${currentVersion}\n`);
+  
+  const bumpAnswer = await question('Bump-Type [patch/minor/major/VERSION/n] (default: patch, n=überspringen): ');
+  const trimmedAnswer = bumpAnswer.trim().toLowerCase();
+  
+  if (trimmedAnswer === 'n') {
+    console.log('\n⏭️  Version-Bump übersprungen\n');
+    process.exit(0);
+  }
+  
+  bumpType = trimmedAnswer || 'patch';
+  
+  console.log('');
+  const messageAnswer = await question('Release-Nachricht (optional, Enter für keine): ');
+  releaseMessage = messageAnswer.trim();
+  console.log('');
+}
 
 // Zerlege aktuelle Version
 const versionParts = currentVersion.split('.');
@@ -119,3 +158,41 @@ writeFileSync(versionFilePath, versionFileContent);
 
 console.log(`📦 package.json aktualisiert`);
 console.log(`📄 src/version.ts generiert`);
+
+// Release-Notes aktualisieren wenn Nachricht vorhanden
+if (releaseMessage) {
+  const releaseNotesPath = join(__dirname, '..', 'src', 'releaseNotes.ts');
+  let releaseNotesContent = readFileSync(releaseNotesPath, 'utf8');
+  
+  // Erstelle neuen Release-Note Eintrag
+  const today = new Date().toISOString().split('T')[0];
+  const newEntry = `  {
+    version: '${newVersion}',
+    message: '${releaseMessage.replace(/'/g, "\\'").replace(/\n/g, '\\n')}',
+    date: '${today}'
+  }`;
+  
+  // Finde die Position nach "export const RELEASE_NOTES: ReleaseNote[] = ["
+  const arrayStartRegex = /export const RELEASE_NOTES: ReleaseNote\[\] = \[/;
+  const match = releaseNotesContent.match(arrayStartRegex);
+  
+  if (match) {
+    const insertPosition = match.index + match[0].length;
+    
+    // Prüfe ob bereits Einträge existieren
+    const afterArray = releaseNotesContent.substring(insertPosition);
+    const hasExistingEntries = /\{\s*version:/.test(afterArray.substring(0, 200));
+    
+    const newContent = 
+      releaseNotesContent.substring(0, insertPosition) +
+      '\n' + newEntry + (hasExistingEntries ? ',' : '') + '\n' +
+      releaseNotesContent.substring(insertPosition);
+    
+    writeFileSync(releaseNotesPath, newContent);
+    console.log(`📝 src/releaseNotes.ts aktualisiert`);
+    console.log(`   → "${releaseMessage}"`);
+  } else {
+    console.warn('⚠️  Warnung: Konnte releaseNotes.ts nicht automatisch aktualisieren');
+    console.log(`   Bitte füge manuell hinzu:\n${newEntry}`);
+  }
+}

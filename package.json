@@ -1,13 +1,14 @@
 {
   "name": "tccd-quiz",
   "private": true,
-  "version": "2.1.0",
+  "version": "2.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/bump-version.js && tsc && vite build",
+    "build": "node scripts/bump-version.js --interactive && tsc && vite build",
     "build:no-bump": "tsc && vite build",
-    "bump": "node scripts/bump-version.js",
+    "build:auto": "node scripts/bump-version.js && tsc && vite build",
+    "bump": "node scripts/bump-version.js --interactive",
     "bump:major": "node scripts/bump-version.js major",
     "bump:minor": "node scripts/bump-version.js minor",
     "bump:patch": "node scripts/bump-version.js patch",

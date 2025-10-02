@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Navigation } from './components/Navigation';
 import { PWAUpdatePrompt } from './components/PWAUpdatePrompt';
+import { PWAInstallPrompt } from './components/PWAInstallPrompt';
+import { VersionChangeNotification } from './components/VersionChangeNotification';
 import { useAutoInitializeDB } from './hooks/useAutoInitializeDB';
 import { APP_VERSION } from './version';
 import { HomePage } from './pages/HomePage';
@@ -17,6 +19,8 @@ function App() {
   return (
     <BrowserRouter>
       <PWAUpdatePrompt />
+      <PWAInstallPrompt />
+      <VersionChangeNotification />
       <div className="min-vh-100 bg-light">
         <Navigation />
         {isInitializing ? (
