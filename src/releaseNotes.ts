@@ -19,14 +19,14 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
-    version: '2.2.0',
-    message: 'Neue tolle Funktionen.',
+    version: '2.2.2',
+    message: 'Icon verbessert',
     date: '2025-10-02'
   },
 
   {
-    version: '2.1.6',
-    message: 'Test',
+    version: '2.2.1',
+    message: 'Farbanpassungen',
     date: '2025-10-02'
   },
 

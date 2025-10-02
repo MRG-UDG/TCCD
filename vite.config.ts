@@ -33,7 +33,7 @@ export default defineConfig({
         name: 'TCCD Quiz Trainer',
         short_name: 'TCCD Quiz',
         description: 'Interaktiver Quiz-Trainer für die TYPO3 Certified Developer Zertifizierung',
-        theme_color: '#0d6efd',
+        theme_color: '#FE8600',
         background_color: '#ffffff',
         display: 'standalone',
         icons: [

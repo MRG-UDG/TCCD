@@ -1,9 +1,45 @@
+/* TYPO3 TCCD Quiz App - Custom Styles with TYPO3 Orange */
+
+/* ========================================
+   TYPO3 Brand Colors
+   ======================================== */
+:root {
+  /* Primary TYPO3 Orange */
+  --typo3-orange: #FE8600;
+  --typo3-orange-dark: #E57700;
+  --typo3-orange-darker: #CC6900;
+  --typo3-orange-light: #FF9D33;
+  --typo3-orange-lighter: #FFB566;
+  --typo3-orange-pale: #FFF5EB;
+  
+  /* Bootstrap primary color override */
+  --bs-primary: #FE8600;
+  --bs-primary-rgb: 254, 134, 0;
+  
+  /* Derived colors for various states */
+  --bs-primary-hover: #E57700;
+  --bs-primary-active: #CC6900;
+  --bs-primary-border-subtle: #FFB566;
+  --bs-primary-bg-subtle: #FFF5EB;
+  --bs-primary-text-emphasis: #CC6900;
+  
+  /* Link colors */
+  --bs-link-color: #FE8600;
+  --bs-link-hover-color: #E57700;
+}
+
+/* ========================================
+   Global Base Styles
+   ======================================== */
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 code {
@@ -11,8 +47,93 @@ code {
     monospace;
 }
 
+/* ========================================
+   Header with TYPO3 Orange
+   ======================================== */
+.navbar {
+  background-color: var(--typo3-orange) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+  color: white !important;
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.navbar-brand:hover {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.nav-link:hover {
+  color: white !important;
+}
+
+/* ========================================
+   Primary Buttons with TYPO3 Orange
+   ======================================== */
+.btn-primary {
+  background-color: var(--typo3-orange);
+  border-color: var(--typo3-orange);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--typo3-orange-dark);
+  border-color: var(--typo3-orange-dark);
+  color: white;
+}
+
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary.active {
+  background-color: var(--typo3-orange-darker);
+  border-color: var(--typo3-orange-darker);
+  box-shadow: 0 0 0 0.25rem rgba(254, 134, 0, 0.25);
+}
+
+.btn-primary:disabled {
+  background-color: var(--typo3-orange-light);
+  border-color: var(--typo3-orange-light);
+  opacity: 0.65;
+}
+
+/* Outline variant */
+.btn-outline-primary {
+  color: var(--typo3-orange);
+  border-color: var(--typo3-orange);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--typo3-orange);
+  border-color: var(--typo3-orange);
+  color: white;
+}
+
+/* ========================================
+   Links with TYPO3 Orange
+   ======================================== */
+a {
+  color: var(--typo3-orange);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--typo3-orange-dark);
+  text-decoration: underline;
+}
+
+/* ========================================
+   Cards
+   ======================================== */
 .card {
   transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
 .card:hover {
@@ -20,6 +141,50 @@ code {
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
 }
 
+.card-header.bg-primary {
+  background-color: var(--typo3-orange) !important;
+  color: white;
+}
+
+/* ========================================
+   Badges with TYPO3 Orange
+   ======================================== */
+.badge.bg-primary {
+  background-color: var(--typo3-orange) !important;
+}
+
+/* ========================================
+   Progress Bars with TYPO3 Orange
+   ======================================== */
+.progress-bar {
+  background-color: var(--typo3-orange);
+}
+
+/* ========================================
+   Form Controls Focus State
+   ======================================== */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--typo3-orange-light);
+  box-shadow: 0 0 0 0.25rem rgba(254, 134, 0, 0.25);
+}
+
+.form-check-input:checked {
+  background-color: var(--typo3-orange);
+  border-color: var(--typo3-orange);
+}
+
+/* ========================================
+   Alerts with TYPO3 Orange
+   ======================================== */
+.alert-primary {
+  background-color: var(--typo3-orange-pale);
+  border-color: var(--typo3-orange-light);
+  color: var(--typo3-orange-darker);
+}
+
+/* Original subtle backgrounds bleiben für semantische Farben */
 .bg-success-subtle {
   background-color: #d1e7dd !important;
 }
@@ -28,6 +193,160 @@ code {
   background-color: #f8d7da !important;
 }
 
+/* Primary subtle mit TYPO3 Orange */
 .bg-primary-subtle {
-  background-color: #cfe2ff !important;
+  background-color: var(--typo3-orange-pale) !important;
+}
+
+/* ========================================
+   Pagination with TYPO3 Orange
+   ======================================== */
+.pagination .page-link {
+  color: var(--typo3-orange);
+}
+
+.pagination .page-link:hover {
+  color: var(--typo3-orange-dark);
+  background-color: var(--typo3-orange-pale);
+  border-color: var(--typo3-orange-light);
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--typo3-orange);
+  border-color: var(--typo3-orange);
+}
+
+/* ========================================
+   Custom Quiz Components
+   ======================================== */
+.quiz-question {
+  background-color: white;
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.quiz-option {
+  transition: all 0.2s ease;
+}
+
+.quiz-option:hover {
+  background-color: var(--typo3-orange-pale);
+  border-color: var(--typo3-orange-light);
+}
+
+.quiz-option.selected {
+  background-color: var(--typo3-orange-pale);
+  border-color: var(--typo3-orange);
+  border-width: 2px;
+}
+
+.quiz-option.correct {
+  background-color: #d4edda;
+  border-color: #28a745;
+  border-width: 2px;
+}
+
+.quiz-option.incorrect {
+  background-color: #f8d7da;
+  border-color: #dc3545;
+  border-width: 2px;
+}
+
+/* ========================================
+   Statistics & Dashboard
+   ======================================== */
+.stat-card {
+  background: linear-gradient(135deg, var(--typo3-orange) 0%, var(--typo3-orange-dark) 100%);
+  color: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card .stat-value {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.stat-card .stat-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+footer {
+  margin-top: auto;
+  padding: 2rem 0;
+  background-color: #f8f9fa;
+  border-top: 3px solid var(--typo3-orange);
+}
+
+/* ========================================
+   Loading Spinner with TYPO3 Orange
+   ======================================== */
+.spinner-border.text-primary {
+  color: var(--typo3-orange) !important;
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+.text-typo3 {
+  color: var(--typo3-orange) !important;
+}
+
+.bg-typo3 {
+  background-color: var(--typo3-orange) !important;
+  color: white;
+}
+
+.border-typo3 {
+  border-color: var(--typo3-orange) !important;
+}
+
+.bg-typo3-light {
+  background-color: var(--typo3-orange-pale) !important;
+}
+
+/* ========================================
+   Custom Scrollbar (webkit browsers)
+   ======================================== */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--typo3-orange-light);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--typo3-orange);
+}
+
+/* ========================================
+   Responsive Adjustments
+   ======================================== */
+@media (max-width: 768px) {
+  .navbar-brand {
+    font-size: 1.2rem;
+  }
+  
+  .quiz-question {
+    padding: 1.5rem;
+  }
+  
+  .stat-card .stat-value {
+    font-size: 2rem;
+  }
 }
