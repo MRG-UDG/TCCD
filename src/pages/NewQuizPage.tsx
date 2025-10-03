@@ -129,14 +129,31 @@ export function NewQuizPage() {
           )}
 
           <Card className="shadow">
-            <Card.Header className="bg-primary text-white d-flex align-items-center justify-content-between">
+            <Card.Header className="bg-primary text-white" style={{ position: 'relative', overflow: 'visible' }}>
               <h3 className="mb-0">Neues Quiz konfigurieren</h3>
-              <img 
-                src="/tccd.svg" 
-                alt="TCCD" 
-                style={{ height: '45px', width: 'auto', opacity: 0.9 }}
-                title="Dein Ziel: TYPO3 CMS Certified Developer"
-              />
+              <div 
+                style={{
+                  position: 'absolute',
+                  right: '15px',
+                  top: '-10px',
+                  width: '65px',
+                  height: '65px',
+                  borderRadius: '50%',
+                  backgroundColor: 'white',
+                  border: '3px solid var(--typo3-orange)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)'
+                }}
+                title="Dein Ziel: TYPO3 Certified Developer"
+              >
+                <img 
+                  src="/tccd.svg" 
+                  alt="TCCD" 
+                  style={{ height: '42px', width: 'auto' }}
+                />
+              </div>
             </Card.Header>
             <Card.Body>
               <Form>

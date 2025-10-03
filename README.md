@@ -21,6 +21,10 @@ Interaktiver Quiz-Trainer für die **TYPO3 CMS Certified Developer (TCCD)** Zert
 - 📄 **Pagination**: 10 Sessions pro Seite mit vollständiger Navigation
 - 🔍 **Unbegrenzt**: Alle Quiz-Sessions werden angezeigt (keine Limitierung)
 - 📈 **Visuelle Darstellung**: Farbige Hinterlegung für bestandene/nicht bestandene Quiz
+- ⏱️ **Zeit-Tracking**: Präzise Zeitmessung mit Pause-Erkennung
+- 🎯 **Prüfungs-Tempo-Analyse**: Hochrechnung auf Prüfungsbedingungen (75 Fragen / 90 Min)
+- 📈 **Zeit-Trend-Diagramm**: Visualisierung der Entwicklung über Zeit
+- 🚀 **Verbesserungs-Tracking**: "X% schneller geworden"
 
 ### Offene Quiz-Verwaltung
 - 🎯 **Limit**: Maximal 5 offene Quiz gleichzeitig
@@ -103,10 +107,6 @@ Die App enthält aktuell **113 Prüfungsfragen** aus folgenden Kategorien:
    - Vulnerabilities: SQL Injection, XSS
    - Password Hashing
    - OWASP Guidelines
-
-9. **TypoScript** (2 Fragen)
-   - Configuration
-   - FlexForm Integration
 
 Alle Fragen basieren auf dem **TCCD Study Guide (3rd Edition)** von Michael Schams.
 
@@ -345,6 +345,75 @@ ddev npm run build
 - [Vite Documentation](https://vitejs.dev)
 
 ## 📋 Release Notes
+
+### Version 3.10.1 - Zeit-Tracking & Prüfungs-Tempo-Analyse (04.10.2025)
+
+**⏱️ Umfassendes Zeit-Tracking für optimale Prüfungsvorbereitung**
+
+**Zeit-Erfassung & Messung:**
+- ⏱️ **Präzise Zeitmessung**: Millisekunden-genaue Erfassung pro Frage
+- 📊 **Gesamtzeit-Tracking**: totalTimeSpent und averageTimePerQuestion pro Session
+- 🎯 **Intelligente Pause-Erkennung**: Page Visibility API pausiert Timer bei:
+  - Tab-Wechsel (z.B. zu PDF-Viewer)
+  - App-Minimierung
+  - Telefon-Anrufe (PWA)
+  - Nur aktive Bearbeitungszeit wird gezählt
+- 📝 **Historische Daten**: Zeit-Verlauf über alle Sessions
+
+**Prüfungs-Tempo-Analyse:**
+- 🎓 **Exam-Modus Simulation**: Hochrechnung auf 75 Fragen in 90 Minuten
+- ⏰ **Zielzeit**: 72 Sekunden pro Frage
+- ✅ **Bereitschafts-Check**: Kombiniert Tempo + Genauigkeit
+- 💬 **Intelligentes Feedback**:
+  - Prüfungsbereit: "🎉 15 Minuten Zeitreserve!"
+  - Fast bereit: "👍 Noch etwas schneller werden"
+  - Zu langsam: "⏱️ 12 Minuten Überziehung - übe schneller!"
+  - Genauigkeit zuerst: "📊 Fokus auf Genauigkeit (62%), dann Tempo"
+
+**Zeit-Trend-Visualisierung:**
+- 📈 **Neues Balkendiagramm**: Zeigt Entwicklung über Zeit
+  - Balkenhöhe = Antwortzeit
+  - Farbe = Erfolgsrate (Grün ≥70%, Gelb ≥50%, Rot <50%)
+  - Tooltip mit Details (Datum, Zeit, Erfolgsrate)
+- 🔄 **Verbesserungs-Analyse**: Vergleicht erste 5 vs. letzte 5 Sessions
+- 📊 **Statistiken**: Min/Max/Durchschnitt Antwortzeit
+- 💬 **Trend-Feedback**:
+  - "🚀 18% schneller geworden - wachsende Sicherheit!"
+  - "⏱️ Gleichmäßiger Lernrhythmus"
+  - Erscheint ab 6 abgeschlossenen Quiz
+
+**UI-Erweiterungen:**
+- 🏆 **Zeit-Anzeige im Erfolgs-Screen**:
+  - "⏱️ 15:30 Min · Ø 37 Sek/Frage"
+  - Unter Prozentsatz und Fragen-Count
+- 📊 **StatsPage neue Sektionen**:
+  - Zeit-Trend-Diagramm (ab 2 Quiz)
+  - Zeit-Verbesserungs-Alert (ab 6 Quiz)
+  - Prüfungsbereit-Check mit Zeitanalyse
+- 🎨 **TCCD-Logo Badge-Circle**:
+  - Weißer Kreis mit orangenem Rand
+  - Ragt 10px über Header hinaus
+  - Bessere Sichtbarkeit auf orangenem Hintergrund
+
+**Technische Optimierungen:**
+- 🔧 **usePageVisibility Hook**: Zentrale Pause-Logik
+- 📦 **TimeTrendChart Komponente**: Wiederverwendbares Trend-Diagramm
+- 🎯 **checkExamReadiness()**: Prüfungs-Bereitschafts-Funktion
+- 📈 **calculateTimeImprovement()**: Trend-Analyse-Funktion
+- ⚡ **Synchronisierte Animationen**: Counter + Progress-Bars starten gleichzeitig
+
+**Datenbank-Schema:**
+- 📊 QuizSession.totalTimeSpent (Gesamtzeit in Sekunden)
+- ⏱️ QuizSession.averageTimePerQuestion (Durchschnitt)
+- 📈 QuestionStats.averageTimeSpent (wird korrekt berechnet)
+
+**Bug Fixes:**
+- 🐛 TypeScript: Ungenutzte sessionStartTime entfernt
+- 🐛 StatsPage: Alert-Import fehlte
+- 🐛 StatsPage: Ungenutzte index-Variable entfernt
+- 🐛 Animationen: Delay entfernt für gleichzeitigen Start
+
+---
 
 ### Version 3.9.0 - TYPO3 Brand Guidelines & Erweiterte Fragenverwaltung (04.10.2025)
 

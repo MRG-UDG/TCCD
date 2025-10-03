@@ -25,6 +25,8 @@ export interface QuizSession {
   correctAnswers: number;
   completedAt?: Date;
   questionResults: QuestionResult[];
+  totalTimeSpent?: number; // Gesamtzeit in Sekunden
+  averageTimePerQuestion?: number; // Durchschnitt in Sekunden
   // Für fortsetzen eines unterbrochenen Quiz
   questionIds?: number[]; // IDs der Fragen in diesem Quiz
   currentQuestionIndex?: number; // Aktuelle Fragenposition

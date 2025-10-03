@@ -1,9 +1,10 @@
-import { Container, Row, Col, Card, Table, Badge, Button, Form, Pagination } from 'react-bootstrap';
+import { Container, Row, Col, Card, Table, Badge, Button, Form, Pagination, Alert } from 'react-bootstrap';
 import { useState, useEffect } from 'react';
 import { db, QuizSession } from '../db/database';
 import { calculateOverallStats } from '../utils/quizLogic';
 import { useCountUp } from '../hooks/useCountUp';
 import { AnimatedProgressBar } from '../components/AnimatedProgressBar';
+import { TimeTrendChart } from '../components/TimeTrendChart';
 import { useNavigate } from 'react-router-dom';
 
 const SESSIONS_PER_PAGE = 10;
@@ -305,6 +306,27 @@ export function StatsPage() {
             </Row>
           )}
 
+          {/* Zeit-Trend & Verbesserungs-Analyse */}
+          {allSessions.filter(s => s.completedAt).length >= 2 && (
+            <Row className="mb-4">
+              <Col>
+                <TimeTrendChart sessions={allSessions} />
+              </Col>
+            </Row>
+          )}
+
+          {/* Zeit-Verbesserung als Text */}
+          {overallStats.timeImprovement && (
+            <Row className="mb-4">
+              <Col>
+                <Alert variant={overallStats.timeImprovement.faster ? 'success' : 'info'}>
+                  <strong>⏱️ Deine Zeit-Entwicklung:</strong>
+                  <p className="mb-0 mt-2">{overallStats.timeImprovement.message}</p>
+                </Alert>
+              </Col>
+            </Row>
+          )}
+
           {/* Kategorien-Performance */}
           <Row className="mb-4">
             <Col>
@@ -319,7 +341,7 @@ export function StatsPage() {
                     <div>
                       {Array.from(categoryStats.entries())
                         .sort((a, b) => (b[1].correct / b[1].total) - (a[1].correct / a[1].total))
-                        .map(([category, stats], index) => {
+                        .map(([category, stats]) => {
                           const percentage = (stats.correct / stats.total) * 100;
                           const variant = percentage >= 80 ? 'success' : percentage >= 60 ? 'info' : 'warning';
                           
@@ -335,7 +357,7 @@ export function StatsPage() {
                                 percentage={percentage} 
                                 variant={variant}
                                 duration={1500}
-                                delay={index * 100}
+                                delay={0}
                               />
                             </div>
                           );

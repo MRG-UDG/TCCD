@@ -128,7 +128,10 @@ export async function calculateOverallStats() {
       totalSessionsCompleted: 0,
       averageScore: 0,
       strongCategories: [],
-      weakCategories: []
+      weakCategories: [],
+      averageTimePerQuestion: 0,
+      totalTimeSpent: 0,
+      timeImprovement: null
     };
   }
 
@@ -141,6 +144,14 @@ export async function calculateOverallStats() {
     ? completedSessions.reduce((sum, s) => sum + (s.correctAnswers / s.totalQuestions * 100), 0) / completedSessions.length
     : 0;
 
+  // Zeit-Statistiken
+  const sessionsWithTime = completedSessions.filter(s => s.totalTimeSpent && s.totalTimeSpent > 0);
+  const totalTimeSpent = sessionsWithTime.reduce((sum, s) => sum + (s.totalTimeSpent || 0), 0);
+  const averageTimePerQuestion = allStats.reduce((sum, s) => sum + s.averageTimeSpent * s.timesAsked, 0) / totalQuestionsAsked;
+  
+  // Zeit-Verbesserung berechnen (letzte 5 vs. erste 5 Sessions)
+  const timeImprovement = calculateTimeImprovement(completedSessions);
+
   // Kategorien-Analyse
   const categoryStats = await analyzeCategoryPerformance();
 
@@ -150,7 +161,10 @@ export async function calculateOverallStats() {
     totalSessionsCompleted: completedSessions.length,
     averageScore,
     strongCategories: categoryStats.strong,
-    weakCategories: categoryStats.weak
+    weakCategories: categoryStats.weak,
+    averageTimePerQuestion,
+    totalTimeSpent,
+    timeImprovement
   };
 }
 
@@ -185,4 +199,98 @@ async function analyzeCategoryPerformance() {
     strong: categories.slice(0, 3).map(c => c.name),
     weak: categories.slice(-3).reverse().map(c => c.name)
   };
+}
+
+/**
+ * Berechnet Zeit-Verbesserung zwischen ersten und letzten Sessions
+ */
+function calculateTimeImprovement(sessions: any[]): { improvement: number; faster: boolean; message: string } | null {
+  const sessionsWithTime = sessions.filter(s => s.totalTimeSpent && s.averageTimePerQuestion);
+  
+  if (sessionsWithTime.length < 6) {
+    return null; // Zu wenig Daten
+  }
+
+  // Sortiere nach Datum
+  const sorted = [...sessionsWithTime].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+  
+  // Erste 5 vs. letzte 5 Sessions
+  const first5 = sorted.slice(0, 5);
+  const last5 = sorted.slice(-5);
+  
+  const avgTimeFirst = first5.reduce((sum, s) => sum + s.averageTimePerQuestion, 0) / first5.length;
+  const avgTimeLast = last5.reduce((sum, s) => sum + s.averageTimePerQuestion, 0) / last5.length;
+  
+  const improvement = ((avgTimeFirst - avgTimeLast) / avgTimeFirst) * 100;
+  const faster = improvement > 0;
+  
+  let message = '';
+  if (faster) {
+    if (improvement > 20) {
+      message = `Du bist deutlich schneller geworden! ${improvement.toFixed(0)}% Zeitersparnis - das zeigt wachsende Sicherheit.`;
+    } else if (improvement > 10) {
+      message = `Gute Entwicklung! Du antwortest ${improvement.toFixed(0)}% schneller als zu Beginn.`;
+    } else {
+      message = `Leichte Verbesserung: ${improvement.toFixed(0)}% schneller.`;
+    }
+  } else {
+    const slower = Math.abs(improvement);
+    if (slower > 10) {
+      message = `Du nimmst dir mehr Zeit (+${slower.toFixed(0)}%). Das kann positiv sein, wenn du gründlicher überlegst!`;
+    } else {
+      message = `Deine Antwortzeit bleibt konstant - du bist im gleichmäßigen Lernrhythmus.`;
+    }
+  }
+  
+  return {
+    improvement,
+    faster,
+    message
+  };
+}
+
+/**
+ * Prüft ob User im Prüfungstempo liegt (75 Fragen in 90 Minuten = 72 Sek/Frage)
+ */
+export function checkExamReadiness(session: any): { ready: boolean; message: string } {
+  if (!session.totalTimeSpent || !session.averageTimePerQuestion) {
+    return {
+      ready: false,
+      message: 'Keine Zeitdaten verfügbar'
+    };
+  }
+
+  const EXAM_TIME_LIMIT = 90 * 60; // 90 Minuten in Sekunden
+  const EXAM_QUESTIONS = 75;
+  const TARGET_TIME_PER_QUESTION = EXAM_TIME_LIMIT / EXAM_QUESTIONS; // 72 Sekunden
+  
+  // Hochrechnung auf 75 Fragen
+  const projectedTimeFor75 = session.averageTimePerQuestion * EXAM_QUESTIONS;
+  const remainingTime = EXAM_TIME_LIMIT - projectedTimeFor75;
+  const remainingMinutes = Math.floor(remainingTime / 60);
+  
+  const percentage = (session.correctAnswers / session.totalQuestions) * 100;
+  const passed = percentage >= 70;
+  
+  if (session.averageTimePerQuestion <= TARGET_TIME_PER_QUESTION && passed) {
+    return {
+      ready: true,
+      message: `🎉 Prüfungsbereit! Bei diesem Tempo hättest du ${Math.abs(remainingMinutes)} Minuten Reserve für 75 Fragen.`
+    };
+  } else if (session.averageTimePerQuestion <= TARGET_TIME_PER_QUESTION * 1.2 && passed) {
+    return {
+      ready: true,
+      message: `👍 Fast geschafft! Tempo ist gut, aber du solltest noch etwas schneller werden (+${Math.abs(remainingMinutes)} Min. nötig).`
+    };
+  } else if (passed) {
+    return {
+      ready: false,
+      message: `⏱️ Zu langsam! Bei diesem Tempo würdest du ${Math.abs(remainingMinutes)} Minuten überziehen. Übe schnelleres Antworten!`
+    };
+  } else {
+    return {
+      ready: false,
+      message: `📊 Fokussiere dich zuerst auf Genauigkeit (${percentage.toFixed(0)}%), dann auf Geschwindigkeit.`
+    };
+  }
 }

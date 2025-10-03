@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Container, Row, Col, Card, Button, Form, Alert, ProgressBar, Badge } from 'react-bootstrap';
 import { Question, QuestionResult, db } from '../db/database';
-import { updateQuestionStats } from '../utils/quizLogic';
+import { updateQuestionStats, checkExamReadiness } from '../utils/quizLogic';
 import { navigateToPDFPage } from '../utils/pdfNavigation';
+import { usePageVisibility } from '../hooks/usePageVisibility';
 
 interface ResumeQuizState {
   sessionId: number;
@@ -27,8 +28,27 @@ export function ResumeQuizPage() {
     new Map(Object.entries(state?.selectedAnswersMap || {}).map(([k, v]) => [parseInt(k), v]))
   );
   const [questionStartTime, setQuestionStartTime] = useState(Date.now());
+  const [questionTimes, setQuestionTimes] = useState<number[]>([]);
   const [isFinished, setIsFinished] = useState(false);
   const [results, setResults] = useState<QuestionResult[]>([]);
+  const pauseStartTimeRef = useRef<number | null>(null);
+  const totalPausedTimeRef = useRef(0);
+
+  // Page Visibility: Pausiere Zeitmessung wenn App im Hintergrund
+  usePageVisibility(
+    () => {
+      pauseStartTimeRef.current = Date.now();
+      console.log('⏸️ Quiz pausiert (App im Hintergrund)');
+    },
+    () => {
+      if (pauseStartTimeRef.current) {
+        const pausedDuration = Date.now() - pauseStartTimeRef.current;
+        totalPausedTimeRef.current += pausedDuration;
+        console.log(`▶️ Quiz fortgesetzt (${Math.floor(pausedDuration / 1000)}s pausiert)`);
+        pauseStartTimeRef.current = null;
+      }
+    }
+  );
 
   useEffect(() => {
     if (!state || !state.sessionId) {
@@ -53,8 +73,16 @@ export function ResumeQuizPage() {
   const checkAnswer = () => {
     if (selectedAnswers.length === 0) return;
 
-    const timeSpent = Math.floor((Date.now() - questionStartTime) / 1000);
+    const rawTime = Date.now() - questionStartTime;
+    const timeSpent = Math.floor((rawTime - totalPausedTimeRef.current) / 1000);
     const isCorrect = areAnswersCorrect(selectedAnswers, currentQuestion.correctAnswerIndices);
+
+    totalPausedTimeRef.current = 0;
+
+    // Zeit speichern
+    const newTimes = [...questionTimes];
+    newTimes[currentQuestionIndex] = timeSpent;
+    setQuestionTimes(newTimes);
 
     if (state.mode === 'dry-run') {
       setShowFeedback(true);
@@ -76,6 +104,7 @@ export function ResumeQuizPage() {
         setCurrentQuestionIndex(nextIndex);
         setSelectedAnswers([]);
         setQuestionStartTime(Date.now());
+        totalPausedTimeRef.current = 0;
         
         // Speichere Fortschritt
         db.sessions.update(state.sessionId, {
@@ -95,6 +124,7 @@ export function ResumeQuizPage() {
       setSelectedAnswers([]);
       setShowFeedback(false);
       setQuestionStartTime(Date.now());
+      totalPausedTimeRef.current = 0;
       
       // Speichere Fortschritt
       db.sessions.update(state.sessionId, {
@@ -102,18 +132,21 @@ export function ResumeQuizPage() {
         selectedAnswersMap: Object.fromEntries(allAnswers)
       });
     } else {
-      finishQuiz(allAnswers, Math.floor((Date.now() - questionStartTime) / 1000));
+      const lastTime = questionTimes[currentQuestionIndex] || 60;
+      finishQuiz(allAnswers, lastTime);
     }
   };
 
   const finishQuiz = async (answers: Map<number, number[]>, lastQuestionTime: number) => {
     const questionResults: QuestionResult[] = [];
     let correctCount = 0;
+    const times = [...questionTimes, lastQuestionTime];
 
     for (let i = 0; i < questions.length; i++) {
       const question = questions[i];
       const userAnswers = answers.get(i) || [];
       const isCorrect = areAnswersCorrect(userAnswers, question.correctAnswerIndices);
+      const timeForQuestion = times[i] || 60;
       
       if (isCorrect) correctCount++;
 
@@ -121,21 +154,26 @@ export function ResumeQuizPage() {
         questionId: question.id!,
         selectedAnswers: userAnswers,
         correct: isCorrect,
-        timeSpent: i === questions.length - 1 ? lastQuestionTime : 60
+        timeSpent: timeForQuestion
       };
       
       questionResults.push(result);
 
       if (state.mode === 'exam' && question.id) {
-        await updateQuestionStats(question.id, isCorrect, result.timeSpent);
+        await updateQuestionStats(question.id, isCorrect, timeForQuestion);
       }
     }
+
+    const totalTimeSpent = times.reduce((sum, time) => sum + time, 0);
+    const averageTimePerQuestion = totalTimeSpent / questions.length;
 
     // Session aktualisieren
     await db.sessions.update(state.sessionId, {
       completedAt: new Date(),
       correctAnswers: correctCount,
-      questionResults
+      questionResults,
+      totalTimeSpent,
+      averageTimePerQuestion
     });
 
     setResults(questionResults);
@@ -165,6 +203,18 @@ export function ResumeQuizPage() {
     const correctCount = results.filter(r => r.correct).length;
     const percentage = (correctCount / results.length) * 100;
     const passed = percentage >= 70;
+    
+    // Zeit-Analyse
+    const totalTime = results.reduce((sum, r) => sum + r.timeSpent, 0);
+    const avgTime = totalTime / results.length;
+    
+    // Prüfungs-Bereitschaft
+    const examReadiness = checkExamReadiness({
+      totalTimeSpent: totalTime,
+      averageTimePerQuestion: avgTime,
+      correctAnswers: correctCount,
+      totalQuestions: results.length
+    });
 
     return (
       <Container className="py-4">
@@ -202,6 +252,13 @@ export function ResumeQuizPage() {
                   <p className="lead">
                     {correctCount} von {results.length} Fragen richtig beantwortet
                   </p>
+                  <div className="text-muted">
+                    <small>
+                      ⏱️ {Math.floor(totalTime / 60)}:{String(totalTime % 60).padStart(2, '0')} Min
+                      {' · '}
+                      Ø {avgTime.toFixed(0)} Sek/Frage
+                    </small>
+                  </div>
                 </div>
 
                 <Alert variant={passed ? 'success' : 'warning'}>
@@ -218,6 +275,14 @@ export function ResumeQuizPage() {
                     </p>
                   )}
                 </Alert>
+
+                {/* Prüfungs-Tempo Analyse */}
+                {examReadiness && (
+                  <Alert variant={examReadiness.ready ? 'info' : 'warning'} className="mt-3">
+                    <strong>⏱️ Prüfungs-Tempo Analyse:</strong>
+                    <p className="mb-0 mt-2">{examReadiness.message}</p>
+                  </Alert>
+                )}
 
                 <div className="d-grid gap-2 mt-4">
                   <Button variant="primary" onClick={() => navigate('/quiz/new')} size="lg">

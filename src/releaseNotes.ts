@@ -19,6 +19,36 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '3.10.1',
+    message: '⏱️ Zeit-Tracking komplett! Präzise Zeitmessung mit Pause-Erkennung, Prüfungs-Tempo-Analyse, Zeit-Trend-Diagramm, intelligentes Feedback für optimale Prüfungsvorbereitung.',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '3.10.0',
+    message: 'Zeit-Tracking & Tempo-Analyse vollständig implementiert',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.9.3',
+    message: 'Animationen synchronisiert',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.9.2',
+    message: 'TCCD-Logo als Badge-Circle',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.9.1',
+    message: 'TCCD-Logo auf orangenem Hintergrund korrigiert',
+    date: '2025-10-03'
+  },
+
+  {
     version: '3.9.0',
     message: '🎨 TYPO3 Brand Guidelines komplett! Offizielle Farben & Fonts, erweiterte Fragenverwaltung mit Filter & Sortierung, klickbare PDF-Referenzen, TCCD-Logo Integration, perfekte Dark Mode Kontraste.',
     date: '2025-10-04'

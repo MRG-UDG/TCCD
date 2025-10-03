@@ -1,9 +1,10 @@
 import { Container, Row, Col, Card, Button, Form, Alert, ProgressBar, Badge } from 'react-bootstrap';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { QuizConfig, selectQuestions, updateQuestionStats } from '../utils/quizLogic';
+import { QuizConfig, selectQuestions, updateQuestionStats, checkExamReadiness } from '../utils/quizLogic';
 import { Question, QuestionResult, db } from '../db/database';
 import { navigateToPDFPage } from '../utils/pdfNavigation';
+import { usePageVisibility } from '../hooks/usePageVisibility';
 
 export function QuizPage() {
   const location = useLocation();
@@ -16,10 +17,30 @@ export function QuizPage() {
   const [showFeedback, setShowFeedback] = useState(false);
   const [sessionId, setSessionId] = useState<number | null>(null);
   const [allAnswers, setAllAnswers] = useState<Map<number, number[]>>(new Map());
-  // const [startTime, setStartTime] = useState(Date.now());
   const [questionStartTime, setQuestionStartTime] = useState(Date.now());
+  const [questionTimes, setQuestionTimes] = useState<number[]>([]); // Zeit pro Frage
   const [isFinished, setIsFinished] = useState(false);
   const [results, setResults] = useState<QuestionResult[]>([]);
+  const pauseStartTimeRef = useRef<number | null>(null);
+  const totalPausedTimeRef = useRef(0);
+
+  // Page Visibility: Pausiere Zeitmessung wenn App im Hintergrund
+  usePageVisibility(
+    () => {
+      // App geht in Hintergrund - merke Pause-Startzeit
+      pauseStartTimeRef.current = Date.now();
+      console.log('⏸️ Quiz pausiert (App im Hintergrund)');
+    },
+    () => {
+      // App kommt zurück - berechne pausierte Zeit
+      if (pauseStartTimeRef.current) {
+        const pausedDuration = Date.now() - pauseStartTimeRef.current;
+        totalPausedTimeRef.current += pausedDuration;
+        console.log(`▶️ Quiz fortgesetzt (${Math.floor(pausedDuration / 1000)}s pausiert)`);
+        pauseStartTimeRef.current = null;
+      }
+    }
+  );
 
   useEffect(() => {
     if (!config) {
@@ -84,8 +105,18 @@ export function QuizPage() {
   const checkAnswer = () => {
     if (selectedAnswers.length === 0) return;
 
-    const timeSpent = Math.floor((Date.now() - questionStartTime) / 1000);
+    // Berechne Zeit abzüglich Pausen
+    const rawTime = Date.now() - questionStartTime;
+    const timeSpent = Math.floor((rawTime - totalPausedTimeRef.current) / 1000);
     const isCorrect = areAnswersCorrect(selectedAnswers, currentQuestion.correctAnswerIndices);
+
+    // Reset pausierte Zeit für nächste Frage
+    totalPausedTimeRef.current = 0;
+
+    // Zeit speichern
+    const newTimes = [...questionTimes];
+    newTimes[currentQuestionIndex] = timeSpent;
+    setQuestionTimes(newTimes);
 
     // In Dry-Run Modus: Feedback zeigen
     if (config.mode === 'dry-run') {
@@ -119,6 +150,7 @@ export function QuizPage() {
         setCurrentQuestionIndex(currentQuestionIndex + 1);
         setSelectedAnswers([]);
         setQuestionStartTime(Date.now());
+        totalPausedTimeRef.current = 0; // Reset Pausen-Counter
       } else {
         finishQuiz(newAnswers, timeSpent);
       }
@@ -131,7 +163,8 @@ export function QuizPage() {
       setCurrentQuestionIndex(nextIndex);
       setSelectedAnswers([]);
       setShowFeedback(false);
-      setQuestionStartTime(Date.now());
+      setQuestionStartTime(Date.now()); // Neue Zeit für nächste Frage
+      totalPausedTimeRef.current = 0; // Reset Pausen-Counter
       
       // Speichere aktuellen Fortschritt
       if (sessionId) {
@@ -141,28 +174,33 @@ export function QuizPage() {
         });
       }
     } else {
-      // Im Dry-Run Modus: allAnswers ist bereits gefüllt durch checkAnswer
-      finishQuiz(allAnswers, Math.floor((Date.now() - questionStartTime) / 1000));
+      // Letzte Frage: Zeit wurde bereits in checkAnswer gespeichert
+      const lastTime = questionTimes[currentQuestionIndex] || 60;
+      finishQuiz(allAnswers, lastTime);
     }
   };
 
   const finishQuiz = async (answers: Map<number, number[]>, lastQuestionTime: number) => {
     const questionResults: QuestionResult[] = [];
     let correctCount = 0;
+    const times = [...questionTimes, lastQuestionTime]; // Letzte Frage hinzufügen
 
     console.log('=== Quiz Auswertung Start ===');
     console.log('Anzahl Fragen:', questions.length);
     console.log('Anzahl gespeicherter Antworten:', answers.size);
+    console.log('Zeiten pro Frage:', times);
 
     for (let i = 0; i < questions.length; i++) {
       const question = questions[i];
       const userAnswers = answers.get(i) || [];
       const isCorrect = areAnswersCorrect(userAnswers, question.correctAnswerIndices);
+      const timeForQuestion = times[i] || 60;
       
       console.log(`Frage ${i + 1}:`);
       console.log('  Benutzer-Antworten:', userAnswers);
       console.log('  Korrekte Antworten:', question.correctAnswerIndices);
       console.log('  Ergebnis:', isCorrect ? '✓ Richtig' : '✗ Falsch');
+      console.log('  Zeit:', timeForQuestion, 'Sekunden');
       
       if (isCorrect) correctCount++;
 
@@ -170,28 +208,35 @@ export function QuizPage() {
         questionId: question.id!,
         selectedAnswers: userAnswers,
         correct: isCorrect,
-        timeSpent: i === questions.length - 1 ? lastQuestionTime : 60 // Durchschnitt
+        timeSpent: timeForQuestion
       };
       
       questionResults.push(result);
 
       // Statistik aktualisieren (nur im Exam-Modus, im Dry-Run bereits erledigt)
       if (config.mode === 'exam' && question.id) {
-        await updateQuestionStats(question.id, isCorrect, result.timeSpent);
+        await updateQuestionStats(question.id, isCorrect, timeForQuestion);
       }
     }
+
+    const totalTimeSpent = times.reduce((sum, time) => sum + time, 0);
+    const averageTimePerQuestion = totalTimeSpent / questions.length;
 
     console.log('=== Endergebnis ===');
     console.log('Richtige Antworten:', correctCount);
     console.log('Gesamt Fragen:', questions.length);
     console.log('Prozent:', (correctCount / questions.length * 100).toFixed(1) + '%');
+    console.log('Gesamtzeit:', totalTimeSpent, 'Sekunden (', (totalTimeSpent / 60).toFixed(1), 'Minuten)');
+    console.log('Durchschnitt pro Frage:', averageTimePerQuestion.toFixed(1), 'Sekunden');
 
     // Session aktualisieren
     if (sessionId) {
       await db.sessions.update(sessionId, {
         completedAt: new Date(),
         correctAnswers: correctCount,
-        questionResults
+        questionResults,
+        totalTimeSpent,
+        averageTimePerQuestion
       });
     }
 
@@ -222,6 +267,18 @@ export function QuizPage() {
     const correctCount = results.filter(r => r.correct).length;
     const percentage = (correctCount / results.length) * 100;
     const passed = percentage >= 70;
+    
+    // Zeit-Analyse
+    const totalTime = results.reduce((sum, r) => sum + r.timeSpent, 0);
+    const avgTime = totalTime / results.length;
+    
+    // Prüfungs-Bereitschaft (nur für Exam-Modus relevant)
+    const examReadiness = config.mode === 'exam' ? checkExamReadiness({
+      totalTimeSpent: totalTime,
+      averageTimePerQuestion: avgTime,
+      correctAnswers: correctCount,
+      totalQuestions: results.length
+    }) : null;
 
     return (
       <Container className="py-4">
@@ -259,6 +316,13 @@ export function QuizPage() {
                   <p className="lead">
                     {correctCount} von {results.length} Fragen richtig beantwortet
                   </p>
+                  <div className="text-muted">
+                    <small>
+                      ⏱️ {Math.floor(totalTime / 60)}:{String(totalTime % 60).padStart(2, '0')} Min
+                      {' · '}
+                      Ø {avgTime.toFixed(0)} Sek/Frage
+                    </small>
+                  </div>
                 </div>
 
                 <Alert variant={passed ? 'success' : 'warning'}>
@@ -275,6 +339,14 @@ export function QuizPage() {
                     </p>
                   )}
                 </Alert>
+
+                {/* Prüfungs-Tempo Analyse (nur im Exam-Modus) */}
+                {examReadiness && (
+                  <Alert variant={examReadiness.ready ? 'info' : 'warning'} className="mt-3">
+                    <strong>⏱️ Prüfungs-Tempo Analyse:</strong>
+                    <p className="mb-0 mt-2">{examReadiness.message}</p>
+                  </Alert>
+                )}
 
                 <div className="d-grid gap-2 mt-4">
                   <Button variant="primary" onClick={() => navigate('/quiz/new')} size="lg">
