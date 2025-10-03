@@ -90,11 +90,27 @@ export function HomePage() {
     <Container className="py-5">
       <Row className="mb-5">
         <Col>
+          <div className="text-center mb-4">
+            <div className="d-flex justify-content-center align-items-center gap-3 flex-wrap mb-3">
+              <img 
+                src="/typo3-1200px-transparent.png" 
+                alt="TYPO3 Logo" 
+                className="typo3-logo-home"
+              />
+              <span style={{ fontSize: '2rem', color: 'var(--typo3-mid-grey)' }} className="d-none d-sm-inline">→</span>
+              <img 
+                src="/tccd.svg" 
+                alt="TCCD Certified Developer" 
+                style={{ height: '80px', width: 'auto' }}
+                title="Dein Ziel: TYPO3 CMS Certified Developer"
+              />
+            </div>
+          </div>
           <h1 className="display-4 text-center mb-3">
             TCCD Quiz Trainer
           </h1>
           <p className="lead text-center text-muted">
-            Bereite dich optimal auf die TYPO3 Certified Developer Zertifizierung vor
+            Dein Weg zur TYPO3 CMS Certified Developer Zertifizierung
           </p>
         </Col>
       </Row>

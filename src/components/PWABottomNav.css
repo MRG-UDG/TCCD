@@ -18,6 +18,24 @@
   -webkit-backdrop-filter: blur(10px);
 }
 
+/* TCCD Logo Watermark in Bottom Nav */
+.pwa-bottom-nav::before {
+  content: '';
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 35px;
+  height: 50px;
+  background-image: url('/tccd.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
 /* Dark mode specific styling */
 [data-bs-theme="dark"] .pwa-bottom-nav {
   background: var(--bs-dark);
@@ -31,11 +49,27 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-decoration: none;
+  text-decoration: none !important;
   color: var(--bs-secondary-color);
   transition: all 0.2s ease;
   padding: 8px 0;
   position: relative;
+  z-index: 1;
+}
+
+/* Explicitly remove underline for all states */
+.pwa-nav-item:hover,
+.pwa-nav-item:focus,
+.pwa-nav-item:active,
+.pwa-nav-item.active {
+  text-decoration: none !important;
+}
+
+/* Remove underline from all child elements */
+.pwa-nav-item *,
+.pwa-nav-icon,
+.pwa-nav-label {
+  text-decoration: none !important;
 }
 
 .pwa-nav-item:hover {

@@ -19,6 +19,144 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '3.9.0',
+    message: '🎨 TYPO3 Brand Guidelines komplett! Offizielle Farben & Fonts, erweiterte Fragenverwaltung mit Filter & Sortierung, klickbare PDF-Referenzen, TCCD-Logo Integration, perfekte Dark Mode Kontraste.',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '3.8.3',
+    message: 'Quiz-Position wird beim PDF-Besuch beibehalten',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.8.2',
+    message: 'PDF-Seitenverweise auf Quiz-Seiten verlinkt',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.8.1',
+    message: 'Dark Mode Textfarben korrigiert',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.8.0',
+    message: 'TCCD-Logo vollständig integriert - Alle 7 Platzierungen',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.7.1',
+    message: 'PDF-Seiten-Offset korrigiert',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.7.0',
+    message: 'PDF-Seiten-Navigation vollständig implementiert',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.6.8',
+    message: 'Mobile-optimierte Tabelle',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.6.7',
+    message: 'Card-Abstände optimiert',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.6.6',
+    message: 'Responsive Layout-Verbesserung',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.6.5',
+    message: 'Hover-Lesbarkeit für Outline-Primary Buttons verbessert',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.6.4',
+    message: 'Study Guide Button mit voller Funktionalität',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.6.3',
+    message: 'Fragenverwaltung in Einstellungen hinzugefügt',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.6.2',
+    message: 'Badge-Farbe in hervorgehobenen Antworten korrigiert',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.6.1',
+    message: 'Darkmode Verbesserungen',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.6.0',
+    message: 'Vollständige TYPO3 Brand Guidelines Implementation',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.5.0',
+    message: 'Neue Sortier-Funktion',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.4.1',
+    message: 'Fragen verschoben',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.4.0',
+    message: 'Fragenverwaltung',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.3.1',
+    message: 'Verbesserte Textfarbe im Darkmode',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.3.0',
+    message: 'Offizielle TYPO3 Farbpalette implementiert',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.2.2',
+    message: 'Nach oben Scrollen bei Menüwechsel',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.2.1',
+    message: 'Ein paar CSS Verbesserungen',
+    date: '2025-10-03'
+  },
+
+  {
     version: '3.2.0',
     message: 'Offene Quiz-Verwaltung',
     date: '2025-10-03'

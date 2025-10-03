@@ -1,60 +1,153 @@
 /* TYPO3 TCCD Quiz App - Custom Styles with TYPO3 Orange */
 
 /* ========================================
+   TYPO3 Brand Fonts
+   ======================================== */
+/* Source Sans Pro - Primary Font (TYPO3 Standard) */
+@font-face {
+  font-family: 'Source Sans Pro';
+  src: url('/Fonts/SourceSansPro/SourceSansPro-Regular.otf.woff2') format('woff2'),
+       url('/Fonts/SourceSansPro/SourceSansPro-Regular.otf.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Sans Pro';
+  src: url('/Fonts/SourceSansPro/SourceSansPro-Light.otf.woff2') format('woff2'),
+       url('/Fonts/SourceSansPro/SourceSansPro-Light.otf.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Sans Pro';
+  src: url('/Fonts/SourceSansPro/SourceSansPro-Bold.otf.woff2') format('woff2'),
+       url('/Fonts/SourceSansPro/SourceSansPro-Bold.otf.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Share - Headlines Font (TYPO3 Accent) */
+@font-face {
+  font-family: 'Share';
+  src: url('/Fonts/Share/share-v8-latin-regular.woff2') format('woff2'),
+       url('/Fonts/Share/share-v8-latin-regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Share';
+  src: url('/Fonts/Share/share-v8-latin-700.woff2') format('woff2'),
+       url('/Fonts/Share/share-v8-latin-700.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ========================================
    TYPO3 Brand Colors & Theme Variables
+   Official TYPO3 Brand Guidelines Colors
    ======================================== */
 :root,
 [data-bs-theme="light"] {
-  /* Primary TYPO3 Orange */
-  --typo3-orange: #FE8600;
-  --typo3-orange-dark: #E57700;
-  --typo3-orange-darker: #CC6900;
-  --typo3-orange-light: #FF9D33;
-  --typo3-orange-lighter: #FFB566;
+  /* Primary TYPO3 Orange - Key Orange */
+  --typo3-key-orange: #FF8700;
+  --typo3-orange: #FF8700; /* Alias for backward compatibility */
+  
+  /* Stage Orange Varianten (Official Brand Guidelines) */
+  --typo3-orange-dark: #C95E02;    /* Stage Orange Dark */
+  --typo3-orange-mid: #ED6D05;     /* Stage Orange Mid */
+  --typo3-orange-light: #FAB85C;   /* Stage Orange Light */
+  
+  /* Legacy compatibility */
+  --typo3-orange-darker: #C95E02;
+  --typo3-orange-lighter: #FAB85C;
   --typo3-orange-pale: #FFF5EB;
   
+  /* TYPO3 Secondary Colors (Official Brand Guidelines) */
+  --typo3-petrol: #006792;
+  --typo3-blue: #0080C9;
+  
+  /* TYPO3 Grayscale (Official Brand Guidelines) */
+  --typo3-black: #000000;
+  --typo3-anthracite: #313130;
+  --typo3-dark-grey: #515151;
+  --typo3-mid-grey: #8C8C8C;
+  --typo3-light-grey: #B9B9B9;
+  --typo3-super-light-grey: #F4F4F4;
+  
   /* Bootstrap primary color override */
-  --bs-primary: #FE8600;
-  --bs-primary-rgb: 254, 134, 0;
+  --bs-primary: #FF8700;
+  --bs-primary-rgb: 255, 135, 0;
+  
+  /* Bootstrap secondary/info with TYPO3 colors */
+  --bs-secondary: #006792;
+  --bs-secondary-rgb: 0, 103, 146;
+  --bs-info: #0080C9;
+  --bs-info-rgb: 0, 128, 201;
   
   /* Derived colors for various states */
-  --bs-primary-hover: #E57700;
-  --bs-primary-active: #CC6900;
-  --bs-primary-border-subtle: #FFB566;
+  --bs-primary-hover: #ED6D05;
+  --bs-primary-active: #C95E02;
+  --bs-primary-border-subtle: #FAB85C;
   --bs-primary-bg-subtle: #FFF5EB;
-  --bs-primary-text-emphasis: #CC6900;
+  --bs-primary-text-emphasis: #C95E02;
   
   /* Link colors */
-  --bs-link-color: #FE8600;
-  --bs-link-hover-color: #E57700;
+  --bs-link-color: #FF8700;
+  --bs-link-hover-color: #ED6D05;
+  
+  /* TYPO3 Spacing System (8px Grid) */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
 }
 
-/* Dark Theme Override */
+/* Dark Theme Override with Official TYPO3 Grayscale */
 [data-bs-theme="dark"] {
-  /* Dark mode specific adjustments */
-  --bs-body-bg: #1a1a1a;
-  --bs-body-color: #e9ecef;
+  /* Dark mode with official TYPO3 grays */
+  --bs-body-bg: #313130;                    /* TYPO3 Anthracite */
+  --bs-body-color: #F4F4F4;                 /* TYPO3 Super Light Grey */
   --bs-emphasis-color: #fff;
-  --bs-border-color: #404040;
+  --bs-border-color: #515151;               /* TYPO3 Dark Grey */
   
   /* Keep TYPO3 Orange consistent in dark mode */
-  --typo3-orange: #FE8600;
-  --typo3-orange-dark: #E57700;
-  --typo3-orange-darker: #CC6900;
-  --typo3-orange-light: #FF9D33;
-  --typo3-orange-lighter: #FFB566;
+  --typo3-key-orange: #FF8700;
+  --typo3-orange: #FF8700;
+  --typo3-orange-dark: #C95E02;
+  --typo3-orange-mid: #ED6D05;
+  --typo3-orange-light: #FAB85C;
+  --typo3-orange-darker: #C95E02;
+  --typo3-orange-lighter: #FAB85C;
   --typo3-orange-pale: #2a2017;
   
-  /* Dark mode card styling */
-  --bs-card-bg: #2d2d2d;
-  --bs-card-border-color: #404040;
+  /* Secondary colors stay the same */
+  --typo3-petrol: #006792;
+  --typo3-blue: #0080C9;
+  
+  /* Dark mode card styling with TYPO3 grays */
+  --bs-card-bg: #515151;                    /* TYPO3 Dark Grey */
+  --bs-card-border-color: #8C8C8C;          /* TYPO3 Mid Grey */
+  
+  /* Adjust text colors */
+  --bs-secondary-color: #B9B9B9;            /* TYPO3 Light Grey */
+  --bs-tertiary-color: #8C8C8C;             /* TYPO3 Mid Grey */
 }
 
 /* ========================================
    Global Base Styles
    ======================================== */
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+  font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -62,6 +155,17 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Headlines with Share Font */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+  font-family: 'Share', 'Source Sans Pro', sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 code {
@@ -136,6 +240,81 @@ code {
   color: white;
 }
 
+/* Secondary Buttons with Petrol */
+.btn-secondary {
+  background-color: var(--typo3-petrol);
+  border-color: var(--typo3-petrol);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #005580;
+  border-color: #005580;
+  color: white;
+}
+
+.btn-secondary:focus,
+.btn-secondary:active,
+.btn-secondary.active {
+  background-color: #004466;
+  border-color: #004466;
+  box-shadow: 0 0 0 0.25rem rgba(0, 103, 146, 0.25);
+}
+
+/* Info Buttons with Blue */
+.btn-info {
+  background-color: var(--typo3-blue);
+  border-color: var(--typo3-blue);
+  color: white;
+}
+
+.btn-info:hover {
+  background-color: #0070b0;
+  border-color: #0070b0;
+  color: white;
+}
+
+.btn-info:focus,
+.btn-info:active,
+.btn-info.active {
+  background-color: #006099;
+  border-color: #006099;
+  box-shadow: 0 0 0 0.25rem rgba(0, 128, 201, 0.25);
+}
+
+/* Outline variants for Secondary and Info */
+.btn-outline-secondary {
+  color: var(--typo3-petrol);
+  border-color: var(--typo3-petrol);
+}
+
+.btn-outline-secondary:hover {
+  background-color: var(--typo3-petrol);
+  border-color: var(--typo3-petrol);
+  color: white;
+}
+
+.btn-outline-info {
+  color: var(--typo3-blue);
+  border-color: var(--typo3-blue);
+}
+
+.btn-outline-info:hover {
+  background-color: var(--typo3-blue);
+  border-color: var(--typo3-blue);
+  color: white;
+}
+
+/* Fix for outline-primary text color on hover */
+.btn-outline-primary:hover,
+.btn-outline-primary:hover * {
+  color: white !important;
+}
+
+.btn-outline-primary:hover .text-muted {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
 /* ========================================
    Links with TYPO3 Orange
    ======================================== */
@@ -150,7 +329,7 @@ a:hover {
 }
 
 /* ========================================
-   Cards
+   Cards with TYPO3 Accent Styles
    ======================================== */
 .card {
   transition: transform 0.2s, box-shadow 0.2s;
@@ -168,11 +347,102 @@ a:hover {
   color: white;
 }
 
+.card-header.bg-secondary {
+  background-color: var(--typo3-petrol) !important;
+  color: white;
+}
+
+.card-header.bg-info {
+  background-color: var(--typo3-blue) !important;
+  color: white;
+}
+
+/* Card with colored left border accent */
+.card-accent-left-primary {
+  border-left: 4px solid var(--typo3-orange);
+}
+
+.card-accent-left-secondary {
+  border-left: 4px solid var(--typo3-petrol);
+}
+
+.card-accent-left-info {
+  border-left: 4px solid var(--typo3-blue);
+}
+
+/* Card with colored top border accent */
+.card-accent-top-primary {
+  border-top: 3px solid var(--typo3-orange);
+}
+
+.card-accent-top-secondary {
+  border-top: 3px solid var(--typo3-petrol);
+}
+
+.card-accent-top-info {
+  border-top: 3px solid var(--typo3-blue);
+}
+
+/* Gradient Cards */
+.card-gradient-primary {
+  background: linear-gradient(135deg, var(--typo3-orange) 0%, var(--typo3-orange-mid) 100%);
+  color: white;
+  border: none;
+}
+
+.card-gradient-secondary {
+  background: linear-gradient(135deg, var(--typo3-petrol) 0%, var(--typo3-blue) 100%);
+  color: white;
+  border: none;
+}
+
 /* ========================================
-   Badges with TYPO3 Orange
+   Badges with TYPO3 Brand Colors
    ======================================== */
 .badge.bg-primary {
   background-color: var(--typo3-orange) !important;
+}
+
+.badge.bg-secondary {
+  background-color: var(--typo3-petrol) !important;
+  color: white !important;
+}
+
+.badge.bg-info {
+  background-color: var(--typo3-blue) !important;
+  color: white !important;
+}
+
+/* Difficulty Badges with Orange Gradations */
+.badge-difficulty-easy {
+  background-color: var(--typo3-orange-light) !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.badge-difficulty-medium {
+  background-color: var(--typo3-orange-mid) !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.badge-difficulty-hard {
+  background-color: var(--typo3-orange-dark) !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.badge-difficulty-mixed {
+  background: linear-gradient(90deg, var(--typo3-orange-light) 0%, var(--typo3-orange-mid) 50%, var(--typo3-orange-dark) 100%);
+  color: white !important;
+  font-weight: 600;
+}
+
+/* Small badges for mobile views */
+.badge-sm {
+  padding: 0.25em 0.5em;
+  font-size: 0.7rem;
+  font-weight: 500;
 }
 
 /* ========================================
@@ -198,12 +468,28 @@ a:hover {
 }
 
 /* ========================================
-   Alerts with TYPO3 Orange
+   Alerts with TYPO3 Brand Colors
    ======================================== */
 .alert-primary {
   background-color: var(--typo3-orange-pale);
   border-color: var(--typo3-orange-light);
   color: var(--typo3-orange-darker);
+}
+
+.alert-info {
+  background-color: rgba(0, 128, 201, 0.1);
+  border-color: var(--typo3-blue);
+  color: var(--typo3-petrol);
+}
+
+[data-bs-theme="dark"] .alert-info {
+  background-color: rgba(0, 128, 201, 0.2);
+  border-color: var(--typo3-blue);
+  color: var(--typo3-super-light-grey);
+}
+
+[data-bs-theme="dark"] .alert-info strong {
+  color: #fff;
 }
 
 /* Original subtle backgrounds bleiben für semantische Farben */
@@ -218,6 +504,68 @@ a:hover {
 /* Primary subtle mit TYPO3 Orange */
 .bg-primary-subtle {
   background-color: var(--typo3-orange-pale) !important;
+}
+
+/* ========================================
+   Quiz Answer Visibility Fix
+   ======================================== */
+/* Force dark text on light-colored backgrounds in both light and dark mode */
+.bg-success-subtle,
+.bg-success-subtle * {
+  color: #000 !important;
+}
+
+/* Exception: Keep badges white */
+.bg-success-subtle .badge {
+  color: white !important;
+}
+
+.bg-danger-subtle,
+.bg-danger-subtle * {
+  color: #000 !important;
+}
+
+/* Exception: Keep badges white */
+.bg-danger-subtle .badge {
+  color: white !important;
+}
+
+.bg-primary-subtle,
+.bg-primary-subtle * {
+  color: #000 !important;
+}
+
+/* Exception: Keep badges white */
+.bg-primary-subtle .badge {
+  color: white !important;
+}
+
+/* Override for dark mode specifically */
+[data-bs-theme="dark"] .bg-success-subtle,
+[data-bs-theme="dark"] .bg-success-subtle *:not(.badge) {
+  color: #000 !important;
+}
+
+[data-bs-theme="dark"] .bg-success-subtle .badge {
+  color: white !important;
+}
+
+[data-bs-theme="dark"] .bg-danger-subtle,
+[data-bs-theme="dark"] .bg-danger-subtle *:not(.badge) {
+  color: #000 !important;
+}
+
+[data-bs-theme="dark"] .bg-danger-subtle .badge {
+  color: white !important;
+}
+
+[data-bs-theme="dark"] .bg-primary-subtle,
+[data-bs-theme="dark"] .bg-primary-subtle *:not(.badge) {
+  color: white !important;
+}
+
+[data-bs-theme="dark"] .bg-primary-subtle .badge {
+  color: white !important;
 }
 
 /* ========================================
@@ -288,6 +636,14 @@ a:hover {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
+.stat-card.stat-card-secondary {
+  background: linear-gradient(135deg, var(--typo3-petrol) 0%, var(--typo3-blue) 100%);
+}
+
+.stat-card.stat-card-success {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
 .stat-card .stat-value {
   font-size: 2.5rem;
   font-weight: bold;
@@ -327,10 +683,18 @@ footer {
 }
 
 /* ========================================
-   Utility Classes
+   Utility Classes with TYPO3 Brand Colors
    ======================================== */
 .text-typo3 {
   color: var(--typo3-orange) !important;
+}
+
+.text-typo3-petrol {
+  color: var(--typo3-petrol) !important;
+}
+
+.text-typo3-blue {
+  color: var(--typo3-blue) !important;
 }
 
 .bg-typo3 {
@@ -338,12 +702,57 @@ footer {
   color: white;
 }
 
+.bg-typo3-petrol {
+  background-color: var(--typo3-petrol) !important;
+  color: white;
+}
+
+.bg-typo3-blue {
+  background-color: var(--typo3-blue) !important;
+  color: white;
+}
+
 .border-typo3 {
   border-color: var(--typo3-orange) !important;
 }
 
+.border-typo3-petrol {
+  border-color: var(--typo3-petrol) !important;
+}
+
 .bg-typo3-light {
   background-color: var(--typo3-orange-pale) !important;
+}
+
+/* Spacing Utility Classes */
+.m-spacing-xs { margin: var(--spacing-xs) !important; }
+.m-spacing-sm { margin: var(--spacing-sm) !important; }
+.m-spacing-md { margin: var(--spacing-md) !important; }
+.m-spacing-lg { margin: var(--spacing-lg) !important; }
+.m-spacing-xl { margin: var(--spacing-xl) !important; }
+.m-spacing-xxl { margin: var(--spacing-xxl) !important; }
+
+.p-spacing-xs { padding: var(--spacing-xs) !important; }
+.p-spacing-sm { padding: var(--spacing-sm) !important; }
+.p-spacing-md { padding: var(--spacing-md) !important; }
+.p-spacing-lg { padding: var(--spacing-lg) !important; }
+.p-spacing-xl { padding: var(--spacing-xl) !important; }
+.p-spacing-xxl { padding: var(--spacing-xxl) !important; }
+
+.gap-spacing-xs { gap: var(--spacing-xs) !important; }
+.gap-spacing-sm { gap: var(--spacing-sm) !important; }
+.gap-spacing-md { gap: var(--spacing-md) !important; }
+.gap-spacing-lg { gap: var(--spacing-lg) !important; }
+.gap-spacing-xl { gap: var(--spacing-xl) !important; }
+.gap-spacing-xxl { gap: var(--spacing-xxl) !important; }
+
+/* Card accent styles */
+.card-accent-top {
+  border-top: 3px solid var(--typo3-orange-mid);
+}
+
+.card-accent-left {
+  border-left: 4px solid var(--typo3-blue);
 }
 
 /* ========================================
@@ -374,17 +783,49 @@ footer {
   border-color: var(--bs-card-border-color);
 }
 
+[data-bs-theme="dark"] .card-header {
+  background-color: var(--typo3-dark-grey);
+  border-color: var(--typo3-mid-grey);
+  color: var(--typo3-super-light-grey);
+}
+
+[data-bs-theme="dark"] .card-header.bg-light {
+  background-color: var(--typo3-dark-grey) !important;
+  color: var(--typo3-super-light-grey) !important;
+}
+
+[data-bs-theme="dark"] .card-body {
+  background-color: var(--bs-card-bg);
+  color: var(--typo3-super-light-grey);
+}
+
 [data-bs-theme="dark"] .quiz-question {
   background-color: var(--bs-card-bg);
   border-color: var(--bs-card-border-color);
 }
 
 [data-bs-theme="dark"] .bg-light {
-  background-color: #2d2d2d !important;
+  background-color: var(--typo3-dark-grey) !important;
 }
 
 [data-bs-theme="dark"] .text-muted {
-  color: #adb5bd !important;
+  color: var(--typo3-light-grey) !important;
+}
+
+[data-bs-theme="dark"] small.text-muted {
+  color: var(--typo3-light-grey) !important;
+}
+
+/* Dark Mode Button Outline Improvements */
+[data-bs-theme="dark"] .btn-outline-secondary {
+  color: var(--typo3-light-grey);
+  border-color: var(--typo3-mid-grey);
+}
+
+[data-bs-theme="dark"] .btn-outline-secondary:hover {
+  background-color: var(--typo3-petrol);
+  border-color: var(--typo3-petrol);
+  color: white;
 }
 
 [data-bs-theme="dark"] .modal-content {
@@ -402,6 +843,146 @@ footer {
   border-color: var(--bs-border-color);
 }
 
+[data-bs-theme="dark"] .alert-info {
+  background-color: rgba(0, 128, 201, 0.2);
+  border-color: var(--typo3-blue);
+  color: var(--typo3-super-light-grey);
+}
+
+[data-bs-theme="dark"] .alert-info strong {
+  color: #fff;
+}
+
+/* Dark Mode Form Controls */
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select {
+  background-color: var(--typo3-dark-grey);
+  border-color: var(--typo3-mid-grey);
+  color: var(--typo3-super-light-grey);
+}
+
+[data-bs-theme="dark"] .form-control:focus,
+[data-bs-theme="dark"] .form-select:focus {
+  background-color: var(--typo3-dark-grey);
+  border-color: var(--typo3-orange-light);
+  color: var(--typo3-super-light-grey);
+  box-shadow: 0 0 0 0.25rem rgba(254, 134, 0, 0.25);
+}
+
+[data-bs-theme="dark"] .form-control::placeholder {
+  color: var(--typo3-mid-grey);
+}
+
+[data-bs-theme="dark"] .form-label {
+  color: var(--typo3-super-light-grey);
+}
+
+[data-bs-theme="dark"] .form-text {
+  color: var(--typo3-light-grey);
+}
+
+/* Dark Mode Form Check (Radio/Checkbox) */
+[data-bs-theme="dark"] .form-check-label {
+  color: var(--typo3-super-light-grey);
+}
+
+[data-bs-theme="dark"] .form-check-input {
+  background-color: var(--typo3-dark-grey);
+  border-color: var(--typo3-mid-grey);
+}
+
+[data-bs-theme="dark"] .form-check-input:checked {
+  background-color: var(--typo3-orange);
+  border-color: var(--typo3-orange);
+}
+
+/* Dark Mode Range Slider */
+[data-bs-theme="dark"] .form-range {
+  background-color: transparent;
+}
+
+[data-bs-theme="dark"] .form-range::-webkit-slider-track {
+  background-color: var(--typo3-dark-grey);
+  border-color: var(--typo3-mid-grey);
+}
+
+[data-bs-theme="dark"] .form-range::-webkit-slider-thumb {
+  background-color: var(--typo3-orange);
+}
+
+[data-bs-theme="dark"] .form-range::-moz-range-track {
+  background-color: var(--typo3-dark-grey);
+  border-color: var(--typo3-mid-grey);
+}
+
+[data-bs-theme="dark"] .form-range::-moz-range-thumb {
+  background-color: var(--typo3-orange);
+}
+
+/* ========================================
+   TYPO3 Logo Styling
+   ======================================== */
+.typo3-logo-home {
+  height: 80px;
+  width: auto;
+  transition: opacity 0.3s ease;
+}
+
+/* Dark mode: Logo wechseln */
+[data-bs-theme="dark"] .typo3-logo-home {
+  content: url('/typo3-white-1200px-transparent.png');
+}
+
+/* TYPO3 Soul as decorative element */
+.typo3-soul-watermark {
+  position: relative;
+  overflow: hidden;
+}
+
+.typo3-soul-watermark::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  background-image: url('/typo3-1200px-transparent.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.03;
+  z-index: 0;
+  pointer-events: none;
+}
+
+[data-bs-theme="dark"] .typo3-soul-watermark::before {
+  background-image: url('/typo3-white-1200px-transparent.png');
+  opacity: 0.05;
+}
+
+.typo3-soul-watermark > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Small soul icon for decorative purposes */
+.typo3-soul-icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background-image: url('/typo3-1200px-transparent.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+[data-bs-theme="dark"] .typo3-soul-icon {
+  background-image: url('/typo3-white-1200px-transparent.png');
+}
+
 /* ========================================
    Responsive Adjustments
    ======================================== */
@@ -416,5 +997,9 @@ footer {
   
   .stat-card .stat-value {
     font-size: 2rem;
+  }
+  
+  .typo3-logo-home {
+    height: 60px;
   }
 }

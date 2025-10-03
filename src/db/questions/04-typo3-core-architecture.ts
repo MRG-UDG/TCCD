@@ -31,6 +31,23 @@ export const typo3CoreArchitectureQuestions: Omit<Question, 'id'>[] = [
     pdfPage: 77
   },
 
+  {  
+    category: 'TYPO3 Core Architecture',
+    question: 'What should backend users with administrator privileges consider to add an Extbase plugin through TypoScript? (3)',
+    answers: [
+      { text: 'Plugins must be explicitly registered in the ext_localconf.php file before they can be used', isCorrect: true },
+      { text: 'Plugins must be registered in the Configuration/Services.yaml file', isCorrect: false },
+      { text: 'Backend users with administrator privileges can use TypoScript to add plugins', isCorrect: true },
+      { text: 'Plugins can be enabled through Admin Tools → Feature Toggles', isCorrect: false },
+      { text: 'The file ext_conf_template.txt must be present for backend users to configure the plugin', isCorrect: true },
+      { text: 'The extension key must be registered at the TYPO3 Extension Repository (TER) for licensing purposes', isCorrect: false }
+    ],
+    correctAnswerIndices: [0, 2, 4],
+    explanation: 'To add Extbase plugin via TypoScript: 1) Register in ext_localconf.php (ExtensionUtility::configurePlugin()). 2) Admins can add via TypoScript (need admin rights for Web → Templates): lib.foobar = EXTBASEPLUGIN with extensionName, pluginName. Old syntax: USER_INT with Bootstrap->run. 3) ext_conf_template.txt for extension config (non-admins can\'t access). Not in Services.yaml or Feature Toggles. No TER registration needed.',
+    difficulty: 'hard',
+    pdfPage: 79
+  },
+
   // ============================================
   // EXTENSION FILES
   // ============================================

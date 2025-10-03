@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Container, Row, Col, Card, Button, Form, Alert, ProgressBar, Badge } from 'react-bootstrap';
 import { Question, QuestionResult, db } from '../db/database';
 import { updateQuestionStats } from '../utils/quizLogic';
+import { navigateToPDFPage } from '../utils/pdfNavigation';
 
 interface ResumeQuizState {
   sessionId: number;
@@ -176,6 +177,26 @@ export function ResumeQuizPage() {
                 </h3>
               </Card.Header>
               <Card.Body>
+                {passed && (
+                  <div className="text-center mb-4">
+                    <img 
+                      src="/tccd.svg" 
+                      alt="TCCD Certified Developer" 
+                      style={{ height: '120px', width: 'auto' }}
+                      className="mb-3"
+                    />
+                  </div>
+                )}
+                {!passed && (
+                  <div className="text-center mb-3">
+                    <img 
+                      src="/tccd.svg" 
+                      alt="TCCD Certified Developer" 
+                      style={{ height: '80px', width: 'auto', opacity: 0.4 }}
+                      className="mb-2"
+                    />
+                  </div>
+                )}
                 <div className="text-center mb-4">
                   <h1 className="display-3">{percentage.toFixed(1)}%</h1>
                   <p className="lead">
@@ -186,7 +207,8 @@ export function ResumeQuizPage() {
                 <Alert variant={passed ? 'success' : 'warning'}>
                   {passed ? (
                     <p className="mb-0">
-                      <strong>Sehr gut!</strong> Du hast die 70% Grenze überschritten und würdest 
+                      <strong>Sehr gut!</strong> Du bist auf dem besten Weg zur TYPO3 CMS Certified Developer Zertifizierung!
+                      Mit {percentage.toFixed(1)}% hast du die 70% Grenze überschritten und würdest 
                       die echte Prüfung bestehen. Weiter so!
                     </p>
                   ) : (
@@ -242,12 +264,17 @@ export function ResumeQuizPage() {
               <div className="d-flex justify-content-between align-items-center">
                 <div>
                   <Badge bg="info" className="me-2">{currentQuestion.category}</Badge>
-                  <Badge bg="secondary">{currentQuestion.difficulty}</Badge>
+                  <Badge className={`badge-difficulty-${currentQuestion.difficulty}`}>{currentQuestion.difficulty}</Badge>
                 </div>
                 {currentQuestion.pdfPage && (
-                  <small className="text-muted" title="TCCD Study Guide Seitenzahl">
-                    📖 PDF S. {currentQuestion.pdfPage}
-                  </small>
+                  <Badge 
+                    bg="success"
+                    style={{ cursor: 'pointer', fontSize: '0.75rem' }}
+                    onClick={() => navigateToPDFPage(navigate, currentQuestion.pdfPage!)}
+                    title="Klicken, um zur PDF-Seite zu springen"
+                  >
+                    📖 S. {currentQuestion.pdfPage}
+                  </Badge>
                 )}
               </div>
             </Card.Header>
@@ -312,10 +339,14 @@ export function ResumeQuizPage() {
                     {currentQuestion.explanation}
                   </p>
                   {currentQuestion.pdfPage && (
-                    <div className="mt-3 pt-3 border-top">
-                      <small className="text-muted">
-                        📖 Mehr Details im TCCD Study Guide auf Seite {currentQuestion.pdfPage}
-                      </small>
+                    <div className="mt-3 pt-3 border-top d-grid">
+                      <Button
+                        variant="outline-success"
+                        size="sm"
+                        onClick={() => navigateToPDFPage(navigate, currentQuestion.pdfPage!)}
+                      >
+                        📚 Zur Seite {currentQuestion.pdfPage} im Study Guide springen
+                      </Button>
                     </div>
                   )}
                 </Alert>

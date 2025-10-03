@@ -281,6 +281,30 @@ export function StatsPage() {
             </Col>
           </Row>
 
+          {/* Prüfungsbereit Alert */}
+          {overallStats.averageSuccessRate >= 70 && (
+            <Row className="mb-4">
+              <Col>
+                <Card className="border-success">
+                  <Card.Body className="d-flex align-items-center gap-3">
+                    <img 
+                      src="/tccd.svg" 
+                      alt="TCCD Certified Developer" 
+                      style={{ height: '70px', width: 'auto', flexShrink: 0 }}
+                    />
+                    <div className="flex-grow-1">
+                      <h5 className="text-success mb-2">🎉 Du bist prüfungsbereit!</h5>
+                      <p className="mb-0">
+                        Mit einer durchschnittlichen Erfolgsrate von <strong>{overallStats.averageSuccessRate.toFixed(1)}%</strong> bist du 
+                        bestens auf die TCCD-Prüfung vorbereitet. Die offizielle Bestehensschwelle liegt bei 70%.
+                      </p>
+                    </div>
+                  </Card.Body>
+                </Card>
+              </Col>
+            </Row>
+          )}
+
           {/* Kategorien-Performance */}
           <Row className="mb-4">
             <Col>

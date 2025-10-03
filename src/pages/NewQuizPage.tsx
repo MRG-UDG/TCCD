@@ -1,6 +1,6 @@
 import { Container, Row, Col, Card, Form, Button, Alert } from 'react-bootstrap';
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { QuizConfig } from '../utils/quizLogic';
 import { db, QuizSession } from '../db/database';
 import { OpenQuizModal } from '../components/OpenQuizModal';
@@ -9,6 +9,7 @@ const MAX_OPEN_SESSIONS = 5;
 
 export function NewQuizPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [config, setConfig] = useState<QuizConfig>({
     difficulty: 'mixed',
     numberOfQuestions: 20,
@@ -21,6 +22,11 @@ export function NewQuizPage() {
   useEffect(() => {
     loadOpenSessions();
   }, []);
+
+  // Scroll to top whenever location changes (page is visited)
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname]);
 
   const loadOpenSessions = async () => {
     const sessions = await db.sessions
@@ -123,8 +129,14 @@ export function NewQuizPage() {
           )}
 
           <Card className="shadow">
-            <Card.Header className="bg-primary text-white">
+            <Card.Header className="bg-primary text-white d-flex align-items-center justify-content-between">
               <h3 className="mb-0">Neues Quiz konfigurieren</h3>
+              <img 
+                src="/tccd.svg" 
+                alt="TCCD" 
+                style={{ height: '45px', width: 'auto', opacity: 0.9 }}
+                title="Dein Ziel: TYPO3 CMS Certified Developer"
+              />
             </Card.Header>
             <Card.Body>
               <Form>

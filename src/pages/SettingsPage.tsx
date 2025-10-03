@@ -1,15 +1,18 @@
 import { Container, Row, Col, Card, Button, ButtonGroup, Alert } from 'react-bootstrap';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { db } from '../db/database';
 import { useTheme } from '../hooks/useTheme';
 import { APP_VERSION } from '../version';
 
 export function SettingsPage() {
+  const navigate = useNavigate();
   const { theme, effectiveTheme, setTheme } = useTheme();
   const [showResetSuccess, setShowResetSuccess] = useState(false);
 
   const handleOpenPDF = () => {
-    window.open('/typo3-certified-developer-3rd-edition-en.pdf', '_blank');
+    // Navigiere zur PDF-Viewer-Seite (gleiche Funktionalität wie Menü-Link)
+    navigate('/pdf');
   };
 
   const handleResetDatabase = async () => {
@@ -111,6 +114,33 @@ export function SettingsPage() {
         </Col>
       </Row>
 
+      {/* Question Management */}
+      <Row className="mb-4">
+        <Col>
+          <Card>
+            <Card.Header>
+              <h5 className="mb-0">📋 Fragenverwaltung</h5>
+            </Card.Header>
+            <Card.Body>
+              <div className="d-grid">
+                <Button 
+                  variant="outline-primary" 
+                  size="lg"
+                  onClick={() => navigate('/questions')}
+                  className="d-flex align-items-center justify-content-between"
+                >
+                  <span>
+                    <strong>Fragen durchsuchen & verwalten</strong>
+                    <small className="d-block text-muted">Alle 113 TCCD-Fragen ansehen und filtern</small>
+                  </span>
+                  <span style={{ fontSize: '1.5rem' }}>🔎</span>
+                </Button>
+              </div>
+            </Card.Body>
+          </Card>
+        </Col>
+      </Row>
+
       {/* Resources */}
       <Row className="mb-4">
         <Col>
@@ -127,11 +157,33 @@ export function SettingsPage() {
                   className="d-flex align-items-center justify-content-between"
                 >
                   <span>
-                    <strong>TCCD Study Guide</strong>
-                    <small className="d-block text-muted">3rd Edition - Offizielles Lernmaterial</small>
+                    <strong>TCCD Study Guide öffnen</strong>
+                    <small className="d-block text-muted">3rd Edition - Offizielles Lernmaterial (PDF)</small>
                   </span>
                   <span style={{ fontSize: '1.5rem' }}>📄</span>
                 </Button>
+              </div>
+            </Card.Body>
+          </Card>
+        </Col>
+      </Row>
+
+      {/* Ziel-Reminder */}
+      <Row className="mb-4">
+        <Col>
+          <Card className="card-accent-left-primary">
+            <Card.Body className="d-flex align-items-center gap-3">
+              <img 
+                src="/tccd.svg" 
+                alt="TCCD Certified Developer" 
+                style={{ height: '70px', width: 'auto', flexShrink: 0 }}
+              />
+              <div className="flex-grow-1">
+                <h5 className="mb-1">🎯 Dein Ziel: TCCD-Zertifizierung</h5>
+                <p className="text-muted mb-0 small">
+                  TYPO3 CMS Certified Developer - Beweise deine Expertise und werde Teil der
+                  weltweiten TYPO3-Community!
+                </p>
               </div>
             </Card.Body>
           </Card>

@@ -118,7 +118,7 @@ function App() {
         
         <footer className="mt-5 py-4 text-center" style={{ backgroundColor: 'var(--bs-dark)', color: 'var(--bs-light)' }}>
           <div className="container">
-            <p className="mb-1">TCCD Quiz Trainer - TYPO3 Certified Developer</p>
+            <p className="mb-1">TCCD Quiz Trainer - TYPO3 CMS Certified Developer</p>
             <small>
               Basierend auf dem offiziellen Study Guide (3rd Edition) • Version {APP_VERSION}
             </small>

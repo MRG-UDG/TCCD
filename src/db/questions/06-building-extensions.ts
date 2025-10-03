@@ -33,6 +33,22 @@ export const buildingExtensionsQuestions: Omit<Question, 'id'>[] = [
     pdfPage: 182
   },
 
+  {  
+    category: 'Building TYPO3 Extensions',
+    question: 'Replace "???" in the TypoScript code below to make the value of the FlexForm property settings.foobar available as lib.flexformContent. (1)\n\nlib.flexformContent = CONTENT\nlib.flexformContent {\n    table = tt_content\n    select.pidInList = this\n    renderObj = COA\n    renderObj {\n        10 = TEXT\n        ???\n    }\n}',
+    answers: [
+      { text: '10.data = flexform : foobar', isCorrect: false },
+      { text: '10.data = flexform : pi_flexform:settings.foobar', isCorrect: true },
+      { text: '10.data = pi_flexform.settings.foobar', isCorrect: false },
+      { text: '10.stdWrap = flexform : settings.foobar', isCorrect: false },
+      { text: '10.flexform = settings.foobar', isCorrect: false }
+    ],
+    correctAnswerIndices: [1],
+    explanation: 'Access FlexForm in TypoScript via getText data type: 10.data = flexform : [field].[FlexForm property]. Syntax: 10.data = <key> : <code>. Field in tt_content is pi_flexform. Example: 10.data = flexform : pi_flexform:settings.foobar. CONTENT accesses tt_content, renderObj builds COA, TEXT object uses getText.',
+    difficulty: 'hard',
+    pdfPage: 255
+  },
+
   {
     category: 'Building TYPO3 Extensions',
     question: 'In which directory of your TYPO3 extension should you store repository class files? (1)',

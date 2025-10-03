@@ -1,18 +1,33 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { useIsPWA } from '../hooks/useIsPWA';
 import './PWABottomNav.css';
 
 export function PWABottomNav() {
   const isPWA = useIsPWA();
+  const navigate = useNavigate();
 
   // Zeige die Bottom Nav nur im PWA-Modus
   if (!isPWA) {
     return null;
   }
 
+  // Handler für Navigation mit Scroll-to-Top
+  const handleNavigation = (path: string) => {
+    navigate(path);
+    // Scroll to top after navigation (instant für besseres App-Gefühl)
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
   return (
     <nav className="pwa-bottom-nav">
-      <NavLink to="/" className="pwa-nav-item">
+      <NavLink 
+        to="/" 
+        className="pwa-nav-item"
+        onClick={(e) => {
+          e.preventDefault();
+          handleNavigation('/');
+        }}
+      >
         {({ isActive }) => (
           <>
             <span className={`pwa-nav-icon ${isActive ? 'active' : ''}`}>🏠</span>
@@ -21,7 +36,14 @@ export function PWABottomNav() {
         )}
       </NavLink>
 
-      <NavLink to="/quiz/new" className="pwa-nav-item">
+      <NavLink 
+        to="/quiz/new" 
+        className="pwa-nav-item"
+        onClick={(e) => {
+          e.preventDefault();
+          handleNavigation('/quiz/new');
+        }}
+      >
         {({ isActive }) => (
           <>
             <span className={`pwa-nav-icon ${isActive ? 'active' : ''}`}>🎯</span>
@@ -30,7 +52,14 @@ export function PWABottomNav() {
         )}
       </NavLink>
 
-      <NavLink to="/stats" className="pwa-nav-item">
+      <NavLink 
+        to="/stats" 
+        className="pwa-nav-item"
+        onClick={(e) => {
+          e.preventDefault();
+          handleNavigation('/stats');
+        }}
+      >
         {({ isActive }) => (
           <>
             <span className={`pwa-nav-icon ${isActive ? 'active' : ''}`}>📊</span>
@@ -39,7 +68,14 @@ export function PWABottomNav() {
         )}
       </NavLink>
 
-      <NavLink to="/settings" className="pwa-nav-item">
+      <NavLink 
+        to="/settings" 
+        className="pwa-nav-item"
+        onClick={(e) => {
+          e.preventDefault();
+          handleNavigation('/settings');
+        }}
+      >
         {({ isActive }) => (
           <>
             <span className={`pwa-nav-icon ${isActive ? 'active' : ''}`}>⚙️</span>

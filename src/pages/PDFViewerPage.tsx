@@ -1,10 +1,12 @@
 import { Container, Row, Col, Card, Button, Alert } from 'react-bootstrap';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 
 export function PDFViewerPage() {
   const navigate = useNavigate();
-  const [pdfUrl] = useState('/typo3-certified-developer-3rd-edition-en.pdf');
+  const [searchParams] = useSearchParams();
+  const pageParam = searchParams.get('page');
+  const [pdfUrl, setPdfUrl] = useState('/typo3-certified-developer-3rd-edition-en.pdf');
   const [isMobile, setIsMobile] = useState(false);
   const [isPWA, setIsPWA] = useState(false);
 
@@ -22,12 +24,17 @@ export function PDFViewerPage() {
       setIsPWA(isStandalone);
     };
     
+    // Setze PDF-URL mit Seitenparameter wenn vorhanden
+    if (pageParam) {
+      setPdfUrl(`/typo3-certified-developer-3rd-edition-en.pdf#page=${pageParam}`);
+    }
+    
     checkMobile();
     checkPWA();
     window.addEventListener('resize', checkMobile);
     
     return () => window.removeEventListener('resize', checkMobile);
-  }, []);
+  }, [pageParam]);
 
   const handleOpenPDF = () => {
     // Öffne PDF - User muss Browser-Zurück verwenden

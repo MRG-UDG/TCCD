@@ -346,6 +346,109 @@ ddev npm run build
 
 ## 📋 Release Notes
 
+### Version 3.9.0 - TYPO3 Brand Guidelines & Erweiterte Fragenverwaltung (04.10.2025)
+
+**🎨 Vollständige TYPO3 Brand Compliance & Professionelle Fragenverwaltung**
+
+**TYPO3 Brand Guidelines Implementation:**
+- 🎨 **Offizielle TYPO3 Farben**:
+  - Key Orange #FF8700, Stage Orange Varianten (Dark, Mid, Light)
+  - Sekundärfarben: Petrol #006792, Blue #0080C9
+  - Komplette Grauskala: Anthracite, Dark/Mid/Light Grey
+- ✍️ **Offizielle Schriftarten**:
+  - Source Sans Pro (Regular, Light, Bold) für Body-Text
+  - Share (Regular, Bold) für Headlines
+  - Lokale Fonts mit WOFF2/WOFF Fallback
+- 🏷️ **Intelligentes Badge-System**:
+  - Difficulty-Badges mit Orange-Abstufungen (Easy/Medium/Hard)
+  - Info-Badges in TYPO3 Blue
+  - Secondary-Badges in TYPO3 Petrol
+- 🎭 **Button-Varianten**: Primary (Orange), Secondary (Petrol), Info (Blue)
+- 📐 **8px Spacing-System**: Konsistente Abstände nach TYPO3 Design Grid
+- 🎨 **Card-Akzente**: Top/Left Border in Brand-Farben, Gradient-Cards
+- 🦋 **TYPO3 Soul Integration**: Logo als Watermark und Icon-Element
+- 🖼️ **TCCD-Zertifikats-Logo**: Motivationselement an 6 strategischen Stellen
+
+**Erweiterte Fragenverwaltung:**
+- 🔍 **Umfassende Filter**:
+  - Freitext-Suche (Frage, Antwort, Erklärung)
+  - Kategorie-Filter mit dynamischer Auswahl
+  - Schwierigkeits-Filter (Easy/Medium/Hard/Mixed)
+  - Reset-Button für alle Filter
+- 📊 **Erweiterte Statistik-Cards**:
+  - Fragen insgesamt, Gefilterte Fragen, Kategorien, Mit PDF-Referenz
+  - TYPO3 Farb-Codierung (Orange, Blue, Petrol, Grün)
+  - 2x2 Grid auf Mobile (optimierte Platznutzung)
+- 🔀 **Intelligente Sortierung**:
+  - Klickbare Tabellenüberschriften
+  - Auf-/Absteigend Toggle
+  - Sekundäre Sortierung nach Frage (alphabetisch)
+  - Visuelle Indikatoren (↑ ↓ ⇅)
+- 📄 **PDF-Seiten-Spalte**: Direkte Referenz zum Study Guide
+- 📱 **Mobile-Optimierung**: 2-Spalten-Layout statt 4 (kein horizontales Scrollen)
+- 🔍 **Detail-Modal**: Klick auf Frage zeigt vollständige Details
+  - Frage, alle Antworten (mit Markierung der richtigen), Erklärung
+  - Klickbare PDF-Referenzen (Badge + Button)
+  - Farbcodierte Cards (Primary, Info, Warning)
+- 🎯 **PWA-Zugang**: Fragenverwaltung über Einstellungen erreichbar
+
+**PDF-Navigation:**
+- 📖 **Direct Page Jumping**: URL-Parameter für direkte Seitenzahlen
+- 🔗 **Klickbare Referenzen**: Alle PDF-Seitenzahlen sind Links
+  - In Fragenverwaltung (Modal Badge + Button)
+  - In Quiz (Header Badge + Erklärungstext Button)
+- ➕ **Automatischer Offset**: +15 Seiten für korrekte PDF-Seitenzahlen
+- 🔄 **State-Preservation**: Quiz-Position bleibt beim PDF-Besuch erhalten
+- 🛠️ **Utility-Helper**: Zentrale pdfNavigation.ts mit 3 Helper-Funktionen
+
+**Dark Mode Verbesserungen:**
+- 🌗 **Perfekte Kontraste**: Alle Form-Controls optimiert
+  - Input-Felder: Dark Grey Background, Super Light Grey Text
+  - Labels & Placeholder: Optimierte Lesbarkeit
+  - Range-Slider: Orange Thumb auf dunklem Track
+- 🎨 **Card-Header**: Dark Grey mit Light Grey Text
+- ✅ **Quiz-Antworten**: Weiße Schrift auf orangenem Hintergrund (Primary-Subtle)
+- 🏷️ **Badges**: Immer weiß, auch in hervorgehobenen Bereichen
+- 📊 **Alert-Info**: Super Light Grey Text statt Blue
+- 🔘 **Buttons**: Outline-Secondary mit optimierten Kontrasten
+
+**UI/UX-Verbesserungen:**
+- ✨ **Button-Hover**: Weißer Text auf orangenem Hintergrund (Outline-Primary)
+- 📱 **Scroll-to-Top**: Alle Bottom-Nav Buttons scrollen nach oben
+- 🎯 **Logo-Integration**: TYPO3-Logo mit Auto-Wechsel (Orange/Weiß)
+- 🏆 **TCCD-Logo Platzierungen**:
+  1. Erfolgs-Screen (120px, prominent bei ≥70%)
+  2. HomePage Journey-Visualisierung (TYPO3 → TCCD)
+  3. Statistik "Prüfungsbereit" Alert (bei ≥70% Erfolgsrate)
+  4. Quiz-Konfiguration Header-Badge
+  5. Settings Ziel-Reminder Card
+  6. Nicht-Bestanden Motivation (80px, 40% opacity)
+  7. PWA Bottom-Nav Watermark (subtil, 8% opacity)
+- 🧭 **Navigation vereinfacht**: Fragenverwaltung aus Menü entfernt, über Settings erreichbar
+- 📚 **Study Guide konsistent**: Gleiche Funktionalität in Settings wie im Menü
+
+**Datenbank-Optimierungen:**
+- 🔄 **Kategorien neu organisiert**: TypoScript-Fragen korrekt zugeordnet
+  - FlexForm/TypoScript → Building TYPO3 Extensions
+  - Plugin-Konfiguration → TYPO3 Core Architecture
+  - Kategorie 9 (TypoScript) entfernt (war leer)
+- 📊 **Aktualisierte Zählung**: 113 Fragen in 8 Kategorien
+
+**Technische Updates:**
+- 📦 **Neue Dependencies**: PDF-Navigation Utilities
+- 🎨 **CSS-Refactoring**: Alle TYPO3 Brand Colors als CSS-Variablen
+- 🏗️ **Spacing-System**: Einheitliches 8px Grid
+- 🖼️ **Asset-Management**: TYPO3-Logos und TCCD-Zertifikat integriert
+- 📝 **Dokumentation**: TYPO3_BRAND_IMPLEMENTATION.md erstellt
+
+**Bug Fixes:**
+- 🐛 **Quiz-State-Preservation**: Position bleibt beim PDF-Besuch erhalten
+- 🐛 **TypeScript-Errors**: Null-Checks für selectedQuestion
+- 🐛 **Mobile Scrolling**: Fragentabelle ohne horizontales Scrollen
+- 🐛 **Dark Mode**: Alle Kontrast-Probleme behoben
+
+---
+
 ### Version 3.3.0 - PWA Native UI & Erweiterte Quiz-Verwaltung (03.10.2025)
 
 **🎉 Major Update - Native App Experience & verbesserte Quiz-Verwaltung**
