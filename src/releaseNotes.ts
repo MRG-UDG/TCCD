@@ -19,6 +19,18 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '3.2.0',
+    message: 'Offene Quiz-Verwaltung',
+    date: '2025-10-03'
+  },
+
+  {
+    version: '3.1.0',
+    message: 'PWA Bottom Navigation',
+    date: '2025-10-02'
+  },
+
+  {
     version: '3.0.0',
     message: 'Umfassende UI/UX-Verbesserungen und PDF-Integration',
     date: '2025-10-02'

@@ -1,9 +1,10 @@
 /* TYPO3 TCCD Quiz App - Custom Styles with TYPO3 Orange */
 
 /* ========================================
-   TYPO3 Brand Colors
+   TYPO3 Brand Colors & Theme Variables
    ======================================== */
-:root {
+:root,
+[data-bs-theme="light"] {
   /* Primary TYPO3 Orange */
   --typo3-orange: #FE8600;
   --typo3-orange-dark: #E57700;
@@ -26,6 +27,27 @@
   /* Link colors */
   --bs-link-color: #FE8600;
   --bs-link-hover-color: #E57700;
+}
+
+/* Dark Theme Override */
+[data-bs-theme="dark"] {
+  /* Dark mode specific adjustments */
+  --bs-body-bg: #1a1a1a;
+  --bs-body-color: #e9ecef;
+  --bs-emphasis-color: #fff;
+  --bs-border-color: #404040;
+  
+  /* Keep TYPO3 Orange consistent in dark mode */
+  --typo3-orange: #FE8600;
+  --typo3-orange-dark: #E57700;
+  --typo3-orange-darker: #CC6900;
+  --typo3-orange-light: #FF9D33;
+  --typo3-orange-lighter: #FFB566;
+  --typo3-orange-pale: #2a2017;
+  
+  /* Dark mode card styling */
+  --bs-card-bg: #2d2d2d;
+  --bs-card-border-color: #404040;
 }
 
 /* ========================================
@@ -287,6 +309,16 @@ footer {
   border-top: 3px solid var(--typo3-orange);
 }
 
+[data-bs-theme="dark"] footer {
+  background-color: #2d2d2d;
+  color: #e9ecef;
+}
+
+/* PWA Content Spacer */
+.pwa-content-spacer {
+  flex-shrink: 0;
+}
+
 /* ========================================
    Loading Spinner with TYPO3 Orange
    ======================================== */
@@ -332,6 +364,42 @@ footer {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--typo3-orange);
+}
+
+/* ========================================
+   Dark Mode Specific Adjustments
+   ======================================== */
+[data-bs-theme="dark"] .card {
+  background-color: var(--bs-card-bg);
+  border-color: var(--bs-card-border-color);
+}
+
+[data-bs-theme="dark"] .quiz-question {
+  background-color: var(--bs-card-bg);
+  border-color: var(--bs-card-border-color);
+}
+
+[data-bs-theme="dark"] .bg-light {
+  background-color: #2d2d2d !important;
+}
+
+[data-bs-theme="dark"] .text-muted {
+  color: #adb5bd !important;
+}
+
+[data-bs-theme="dark"] .modal-content {
+  background-color: var(--bs-card-bg);
+  border-color: var(--bs-card-border-color);
+}
+
+[data-bs-theme="dark"] .table {
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--bs-border-color);
+  color: var(--bs-body-color);
+}
+
+[data-bs-theme="dark"] .alert {
+  border-color: var(--bs-border-color);
 }
 
 /* ========================================

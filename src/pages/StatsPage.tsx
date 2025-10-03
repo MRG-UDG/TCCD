@@ -1,4 +1,4 @@
-import { Container, Row, Col, Card, Table, Badge, Button } from 'react-bootstrap';
+import { Container, Row, Col, Card, Table, Badge, Button, Form, Pagination } from 'react-bootstrap';
 import { useState, useEffect } from 'react';
 import { db, QuizSession } from '../db/database';
 import { calculateOverallStats } from '../utils/quizLogic';
@@ -6,28 +6,73 @@ import { useCountUp } from '../hooks/useCountUp';
 import { AnimatedProgressBar } from '../components/AnimatedProgressBar';
 import { useNavigate } from 'react-router-dom';
 
+const SESSIONS_PER_PAGE = 10;
+
+type FilterMode = 'all' | 'dry-run' | 'exam';
+type FilterStatus = 'all' | 'completed' | 'open';
+type FilterResult = 'all' | 'passed' | 'failed';
+
 export function StatsPage() {
   const navigate = useNavigate();
   const [overallStats, setOverallStats] = useState<any>(null);
-  const [recentSessions, setRecentSessions] = useState<QuizSession[]>([]);
+  const [allSessions, setAllSessions] = useState<QuizSession[]>([]);
+  const [filteredSessions, setFilteredSessions] = useState<QuizSession[]>([]);
   const [categoryStats, setCategoryStats] = useState<Map<string, { correct: number; total: number }>>(new Map());
+  
+  // Pagination & Filter
+  const [currentPage, setCurrentPage] = useState(1);
+  const [filterMode, setFilterMode] = useState<FilterMode>('all');
+  const [filterStatus, setFilterStatus] = useState<FilterStatus>('all');
+  const [filterResult, setFilterResult] = useState<FilterResult>('all');
 
   useEffect(() => {
     loadStats();
   }, []);
 
+  useEffect(() => {
+    applyFilters();
+  }, [allSessions, filterMode, filterStatus, filterResult]);
+
   const loadStats = async () => {
     const stats = await calculateOverallStats();
     setOverallStats(stats);
 
+    // Lade ALLE Sessions (keine Limitierung mehr)
     const sessions = await db.sessions
       .orderBy('date')
       .reverse()
-      .limit(10)
       .toArray();
-    setRecentSessions(sessions);
+    setAllSessions(sessions);
 
     await loadCategoryStats();
+  };
+
+  const applyFilters = () => {
+    let filtered = [...allSessions];
+
+    // Filter nach Modus
+    if (filterMode !== 'all') {
+      filtered = filtered.filter(s => s.mode === filterMode);
+    }
+
+    // Filter nach Status
+    if (filterStatus === 'completed') {
+      filtered = filtered.filter(s => s.completedAt);
+    } else if (filterStatus === 'open') {
+      filtered = filtered.filter(s => !s.completedAt);
+    }
+
+    // Filter nach Ergebnis (nur für abgeschlossene)
+    if (filterResult !== 'all') {
+      filtered = filtered.filter(s => {
+        if (!s.completedAt) return false;
+        const percentage = (s.correctAnswers / s.totalQuestions) * 100;
+        return filterResult === 'passed' ? percentage >= 70 : percentage < 70;
+      });
+    }
+
+    setFilteredSessions(filtered);
+    setCurrentPage(1); // Reset zu Seite 1 bei Filter-Änderung
   };
 
   const loadCategoryStats = async () => {
@@ -81,18 +126,15 @@ export function StatsPage() {
   const handleContinueQuiz = async (session: QuizSession) => {
     if (!session.id || !session.questionIds) return;
     
-    // Lade die Fragen für diese Session
     const questions = await db.questions
       .where('id')
       .anyOf(session.questionIds)
       .toArray();
     
-    // Sortiere in der richtigen Reihenfolge
     const sortedQuestions = session.questionIds
       .map(id => questions.find(q => q.id === id))
       .filter(q => q !== undefined);
     
-    // Navigate zur QuizPage mit Session-Daten
     navigate('/quiz/resume', {
       state: {
         sessionId: session.id,
@@ -105,40 +147,46 @@ export function StatsPage() {
     });
   };
 
-  const handleResetStatistics = async () => {
-    const confirmed = window.confirm(
-      '⚠️ ACHTUNG: Möchtest du wirklich ALLE Statistiken zurücksetzen?\n\n' +
-      'Dies löscht:\n' +
-      '- Alle Quiz-Sessions (inkl. offene Quiz)\n' +
-      '- Alle Fragenstatistiken\n' +
-      '- Deinen gesamten Lernfortschritt\n\n' +
-      'Die Fragen selbst bleiben erhalten.\n\n' +
-      'Diese Aktion kann NICHT rückgängig gemacht werden!'
-    );
-    
-    if (!confirmed) return;
-    
-    // Zweite Bestätigung
-    const doubleConfirmed = window.confirm(
-      'Bist du dir WIRKLICH sicher?\n\n' +
-      'Alle deine Fortschritte und Statistiken werden unwiderruflich gelöscht!'
-    );
-    
-    if (!doubleConfirmed) return;
-    
-    try {
-      // Lösche alle Sessions
-      await db.sessions.clear();
-      
-      // Lösche alle Statistiken
-      await db.stats.clear();
-      
-      // Reload der Seite nach erfolgreicher Löschung
-      window.location.reload();
-    } catch (error) {
-      console.error('Fehler beim Zurücksetzen der Statistiken:', error);
-      alert('Fehler beim Zurücksetzen der Statistiken. Bitte versuche es erneut.');
+  // Pagination
+  const totalPages = Math.ceil(filteredSessions.length / SESSIONS_PER_PAGE);
+  const startIndex = (currentPage - 1) * SESSIONS_PER_PAGE;
+  const endIndex = startIndex + SESSIONS_PER_PAGE;
+  const currentSessions = filteredSessions.slice(startIndex, endIndex);
+
+  const renderPagination = () => {
+    if (totalPages <= 1) return null;
+
+    const maxVisiblePages = 5;
+    let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+    let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+
+    if (endPage - startPage < maxVisiblePages - 1) {
+      startPage = Math.max(1, endPage - maxVisiblePages + 1);
     }
+
+    return (
+      <Pagination className="justify-content-center mb-0">
+        <Pagination.First onClick={() => setCurrentPage(1)} disabled={currentPage === 1} />
+        <Pagination.Prev onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} />
+        
+        {startPage > 1 && <Pagination.Ellipsis disabled />}
+        
+        {Array.from({ length: endPage - startPage + 1 }, (_, i) => startPage + i).map(page => (
+          <Pagination.Item
+            key={page}
+            active={page === currentPage}
+            onClick={() => setCurrentPage(page)}
+          >
+            {page}
+          </Pagination.Item>
+        ))}
+        
+        {endPage < totalPages && <Pagination.Ellipsis disabled />}
+        
+        <Pagination.Next onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} />
+        <Pagination.Last onClick={() => setCurrentPage(totalPages)} disabled={currentPage === totalPages} />
+      </Pagination>
+    );
   };
 
   // Animierte Counter
@@ -315,16 +363,66 @@ export function StatsPage() {
             </Col>
           </Row>
 
-          {/* Letzte Quiz-Sessions */}
+          {/* Quiz-Sessions mit Filter und Pagination */}
           <Row>
             <Col>
               <Card>
                 <Card.Header>
-                  <h5 className="mb-0">Letzte Quiz-Sessions</h5>
+                  <div className="d-flex justify-content-between align-items-center">
+                    <h5 className="mb-0">
+                      Quiz-Sessions ({filteredSessions.length})
+                    </h5>
+                  </div>
                 </Card.Header>
                 <Card.Body>
-                  {recentSessions.length === 0 ? (
-                    <p className="text-muted mb-0">Keine Sessions gefunden</p>
+                  {/* Filter */}
+                  <Row className="mb-3 g-2">
+                    <Col md={4}>
+                      <Form.Group>
+                        <Form.Label className="small mb-1">Modus</Form.Label>
+                        <Form.Select 
+                          size="sm"
+                          value={filterMode}
+                          onChange={(e) => setFilterMode(e.target.value as FilterMode)}
+                        >
+                          <option value="all">Alle Modi</option>
+                          <option value="dry-run">Übungsmodus</option>
+                          <option value="exam">Prüfungsmodus</option>
+                        </Form.Select>
+                      </Form.Group>
+                    </Col>
+                    <Col md={4}>
+                      <Form.Group>
+                        <Form.Label className="small mb-1">Status</Form.Label>
+                        <Form.Select 
+                          size="sm"
+                          value={filterStatus}
+                          onChange={(e) => setFilterStatus(e.target.value as FilterStatus)}
+                        >
+                          <option value="all">Alle</option>
+                          <option value="completed">Abgeschlossen</option>
+                          <option value="open">Offen</option>
+                        </Form.Select>
+                      </Form.Group>
+                    </Col>
+                    <Col md={4}>
+                      <Form.Group>
+                        <Form.Label className="small mb-1">Ergebnis</Form.Label>
+                        <Form.Select 
+                          size="sm"
+                          value={filterResult}
+                          onChange={(e) => setFilterResult(e.target.value as FilterResult)}
+                        >
+                          <option value="all">Alle</option>
+                          <option value="passed">Bestanden (≥70%)</option>
+                          <option value="failed">Nicht bestanden (&lt;70%)</option>
+                        </Form.Select>
+                      </Form.Group>
+                    </Col>
+                  </Row>
+
+                  {filteredSessions.length === 0 ? (
+                    <p className="text-muted text-center mb-0">Keine Sessions gefunden</p>
                   ) : (
                     <>
                       <div className="table-responsive">
@@ -339,20 +437,17 @@ export function StatsPage() {
                             </tr>
                           </thead>
                           <tbody>
-                            {recentSessions.map((session) => {
+                            {currentSessions.map((session) => {
                               const percentage = session.completedAt 
                                 ? (session.correctAnswers / session.totalQuestions) * 100 
                                 : 0;
                               const passed = percentage >= 70;
                               
-                              // Hintergrundfarbe basierend auf Status
                               let bgColor = '';
                               if (session.completedAt) {
                                 bgColor = passed 
-                                  ? 'rgba(25, 135, 84, 0.1)' // Grün (success)
-                                  : 'rgba(255, 193, 7, 0.15)'; // Gelb (warning)
-                              } else {
-                                bgColor = 'transparent'; // Weiß für offene Sessions
+                                  ? 'rgba(25, 135, 84, 0.1)' 
+                                  : 'rgba(255, 193, 7, 0.15)';
                               }
                               
                               return (
@@ -387,7 +482,7 @@ export function StatsPage() {
                                   <td style={{ backgroundColor: 'inherit' }}>
                                     {session.completedAt ? (
                                       <span className="text-nowrap">
-                                        {session.correctAnswers} / {session.totalQuestions}
+                                        {session.correctAnswers} / {session.totalQuestions}
                                         <br className="d-md-none" />
                                         <span className="text-muted">
                                           ({percentage.toFixed(1)}%)
@@ -395,7 +490,7 @@ export function StatsPage() {
                                       </span>
                                     ) : (
                                       <span className="text-muted text-nowrap">
-                                        {(session.currentQuestionIndex || 0) + 1} / {session.totalQuestions}
+                                        {(session.currentQuestionIndex || 0) + 1} / {session.totalQuestions}
                                       </span>
                                     )}
                                   </td>
@@ -428,6 +523,17 @@ export function StatsPage() {
                         </Table>
                       </div>
                       
+                      {/* Pagination */}
+                      {totalPages > 1 && (
+                        <div className="mt-3">
+                          {renderPagination()}
+                          <p className="text-center text-muted small mt-2 mb-0">
+                            Seite {currentPage} von {totalPages} 
+                            ({filteredSessions.length} Session{filteredSessions.length !== 1 ? 's' : ''})
+                          </p>
+                        </div>
+                      )}
+                      
                       {/* Legende */}
                       <div className="mt-3 pt-3 border-top">
                         <small className="text-muted d-block mb-2"><strong>Legende:</strong></small>
@@ -456,37 +562,6 @@ export function StatsPage() {
                       </div>
                     </>
                   )}
-                </Card.Body>
-              </Card>
-            </Col>
-          </Row>
-
-          {/* Gefahrenzone */}
-          <Row className="mt-5">
-            <Col>
-              <Card className="border-danger">
-                <Card.Header className="bg-danger text-white">
-                  <h5 className="mb-0">⚠️ Gefahrenzone</h5>
-                </Card.Header>
-                <Card.Body>
-                  <Row className="align-items-center">
-                    <Col md={8}>
-                      <h6 className="mb-2">Alle Statistiken zurücksetzen</h6>
-                      <p className="text-muted mb-md-0 small">
-                        Löscht alle deine Quiz-Sessions, Fragenstatistiken und deinen gesamten Lernfortschritt. 
-                        Die Fragen selbst bleiben erhalten. <strong>Diese Aktion kann nicht rückgängig gemacht werden!</strong>
-                      </p>
-                    </Col>
-                    <Col md={4} className="text-md-end mt-3 mt-md-0">
-                      <Button 
-                        variant="danger" 
-                        onClick={handleResetStatistics}
-                        className="w-100 w-md-auto"
-                      >
-                        🗑️ Statistiken zurücksetzen
-                      </Button>
-                    </Col>
-                  </Row>
                 </Card.Body>
               </Card>
             </Col>

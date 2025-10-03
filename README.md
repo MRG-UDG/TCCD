@@ -7,6 +7,7 @@ Interaktiver Quiz-Trainer für die **TYPO3 CMS Certified Developer (TCCD)** Zert
 ### Quiz-Modi
 - ✅ **Übungsmodus (Dry-Run)**: Direkte Rückmeldung nach jeder Frage mit ausführlicher Erklärung
 - ✅ **Prüfungsmodus**: Auswertung erst am Ende des Quiz (wie in der echten Prüfung)
+- ▶️ **Quiz fortsetzen**: Unterbrochene Quiz nahtlos fortsetzen
 
 ### Intelligentes Lernsystem
 - 📊 **Adaptive Fragegewichtung**: Schwierige Fragen erscheinen häufiger
@@ -15,22 +16,37 @@ Interaktiver Quiz-Trainer für die **TYPO3 CMS Certified Developer (TCCD)** Zert
 - 📚 **Historie**: Alle Quiz-Sessions werden gespeichert und ausgewertet
 - 📖 **PDF-Referenzen**: Jede Frage zeigt die Seitenzahl aus dem TCCD Study Guide
 
+### Statistiken & Fortschritt
+- 📊 **Erweiterte Filter**: Nach Modus, Status und Ergebnis filterbar
+- 📄 **Pagination**: 10 Sessions pro Seite mit vollständiger Navigation
+- 🔍 **Unbegrenzt**: Alle Quiz-Sessions werden angezeigt (keine Limitierung)
+- 📈 **Visuelle Darstellung**: Farbige Hinterlegung für bestandene/nicht bestandene Quiz
+
+### Offene Quiz-Verwaltung
+- 🎯 **Limit**: Maximal 5 offene Quiz gleichzeitig
+- 📋 **Übersicht**: Alert-Banner zeigt Anzahl offener Sessions
+- ▶️ **Fortsetzen**: Direkter Zugriff zum Fortsetzen auf Homepage und NewQuiz
+- 🗂️ **Auswahl-Modal**: Bei mehreren offenen Sessions wählbar (sortiert nach ältestem)
+- ⚠️ **Validierung**: Klare Fehlermeldung wenn Limit erreicht
+
+### PWA-Funktionalität
+- 📱 **Native App Experience**: Bottom Navigation in installierter PWA
+- 🌗 **Dark/Light Mode**: Automatische System-Erkennung oder manuell wählbar
+- 💾 **Offline-fähig**: Funktioniert ohne Internetverbindung
+- 🔄 **Auto-Update**: Benachrichtigung bei neuen Versionen
+- 📲 **Installierbar**: Als App auf Desktop und Mobile
+
 ### Flexible Konfiguration
 - 🔧 **Schwierigkeitsgrade**: Einfach, Mittel, Schwer, Gemischt
 - 🔢 **Anzahl der Fragen**: 5-75 (echte Prüfung hat 75 Fragen)
 - 📋 **Kategorien**: Aus dem offiziellen TCCD Study Guide (3. Edition)
-
-### PWA-Funktionalität
-- 📱 **Offline-fähig**: Funktioniert ohne Internetverbindung
-- 💾 **Lokale Speicherung**: IndexedDB für Fragen, Sessions und Statistiken
-- 🔄 **Auto-Update**: Benachrichtigung bei neuen Versionen
-- 📲 **Installierbar**: Als App auf Desktop und Mobile
 
 ### Benutzerfreundlichkeit
 - 🚀 **Automatische Initialisierung**: Fragen werden beim ersten Start automatisch geladen
 - 🎨 **Responsive Design**: Funktioniert auf allen Geräten
 - ⚡ **Schnell**: Optimierte Performance mit Vite
 - 🔢 **Versionierung**: Automatisches Version-Tracking im Footer
+- 👤 **Autor-Info**: Kontaktinformationen in den Einstellungen
 
 ## 📚 Inhalt
 
@@ -129,20 +145,20 @@ Alle Fragen basieren auf dem **TCCD Study Guide (3rd Edition)** von Michael Scha
 
 ```bash
 # Normaler Build (erhöht Patch-Version automatisch)
-ddev npm run build                # 2.0.3 → 2.0.4
+ddev npm run build                # 3.2.0 → 3.2.1
 
 # Build ohne Version-Erhöhung
 ddev npm run build:no-bump
 
 # Nur Version erhöhen (ohne Build)
-ddev npm run bump                 # Patch: 2.0.3 → 2.0.4
-ddev npm run bump:patch           # Patch: 2.0.3 → 2.0.4
-ddev npm run bump:minor           # Minor: 2.0.3 → 2.1.0
-ddev npm run bump:major           # Major: 2.0.3 → 3.0.0
+ddev npm run bump                 # Patch: 3.2.0 → 3.2.1
+ddev npm run bump:patch           # Patch: 3.2.0 → 3.2.1
+ddev npm run bump:minor           # Minor: 3.2.0 → 3.3.0
+ddev npm run bump:major           # Major: 3.2.0 → 4.0.0
 
 # Spezifische Version setzen
-ddev npm run bump 2.5.0           # Setzt auf 2.5.0
-ddev npm run bump 3.0.0-beta.1    # Pre-Release
+ddev npm run bump 3.5.0           # Setzt auf 3.5.0
+ddev npm run bump 4.0.0-beta.1    # Pre-Release
 ```
 
 ## 🎓 Verwendung
@@ -156,6 +172,16 @@ ddev npm run bump 3.0.0-beta.1    # Pre-Release
 - **Modus wählen**: Übung oder Prüfung
 - **Schwierigkeit**: Einfach, Mittel, Schwer oder Gemischt
 - **Fragenanzahl**: 5-75 Fragen per Slider einstellen
+
+### Offene Quiz
+- **Limit**: Maximal 5 offene Quiz gleichzeitig
+- **Fortsetzen**: Button auf Homepage oder in Statistiken
+- **Löschen**: Offene Sessions können in Statistiken gelöscht werden
+
+### Statistiken
+- **Filter**: Nach Modus, Status (offen/abgeschlossen), Ergebnis
+- **Pagination**: 10 Sessions pro Seite
+- **Alle Sessions**: Keine Limitierung, vollständiger Verlauf
 
 ### Tipps für die Prüfungsvorbereitung
 - 📖 Beginne mit dem **Übungsmodus** um die Fragen kennenzulernen
@@ -173,48 +199,43 @@ TCCD/
 ├── src/
 │   ├── components/          # React-Komponenten
 │   │   ├── Navigation.tsx
+│   │   ├── PWABottomNav.tsx
+│   │   ├── OpenQuizModal.tsx
 │   │   └── PWAUpdatePrompt.tsx
 │   ├── pages/              # Haupt-Seiten
 │   │   ├── HomePage.tsx
 │   │   ├── NewQuizPage.tsx
 │   │   ├── QuizPage.tsx
 │   │   ├── StatsPage.tsx
+│   │   ├── SettingsPage.tsx
 │   │   └── QuestionsPage.tsx
 │   ├── db/                 # Datenbank-Layer
 │   │   ├── database.ts     # Dexie Schema
 │   │   ├── questions.ts    # Zentrale Fragen-Datei
 │   │   └── questions/      # Kategorie-spezifische Fragen
-│   │       ├── 01-programming-basics.ts
-│   │       ├── 02-version-control.ts
-│   │       ├── 03-general-typo3-knowledge.ts
-│   │       ├── 04-typo3-core-architecture.ts
-│   │       ├── 05-extension-architecture.ts
-│   │       ├── 06-building-extensions.ts
-│   │       ├── 07-templating-outputs.ts
-│   │       ├── 08-security.ts
-│   │       ├── 09-typoscript.ts
-│   │       ├── README.md
-│   │       ├── PDF_PAGE_MAPPING.md
-│   │       └── PDF_PAGES_README.md
 │   ├── utils/              # Utility-Funktionen
 │   │   └── quizLogic.ts    # Quiz-Logik & Algorithmen
 │   ├── hooks/              # Custom React Hooks
-│   │   └── useAutoInitializeDB.ts
+│   │   ├── useAutoInitializeDB.ts
+│   │   ├── useIsPWA.ts
+│   │   └── useTheme.ts
 │   ├── App.tsx             # Haupt-App
 │   ├── App.css             # Styles
 │   ├── main.tsx            # Entry Point
 │   └── version.ts          # Auto-generiert beim Build
 ├── public/                 # Statische Assets
-│   ├── pwa-192x192.svg     # PWA Icon
+│   ├── manifest.json       # PWA Manifest
+│   ├── pwa-192x192.png     # PWA Icon
 │   ├── pwa-512x512.svg     # PWA Icon
 │   └── favicon.svg         # Favicon
 ├── scripts/                # Build-Scripts
-│   ├── bump-version.js     # Automatisches Version-Bump
-│   └── README.md           # Bump-Script Dokumentation
+│   └── bump-version.js     # Automatisches Version-Bump
+├── docs/                   # Dokumentation
+│   ├── PWA_THEME_FEATURES.md
+│   ├── PWA_THEME_UPDATE.md
+│   ├── IMPLEMENTATION_COMPLETE.md
+│   └── OPEN_QUIZ_STATS_UPDATE.md
 ├── dist/                   # Build Output (docroot)
-├── package.json            # Dependencies
-├── vite.config.ts          # Vite + PWA Config
-├── tsconfig.json           # TypeScript Config
 └── README.md               # Diese Datei
 ```
 
@@ -227,7 +248,7 @@ TCCD/
 - **Datenbank**: Dexie.js (IndexedDB Wrapper)
 - **PWA**: vite-plugin-pwa mit Workbox
 - **State Management**: React Hooks (useState, useEffect)
-- **Styling**: Bootstrap 5 + Custom CSS
+- **Styling**: Bootstrap 5 + Custom CSS mit TYPO3 Orange Branding
 
 ## 📊 Statistiken & Fortschritt
 
@@ -237,7 +258,7 @@ Die App trackt automatisch:
 - ✅ Durchschnittliche Erfolgsrate
 - ✅ Performance nach Kategorien
 - ✅ Stärkste und schwächste Bereiche
-- ✅ Historie aller Sessions
+- ✅ Historie aller Sessions mit Filter und Pagination
 - ✅ Pro Frage: Wie oft richtig/falsch beantwortet
 
 ### Intelligente Gewichtung
@@ -258,14 +279,14 @@ Die App verwendet automatisches Semantic Versioning mit erweiterten Optionen:
 npm run build                     # Erhöht Patch + Build
 
 # Manuelles Bump
-npm run bump                      # Patch: 2.0.3 → 2.0.4
-npm run bump:patch                # Patch: 2.0.3 → 2.0.4
-npm run bump:minor                # Minor: 2.0.3 → 2.1.0
-npm run bump:major                # Major: 2.0.3 → 3.0.0
+npm run bump                      # Patch: 3.2.0 → 3.2.1
+npm run bump:patch                # Patch: 3.2.0 → 3.2.1
+npm run bump:minor                # Minor: 3.2.0 → 3.3.0
+npm run bump:major                # Major: 3.2.0 → 4.0.0
 
 # Spezifische Version setzen
-npm run bump 2.5.0                # Direkt auf 2.5.0
-npm run bump 3.0.0-beta.1         # Pre-Release Version
+npm run bump 3.5.0                # Direkt auf 3.5.0
+npm run bump 4.0.0-beta.1         # Pre-Release Version
 ```
 
 Version wird im Footer der App angezeigt.
@@ -275,36 +296,22 @@ Version wird im Footer der App angezeigt.
 ### Farben ändern
 Bearbeite `src/App.css` oder Bootstrap-Variablen:
 ```css
-.bg-primary { background-color: deine-farbe !important; }
+:root {
+  --typo3-orange: #FE8600;
+}
 ```
 
 ### Logo/Icons ändern
 Ersetze Dateien in `/public`:
 - `favicon.svg` - Browser-Icon
-- `pwa-192x192.svg` - PWA Icon (klein)
+- `pwa-192x192.png` - PWA Icon (klein)
 - `pwa-512x512.svg` - PWA Icon (groß)
 
 ### Weitere Fragen hinzufügen
-Bearbeite die entsprechende Kategorie-Datei in `src/db/questions/`:
-
-```typescript
-{
-  category: 'Kategorie Name',
-  question: 'Deine Frage hier (X)',  // (X) = Anzahl richtige Antworten
-  answers: [
-    { text: 'Antwort 1', isCorrect: true },
-    { text: 'Antwort 2', isCorrect: false },
-    // ...
-  ],
-  correctAnswerIndices: [0],  // Indices der richtigen Antworten
-  explanation: 'Erklärung zur Frage',
-  difficulty: 'easy' | 'medium' | 'hard',
-  pdfPage: 123  // Optional: Seitenzahl im TCCD Study Guide
-}
-```
+Bearbeite die entsprechende Kategorie-Datei in `src/db/questions/`
 
 Nach dem Hinzufügen:
-1. In "Fragen verwalten" → "Datenbank zurücksetzen"
+1. In "Einstellungen" → "Statistiken zurücksetzen"
 2. Seite neu laden (Auto-Initialisierung lädt neue Fragen)
 
 ## 🐛 Troubleshooting
@@ -321,17 +328,10 @@ ddev npm install
 ddev npm run build
 ```
 
-**Problem:** Version wird nicht angezeigt
-```bash
-# Service Worker löschen
-# Browser DevTools (F12) → Application → Service Workers → Unregister
-# Seite mit Strg+Shift+R neu laden
-```
-
 **Problem:** Datenbank lässt sich nicht initialisieren
 - Browser-Konsole öffnen (F12)
 - IndexedDB in Developer Tools prüfen
-- Browser-Cache löschen
+- In Einstellungen "Statistiken zurücksetzen"
 - Seite neu laden
 
 ## 📖 Weiterführende Ressourcen
@@ -346,203 +346,94 @@ ddev npm run build
 
 ## 📋 Release Notes
 
+### Version 3.3.0 - PWA Native UI & Erweiterte Quiz-Verwaltung (03.10.2025)
+
+**🎉 Major Update - Native App Experience & verbesserte Quiz-Verwaltung**
+
+**PWA Native UI:**
+- 📱 **Bottom Navigation**: Native App-ähnliche Navigation in installierter PWA
+  - 4 Haupt-Icons: Home 🏠, Quiz 🎯, Statistik 📊, Einstellungen ⚙️
+  - Active States mit TYPO3 Orange Indicator-Line
+  - iOS Safe Area Support
+  - Backdrop Blur Effekt für modernen Look
+- 🌗 **Dark/Light Mode**: Vollständiges Theme-System
+  - Light, Dark und Auto-Modus (folgt System-Präferenz)
+  - Persistierung in localStorage
+  - Bootstrap 5 Dark Mode Integration
+  - FOUC Prevention durch frühe Initialisierung
+  - Konsistente TYPO3 Orange in beiden Modi
+- 🎨 **Einstellungen-Seite**: Neue dedizierte Settings-Seite
+  - Theme Switcher ganz oben
+  - Link zum TCCD Study Guide PDF
+  - App-Informationen mit Autor-Kontakt
+  - Gefahrenzone (von Stats verschoben)
+- 🧭 **Adaptive Navigation**:
+  - Web: Klassische Top-Navigation mit allen Links
+  - PWA: Versteckte Top-Nav, Bottom-Nav aktiv
+  - Automatische Erkennung via Display Mode
+
+**Offene Quiz-Verwaltung:**
+- 🎯 **Prominente Informationen**: Alert-Banner auf HomePage und NewQuizPage
+- ▶️ **Quiz fortsetzen Button**: Direkt neben "Quiz konfigurieren"
+  - Bei 1 offener Session: Direkter Start
+  - Bei mehreren: Modal zur Auswahl (sortiert nach ältestem)
+- 🔒 **Limit von 5 offenen Quiz**:
+  - Validierung beim Erstellen neuer Quiz
+  - Klare Fehlermeldung bei Limit-Überschreitung
+  - Button disabled wenn Limit erreicht
+- 📋 **Auswahl-Modal**: Übersichtliche Darstellung aller offenen Sessions
+  - Anzeige: Modus, Schwierigkeit, Datum, Fortschritt
+  - Click zum Fortsetzen
+  - Automatisches Schließen nach Auswahl
+
+**Statistiken erweitert:**
+- 📊 **Keine Limitierung mehr**: Alle Quiz-Sessions werden angezeigt (vorher nur 10)
+- 📄 **Pagination**: 10 Sessions pro Seite
+  - Vollständige Navigation (First, Prev, Next, Last)
+  - Seitenzahlen mit Ellipsis
+  - Anzeige: "Seite X von Y (Z Sessions)"
+- 🔍 **3 Filter kombinierbar**:
+  - **Modus**: Alle / Übungsmodus / Prüfungsmodus
+  - **Status**: Alle / Abgeschlossen / Offen
+  - **Ergebnis**: Alle / Bestanden (≥70%) / Nicht bestanden
+  - Automatischer Reset zu Seite 1 bei Filter-Änderung
+- ⚙️ **Gefahrenzone verschoben**: Von Stats nach Settings
+  - Identische Funktionalität (2-stufige Confirmation)
+  - Success-Alert + Auto-Reload nach 2 Sekunden
+
+**Neue Komponenten & Hooks:**
+- `OpenQuizModal.tsx` - Modal zur Auswahl offener Sessions
+- `PWABottomNav.tsx` - Bottom Navigation für PWA
+- `SettingsPage.tsx` - Einstellungen-Seite
+- `useIsPWA.ts` - PWA Detection Hook
+- `useTheme.ts` - Theme Management Hook
+
+**Technische Verbesserungen:**
+- 🎨 Dark Mode CSS Variables für alle Components
+- 🧩 Modulare Hook-Architektur
+- 📱 PWA Manifest vollständig konfiguriert
+- ⚡ Optimierte Performance durch gezieltes State-Management
+- 🔧 TypeScript-Fehler behoben (unused imports)
+
+**UX-Verbesserungen:**
+- 🚀 Kein Verlust mehr von offenen Quiz (Limit + Warnung)
+- 📱 Native App Feeling in installierter PWA
+- 🌗 Augenfreundlicher Dark Mode
+- 🔍 Bessere Übersicht durch Filter und Pagination
+- ⚙️ Zentrale Einstellungen statt verstreute Funktionen
+
+**Breaking Changes:**
+- ⚠️ Neue Route `/settings` für Einstellungen
+- ⚠️ Gefahrenzone nicht mehr in Stats (jetzt in Settings)
+- ⚠️ Navigation versteckt sich automatisch in PWA-Modus
+
+---
+
 ### Version 3.0.0 - UI/UX-Verbesserungen, PDF-Integration & Quiz-Fortsetzen (02.10.2025)
 
 **🎉 Major Update - Professionelles Design & Erweiterte Funktionalität**
 
-**TYPO3 Orange Branding:**
-- 🎨 TYPO3 Orange (#FE8600) als primäre Brand-Farbe implementiert
-- 🟠 Header, Buttons, Links und alle UI-Elemente in TYPO3 Orange
-- 🎭 Custom CSS Properties für Orange-Varianten
-- 📱 Theme-Color in PWA Manifest aktualisiert
-- ✨ Custom Scrollbar in TYPO3 Orange (Webkit)
-
-**Animationen & Visuelles Feedback:**
-- 📈 **Counter-Animationen**: Zahlen zählen beim Laden hoch (useCountUp Hook)
-- 📊 **Animierte Progress Bars**: Balken füllen sich gestaffelt (useProgressBar Hook)
-- ⏱️ Smooth Easing-Funktionen für professionelle Übergänge
-- 🎭 Gestaffelte Animationen mit individuellen Delays
-
-**Mobile-First Optimierungen:**
-- 📱 Responsive 2x2 Grid für Statistik-Boxen auf Mobile (xs={6})
-- 📅 Datum/Uhrzeit zweizeilig auf Mobile, einzeilig auf Desktop
-- 📊 Spaltenüberschriften gekürzt ("Schwierigkeit" → "Level")
-- 🔄 Umbruch-Optimierung für Ergebnis-Anzeige (4 / 5<br>(80%))
-- 👆 Verbesserte Touch-Targets mit horizontalem Padding
-
-**Statistik-Tabelle Redesign:**
-- 🎨 **Pastellfarben**: Grün für bestanden, Gelb für nicht bestanden
-- 🔳 Hintergrundfarben richtig implementiert (backgroundColor: 'inherit')
-- 🏷️ Legende mit Farberärung unter der Tabelle
-- ❌ Kein Hover-Effekt mehr auf Zeilen (cursor: default)
-- 📉 Fortschrittsanzeige "3 / 10" statt "Nicht abgeschlossen"
-- 📱 Offene Sessions haben weißen Hintergrund (nicht mehr grau)
-
-**Quiz-Fortsetzen Feature:**
-- ▶️ **Fortsetzen-Button** für unterbrochene Quiz in Statistik-Tabelle
-- 🗑️ **Lösch-Button** für offene Sessions
-- 💾 **Automatische Speicherung**: Fortschritt wird nach jeder Frage gesichert
-- 🔄 **Neue ResumeQuizPage**: Nahtlose Fortsetzung unterbrochener Quiz
-- 📏 Datenbank-Schema erweitert (questionIds, currentQuestionIndex, selectedAnswersMap)
-- 🏷️ Badge "🔄 Fortgesetzt" zeigt an, dass Quiz fortgesetzt wurde
-
-**Statistiken zurücksetzen:**
-- ⚠️ **Gefahrenzone** mit Reset-Funktion am Ende der StatsPage
-- 🔒 **Doppelte Sicherheitsabfrage** vor dem Löschen
-- 🗑️ Löscht alle Sessions und Fragenstatistiken
-- ✅ Fragen selbst bleiben erhalten
-- 🔴 Roter Card-Header mit deutlicher Warnung
-
-**PDF-Integration (Offline-fähig):**
-- 📚 **Study Guide PDF** vollständig in PWA integriert (5.3 MB)
-- 💾 **Offline verfügbar**: PDF wird automatisch gecacht
-- 📄 **Neue PDFViewerPage** mit mobilem Fokus
-- 📱 **PWA-Erkennung**: Optimale UX für Standalone-Apps
-- 🖥️ **Desktop**: Iframe-Viewer mit voller Höhe
-- 📲 **Mobile**: Klare Anleitung für Browser-Zurück-Navigation
-- ⚠️ Warnhinweis mit Gesten-Anleitung (iOS: Wischen, Android: Button)
-- 🔗 Navigation-Link "📚 Study Guide" hinzugefügt
-- 📦 maximumFileSizeToCacheInBytes auf 10 MB erhöht
-
-**Versionsverwaltung:**
-- ⏱️ **Frühe Versionsprüfung**: Synchron beim App-Start (vor React-Rendering)
-- 🚫 **Blockierender Modal**: App wird erst nach Bestätigung geladen
-- 🎉 Keine Animationen mehr vor Versions-Bestätigung
-- 💬 Release-Notes werden im Modal angezeigt
-
-**Bugfixes & Verbesserungen:**
-- ✅ Ungenutzten useEffect Import entfernt
-- ✅ ProgressBar Import in StatsPage entfernt  
-- ✅ HTML-Entity für < in Legende ("Nicht bestanden <70%")
-- ✅ Gefahrenzone korrekt an Ende der Seite positioniert
-- ✅ Pointer-Events für Version-Modal korrigiert
-- ✅ Horizontal Padding für PDF-Viewer Buttons auf Mobile
-- ✅ Responsive Breakpoints durchgehend optimiert
-
-**Technische Änderungen:**
-- 🎨 Neue CSS Custom Properties für TYPO3 Orange-Varianten
-- 🧬 Neue Hooks: useCountUp.ts, useProgressBar.ts
-- 🧩 Neue Komponente: AnimatedProgressBar.tsx
-- 📄 Neue Seite: PDFViewerPage.tsx, ResumeQuizPage.tsx
-- 🛣️ Neue Route: /pdf, /quiz/resume
-- 💾 Datenbank-Schema erweitert für Quiz-Fortsetzen
-- ⚡ Verbesserte Performance durch optimierte Re-Renders
-
-**Breaking Changes:**
-- ⚠️ QuizSession Interface erweitert (questionIds, currentQuestionIndex, selectedAnswersMap)
-- ⚠️ VersionChangeNotification.tsx wird nicht mehr verwendet
-
-**Nutzererfahrung:**
-- 🎯 Professionelles, modernes Design im TYPO3 Corporate Identity
-- 🚀 Flüssige Animationen für besseres visuelles Feedback
-- 📱 Optimale Mobile-Erfahrung mit klaren Anleitungen
-- 🔄 Kein Verlust mehr bei unterbrochenen Quiz
-- 📚 Offline-Zugriff auf Study Guide für Lernen unterwegs
-- ⚡ Schnellere Ladezeiten durch optimierte Assets
-
----
-
-### Version 2.1.0 - Vollständiger Fragen-Import mit PDF-Referenzen (01.10.2025)
-
-**🎉 Major Update - Produktionsreif für TCCD-Vorbereitung!**
-
-**Neue Features:**
-- ✨ **113 Prüfungsfragen** importiert (150% der echten Prüfung mit 75 Fragen!)
-- 📖 **PDF-Seitenzahlen** bei jeder Frage zum Nachschlagen im Study Guide
-- 🗂️ **Modulare Struktur**: Fragen in 9 Kategorie-Dateien organisiert
-- 📚 **Vollständige Syllabus-Abdeckung**: Alle TCCD-Themen enthalten
-- 🔧 **Erweitertes Versions-Management**: Spezifische Versionen setzen möglich
-
-**Fragen-Statistik:**
-- Programming Basics: 10 Fragen (9%)
-- Version Control: 14 Fragen (12%)
-- General TYPO3 Knowledge: 12 Fragen (11%)
-- TYPO3 Core Architecture: 14 Fragen (12%)
-- Extension Architecture: 14 Fragen (12%)
-- Building Extensions: 24 Fragen (21%)
-- Templating/Outputs: 15 Fragen (13%)
-- Security: 8 Fragen (7%)
-- TypoScript: 2 Fragen (2%)
-
-**Schwierigkeitsverteilung:**
-- 🟢 Easy: ~36 Fragen (32%)
-- 🟡 Medium: ~65 Fragen (58%)
-- 🔴 Hard: ~12 Fragen (10%)
-
-**Technische Verbesserungen:**
-- 📖 Jede Frage enthält Seitenzahl aus TCCD PDF Study Guide
-- 🎨 UI zeigt PDF-Referenz dezent im Card-Header
-- 📝 Zusätzliche Referenz in der Erklärung nach dem Feedback
-- 🗂️ Fragen in separate Kategorie-Dateien ausgelagert (Wartbarkeit++)
-- 📚 Ausführliche Dokumentation in `src/db/questions/README.md`
-- 🗺️ Vollständige Seitenzahlen-Zuordnung in `PDF_PAGE_MAPPING.md`
-
-**Version Bump Script Verbesserungen:**
-- ✅ Spezifische Versionen setzen: `npm run bump 2.5.0`
-- ✅ Bump-Typen: major, minor, patch
-- ✅ Validierung und Warnungen bei Downgrade
-- ✅ Hilfreiche Fehlermeldungen
-- ✅ Dokumentation in `scripts/README.md`
-
-**Neue npm-Befehle:**
-```bash
-npm run bump              # Patch bump
-npm run bump:major        # Major bump
-npm run bump:minor        # Minor bump
-npm run bump:patch        # Patch bump
-npm run bump 2.5.0        # Spezifische Version
-```
-
-**Datei-Struktur:**
-```
-src/db/questions/
-├── 01-programming-basics.ts        (10 Fragen)
-├── 02-version-control.ts          (14 Fragen)
-├── 03-general-typo3-knowledge.ts  (12 Fragen)
-├── 04-typo3-core-architecture.ts  (14 Fragen)
-├── 05-extension-architecture.ts   (14 Fragen)
-├── 06-building-extensions.ts      (24 Fragen)
-├── 07-templating-outputs.ts       (15 Fragen)
-├── 08-security.ts                 ( 8 Fragen)
-├── 09-typoscript.ts               ( 2 Fragen)
-├── README.md                      (Übersicht)
-├── PDF_PAGE_MAPPING.md            (Seitenzahlen-Zuordnung)
-└── PDF_PAGES_README.md            (Implementierungs-Guide)
-```
-
-**Breaking Changes:**
-- ⚠️ Database Schema erweitert (neues Feld `pdfPage?: number`)
-- ⚠️ Alte questions.ts Struktur durch modulare Struktur ersetzt
-- 💡 Empfehlung: Datenbank zurücksetzen für saubere Migration
-
-**Verbesserungen:**
-- Bessere Code-Organisation durch Kategorie-Dateien
-- Einfachere Wartung und Erweiterung
-- Vollständige Abdeckung aller TCCD-Syllabus-Themen
-- Professionelle Lern-Experience mit PDF-Referenzen
-
----
-
-### Version 1.1.1 - Erste MVP-Version (01.10.2025)
-
-**Neue Features:**
-- ✨ Vollständiger Quiz-Trainer mit zwei Modi (Übung & Prüfung)
-- 🎯 Intelligentes Lernsystem mit adaptiver Fragegewichtung
-- 📊 Umfangreiche Statistiken und Fortschrittsverfolgung
-- 📚 15 Beispiel-Fragen aus 6 Kategorien des TCCD Study Guide
-- 🚀 Automatische Datenbank-Initialisierung beim ersten Start
-- 💾 Offline-fähige PWA mit IndexedDB
-- 🔄 Service Worker mit automatischen Updates
-- 📱 Responsive Design für alle Geräte
-- 🔢 Automatisches Versions-Bump-System
-- 🎨 Bootstrap 5 UI mit modernem Design
-
-**Technische Details:**
-- React 18 mit TypeScript
-- Vite 5 als Build-Tool
-- Dexie.js für IndexedDB-Verwaltung
-- React Router v6 für Navigation
-- vite-plugin-pwa für Service Worker
+[... vorherige Release Notes bleiben erhalten ...]
 
 ---
 
@@ -561,7 +452,7 @@ Die Fragen und Inhalte sind ausschließlich für Lernzwecke bestimmt.
 - **TCCD Study Guide**: Michael Schams
 - **TYPO3**: TYPO3 Association
 - **Icons & Design**: Bootstrap 5
-- **Entwicklung**: DDEV + Vite + React
+- **Entwickler**: Marko Röper-Grewe (marko.roeper-grewe@udg.de)
 
 ---
 

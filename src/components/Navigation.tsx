@@ -1,7 +1,15 @@
 import { Navbar, Container, Nav } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
+import { useIsPWA } from '../hooks/useIsPWA';
 
 export function Navigation() {
+  const isPWA = useIsPWA();
+
+  // In PWA-Modus: Navigation ausblenden (Bottom Nav wird verwendet)
+  if (isPWA) {
+    return null;
+  }
+
   return (
     <Navbar bg="primary" variant="dark" expand="lg" className="mb-4">
       <Container>
@@ -15,6 +23,7 @@ export function Navigation() {
             <Nav.Link as={Link} to="/quiz/new">Neues Quiz</Nav.Link>
             <Nav.Link as={Link} to="/stats">Statistiken</Nav.Link>
             <Nav.Link as={Link} to="/questions">Fragen verwalten</Nav.Link>
+            <Nav.Link as={Link} to="/settings">Einstellungen</Nav.Link>
             <Nav.Link as={Link} to="/pdf">
               📚 Study Guide
             </Nav.Link>

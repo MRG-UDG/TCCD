@@ -4,6 +4,9 @@ import { Modal, Button } from 'react-bootstrap';
 import { Navigation } from './components/Navigation';
 import { PWAUpdatePrompt } from './components/PWAUpdatePrompt';
 import { PWAInstallPrompt } from './components/PWAInstallPrompt';
+import { PWABottomNav } from './components/PWABottomNav';
+import { useIsPWA } from './hooks/useIsPWA';
+import { useTheme } from './hooks/useTheme';
 import { useAutoInitializeDB } from './hooks/useAutoInitializeDB';
 import { APP_VERSION } from './version';
 import { getReleaseNote } from './releaseNotes';
@@ -14,6 +17,7 @@ import { ResumeQuizPage } from './pages/ResumeQuizPage';
 import { StatsPage } from './pages/StatsPage';
 import { QuestionsPage } from './pages/QuestionsPage';
 import { PDFViewerPage } from './pages/PDFViewerPage';
+import { SettingsPage } from './pages/SettingsPage';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css';
 
@@ -39,6 +43,9 @@ const versionInfo = checkVersionSync();
 
 function App() {
   const { isInitializing } = useAutoInitializeDB();
+  const isPWA = useIsPWA();
+  // Initialisiere Theme-System (setzt data-bs-theme Attribut)
+  useTheme();
   const [showVersionModal, setShowVersionModal] = useState(versionInfo.hasNewVersion);
   const [versionChecked, setVersionChecked] = useState(!versionInfo.hasNewVersion);
 
@@ -98,11 +105,18 @@ function App() {
             <Route path="/quiz/resume" element={<ResumeQuizPage />} />
             <Route path="/stats" element={<StatsPage />} />
             <Route path="/questions" element={<QuestionsPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
             <Route path="/pdf" element={<PDFViewerPage />} />
           </Routes>
         )}
         
-        <footer className="mt-5 py-4 bg-dark text-white text-center">
+        {/* PWA Bottom Navigation */}
+        <PWABottomNav />
+        
+        {/* Spacer für PWA Bottom Nav damit Content nicht überdeckt wird */}
+        {isPWA && <div className="pwa-content-spacer" />}
+        
+        <footer className="mt-5 py-4 text-center" style={{ backgroundColor: 'var(--bs-dark)', color: 'var(--bs-light)' }}>
           <div className="container">
             <p className="mb-1">TCCD Quiz Trainer - TYPO3 Certified Developer</p>
             <small>

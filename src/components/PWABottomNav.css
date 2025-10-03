@@ -1,0 +1,105 @@
+/* PWA Bottom Navigation - Native App Style */
+
+.pwa-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bs-body-bg);
+  border-top: 1px solid var(--bs-border-color);
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  padding: 0;
+  z-index: 1030;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  height: 65px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Dark mode specific styling */
+[data-bs-theme="dark"] .pwa-bottom-nav {
+  background: var(--bs-dark);
+  border-top-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.pwa-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--bs-secondary-color);
+  transition: all 0.2s ease;
+  padding: 8px 0;
+  position: relative;
+}
+
+.pwa-nav-item:hover {
+  background: var(--bs-secondary-bg);
+}
+
+.pwa-nav-item:active {
+  transform: scale(0.95);
+}
+
+.pwa-nav-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  margin-bottom: 4px;
+  transition: transform 0.2s ease;
+}
+
+.pwa-nav-icon.active {
+  transform: scale(1.1);
+}
+
+.pwa-nav-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--bs-secondary-color);
+  transition: color 0.2s ease;
+}
+
+.pwa-nav-label.active {
+  color: var(--typo3-orange);
+  font-weight: 600;
+}
+
+/* Active indicator line at top */
+.pwa-nav-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 40px;
+  height: 3px;
+  background: var(--typo3-orange);
+  border-radius: 0 0 3px 3px;
+  transition: transform 0.2s ease;
+}
+
+.pwa-nav-item.active::before {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* Spacing for content when bottom nav is visible */
+.pwa-content-spacer {
+  height: 65px;
+}
+
+/* Safe area support for iOS */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .pwa-bottom-nav {
+    padding-bottom: env(safe-area-inset-bottom);
+    height: calc(65px + env(safe-area-inset-bottom));
+  }
+  
+  .pwa-content-spacer {
+    height: calc(65px + env(safe-area-inset-bottom));
+  }
+}

@@ -1,7 +1,11 @@
-import { Container, Row, Col, Card, Form, Button } from 'react-bootstrap';
-import { useState } from 'react';
+import { Container, Row, Col, Card, Form, Button, Alert } from 'react-bootstrap';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { QuizConfig } from '../utils/quizLogic';
+import { db, QuizSession } from '../db/database';
+import { OpenQuizModal } from '../components/OpenQuizModal';
+
+const MAX_OPEN_SESSIONS = 5;
 
 export function NewQuizPage() {
   const navigate = useNavigate();
@@ -10,16 +14,114 @@ export function NewQuizPage() {
     numberOfQuestions: 20,
     mode: 'dry-run'
   });
+  const [openSessions, setOpenSessions] = useState<QuizSession[]>([]);
+  const [showOpenQuizModal, setShowOpenQuizModal] = useState(false);
+  const [showLimitError, setShowLimitError] = useState(false);
+
+  useEffect(() => {
+    loadOpenSessions();
+  }, []);
+
+  const loadOpenSessions = async () => {
+    const sessions = await db.sessions
+      .filter(s => !s.completedAt)
+      .sortBy('date'); // Älteste zuerst
+    setOpenSessions(sessions);
+  };
 
   const handleStartQuiz = () => {
+    // Prüfe Limit für offene Sessions
+    if (openSessions.length >= MAX_OPEN_SESSIONS) {
+      setShowLimitError(true);
+      return;
+    }
+
     // Config als State an die Quiz-Seite übergeben
     navigate('/quiz/active', { state: config });
+  };
+
+  const handleContinueQuiz = () => {
+    if (openSessions.length === 1) {
+      // Direkt fortsetzen wenn nur eine Session offen
+      navigateToQuiz(openSessions[0]);
+    } else {
+      // Modal öffnen für Auswahl
+      setShowOpenQuizModal(true);
+    }
+  };
+
+  const navigateToQuiz = async (session: QuizSession) => {
+    if (!session.id || !session.questionIds) return;
+    
+    // Lade die Fragen für diese Session
+    const questions = await db.questions
+      .where('id')
+      .anyOf(session.questionIds)
+      .toArray();
+    
+    // Sortiere in der richtigen Reihenfolge
+    const sortedQuestions = session.questionIds
+      .map(id => questions.find(q => q.id === id))
+      .filter(q => q !== undefined);
+    
+    // Navigate zur QuizPage mit Session-Daten
+    navigate('/quiz/resume', {
+      state: {
+        sessionId: session.id,
+        questions: sortedQuestions,
+        currentQuestionIndex: session.currentQuestionIndex || 0,
+        selectedAnswersMap: session.selectedAnswersMap || {},
+        mode: session.mode,
+        difficulty: session.difficulty
+      }
+    });
   };
 
   return (
     <Container className="py-4">
       <Row className="justify-content-center">
         <Col md={8} lg={6}>
+          {/* Alert für offene Quiz-Sessions */}
+          {openSessions.length > 0 && (
+            <Alert variant="info" className="mb-4">
+              <div className="d-flex align-items-center justify-content-between">
+                <div>
+                  <strong>📋 Du hast {openSessions.length} offene Quiz-Session{openSessions.length !== 1 ? 's' : ''}</strong>
+                  <br />
+                  <small>Setze dein Quiz fort oder starte ein neues</small>
+                </div>
+                <Button 
+                  variant="primary" 
+                  size="sm"
+                  onClick={handleContinueQuiz}
+                  className="ms-3"
+                >
+                  Fortsetzen
+                </Button>
+              </div>
+            </Alert>
+          )}
+
+          {/* Limit Error Alert */}
+          {showLimitError && (
+            <Alert 
+              variant="danger" 
+              dismissible 
+              onClose={() => setShowLimitError(false)}
+              className="mb-4"
+            >
+              <Alert.Heading>⚠️ Zu viele offene Quiz-Sessions</Alert.Heading>
+              <p className="mb-2">
+                Du hast bereits {openSessions.length} offene Quiz-Sessions. 
+                Das Maximum liegt bei {MAX_OPEN_SESSIONS} gleichzeitigen Sessions.
+              </p>
+              <p className="mb-0">
+                Bitte schließe zuerst ein offenes Quiz ab oder lösche es in den Statistiken, 
+                bevor du ein neues startest.
+              </p>
+            </Alert>
+          )}
+
           <Card className="shadow">
             <Card.Header className="bg-primary text-white">
               <h3 className="mb-0">Neues Quiz konfigurieren</h3>
@@ -105,6 +207,7 @@ export function NewQuizPage() {
                     variant="primary" 
                     size="lg" 
                     onClick={handleStartQuiz}
+                    disabled={openSessions.length >= MAX_OPEN_SESSIONS}
                   >
                     Quiz starten
                   </Button>
@@ -115,6 +218,14 @@ export function NewQuizPage() {
                     Abbrechen
                   </Button>
                 </div>
+
+                {openSessions.length >= MAX_OPEN_SESSIONS && (
+                  <div className="alert alert-warning mt-3 mb-0">
+                    <small>
+                      ⚠️ Du hast das Maximum von {MAX_OPEN_SESSIONS} offenen Sessions erreicht.
+                    </small>
+                  </div>
+                )}
               </Form>
             </Card.Body>
           </Card>
@@ -132,6 +243,14 @@ export function NewQuizPage() {
           </Card>
         </Col>
       </Row>
+
+      {/* Modal für Auswahl bei mehreren offenen Sessions */}
+      <OpenQuizModal
+        show={showOpenQuizModal}
+        onHide={() => setShowOpenQuizModal(false)}
+        openSessions={openSessions}
+        onSelectSession={navigateToQuiz}
+      />
     </Container>
   );
 }

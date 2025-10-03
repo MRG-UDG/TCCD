@@ -1,20 +1,69 @@
-import { Container, Row, Col, Card, Button } from 'react-bootstrap';
+import { Container, Row, Col, Card, Button, Alert } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { calculateOverallStats } from '../utils/quizLogic';
 import { useCountUp } from '../hooks/useCountUp';
+import { db, QuizSession } from '../db/database';
+import { OpenQuizModal } from '../components/OpenQuizModal';
 
 export function HomePage() {
   const navigate = useNavigate();
   const [stats, setStats] = useState<any>(null);
+  const [openSessions, setOpenSessions] = useState<QuizSession[]>([]);
+  const [showOpenQuizModal, setShowOpenQuizModal] = useState(false);
 
   useEffect(() => {
     loadStats();
+    loadOpenSessions();
   }, []);
 
   const loadStats = async () => {
     const data = await calculateOverallStats();
     setStats(data);
+  };
+
+  const loadOpenSessions = async () => {
+    const sessions = await db.sessions
+      .filter(s => !s.completedAt)
+      .sortBy('date'); // Älteste zuerst
+    setOpenSessions(sessions);
+  };
+
+  const handleContinueQuiz = () => {
+    if (openSessions.length === 1) {
+      // Direkt fortsetzen wenn nur eine Session offen
+      navigateToQuiz(openSessions[0]);
+    } else {
+      // Modal öffnen für Auswahl
+      setShowOpenQuizModal(true);
+    }
+  };
+
+  const navigateToQuiz = async (session: QuizSession) => {
+    if (!session.id || !session.questionIds) return;
+    
+    // Lade die Fragen für diese Session
+    const questions = await db.questions
+      .where('id')
+      .anyOf(session.questionIds)
+      .toArray();
+    
+    // Sortiere in der richtigen Reihenfolge
+    const sortedQuestions = session.questionIds
+      .map(id => questions.find(q => q.id === id))
+      .filter(q => q !== undefined);
+    
+    // Navigate zur QuizPage mit Session-Daten
+    navigate('/quiz/resume', {
+      state: {
+        sessionId: session.id,
+        questions: sortedQuestions,
+        currentQuestionIndex: session.currentQuestionIndex || 0,
+        selectedAnswersMap: session.selectedAnswersMap || {},
+        mode: session.mode,
+        difficulty: session.difficulty
+      }
+    });
   };
 
   // Animierte Counter nur wenn stats geladen sind
@@ -49,6 +98,28 @@ export function HomePage() {
           </p>
         </Col>
       </Row>
+
+      {/* Alert für offene Quiz-Sessions */}
+      {openSessions.length > 0 && (
+        <Row className="mb-4">
+          <Col>
+            <Alert variant="info" className="d-flex align-items-center justify-content-between">
+              <div>
+                <strong>📋 Du hast {openSessions.length} offene Quiz-Session{openSessions.length !== 1 ? 's' : ''}</strong>
+                <br />
+                <small>Setze dein Quiz fort oder starte ein neues</small>
+              </div>
+              <Button 
+                variant="primary" 
+                onClick={handleContinueQuiz}
+                className="ms-3"
+              >
+                Quiz fortsetzen
+              </Button>
+            </Alert>
+          </Col>
+        </Row>
+      )}
 
       {stats && stats.totalQuestionsAsked > 0 && (
         <Row className="mb-4 g-3">
@@ -90,17 +161,31 @@ export function HomePage() {
       <Row className="g-4">
         <Col md={6}>
           <Card className="h-100 shadow-sm">
-            <Card.Body>
+            <Card.Body className="d-flex flex-column">
               <Card.Title className="h4 mb-3">
                 🎯 Neues Quiz starten
               </Card.Title>
-              <Card.Text>
+              <Card.Text className="flex-grow-1">
                 Erstelle ein individuelles Quiz mit deiner gewünschten Schwierigkeit
                 und Anzahl an Fragen. Wähle zwischen Übungsmodus und Prüfungsmodus.
               </Card.Text>
-              <Button variant="primary" size="lg" className="w-100" onClick={() => navigate('/quiz/new')}>
-                Quiz konfigurieren
-              </Button>
+              <div className="d-grid gap-2">
+                <Button 
+                  variant="primary" 
+                  size="lg" 
+                  onClick={() => navigate('/quiz/new')}
+                >
+                  Quiz konfigurieren
+                </Button>
+                {openSessions.length > 0 && (
+                  <Button 
+                    variant="outline-primary" 
+                    onClick={handleContinueQuiz}
+                  >
+                    ▶️ Quiz fortsetzen
+                  </Button>
+                )}
+              </div>
             </Card.Body>
           </Card>
         </Col>
@@ -161,6 +246,14 @@ export function HomePage() {
           </Card>
         </Col>
       </Row>
+
+      {/* Modal für Auswahl bei mehreren offenen Sessions */}
+      <OpenQuizModal
+        show={showOpenQuizModal}
+        onHide={() => setShowOpenQuizModal(false)}
+        openSessions={openSessions}
+        onSelectSession={navigateToQuiz}
+      />
     </Container>
   );
 }
