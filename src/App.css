@@ -398,6 +398,59 @@ a:hover {
 }
 
 /* ========================================
+   Custom Badge & Border Variants for Mastery Levels
+   ======================================== */
+/* Orange Badge for Mastery Level 5 (Meisterlich) */
+.badge.bg-orange {
+  background-color: var(--typo3-orange) !important;
+  color: white !important;
+}
+
+.badge.text-orange {
+  color: var(--typo3-orange) !important;
+}
+
+/* Border variants for Mastery Levels */
+.border-orange {
+  border-color: var(--typo3-orange) !important;
+}
+
+/* Card border colors for all mastery levels */
+.border-secondary {
+  border-color: var(--typo3-petrol) !important;
+}
+
+.border-warning {
+  border-color: #ffc107 !important;
+}
+
+.border-info {
+  border-color: var(--typo3-blue) !important;
+}
+
+.border-success {
+  border-color: #28a745 !important;
+}
+
+.border-orange {
+  border-color: var(--typo3-orange) !important;
+}
+
+/* Ensure borders are visible in both themes */
+[data-bs-theme="dark"] .border-orange {
+  border-color: var(--typo3-orange) !important;
+}
+
+[data-bs-theme="dark"] .border-secondary {
+  border-color: var(--typo3-petrol) !important;
+}
+
+/* Text colors for mastery levels */
+.text-orange {
+  color: var(--typo3-orange) !important;
+}
+
+/* ========================================
    Badges with TYPO3 Brand Colors
    ======================================== */
 .badge.bg-primary {
@@ -411,6 +464,17 @@ a:hover {
 
 .badge.bg-info {
   background-color: var(--typo3-blue) !important;
+  color: white !important;
+}
+
+.badge.bg-orange {
+  background-color: var(--typo3-orange) !important;
+  color: white !important;
+}
+
+/* Ensure white text in dark mode too */
+[data-bs-theme="dark"] .badge.bg-orange {
+  background-color: var(--typo3-orange) !important;
   color: white !important;
 }
 

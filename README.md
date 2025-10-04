@@ -4,6 +4,19 @@ Interaktiver Quiz-Trainer für die **TYPO3 CMS Certified Developer (TCCD)** Zert
 
 ## 🎯 Features
 
+### 🎯 Category Mastery System (NEU in v4.5.2)
+- ✅ **5-Stufen Mastery Level**: Grundlagen → In Übung → Sicher → Sehr gut → Meisterlich
+  - Level 1 (⭐): Grundlagen - 1-20 Fragen oder <50%
+  - Level 2 (⭐⭐): In Übung - 20-50 Fragen und 50-60%
+  - Level 3 (⭐⭐⭐): Sicher - 50-100 Fragen und 60-75%
+  - Level 4 (⭐⭐⭐⭐): Sehr gut - 100+ Fragen und 75-85%
+  - Level 5 (⭐⭐⭐⭐⭐): Meisterlich - 150+ Fragen und 85%+ 🏆
+- 🎨 **TYPO3-Farbpalette**: Orange für Meisterlich, Grün für Sehr gut, Blau für Sicher
+- 📈 **Trend-Analyse**: improving/stable/declining/new basierend auf letzten 10 Fragen
+- 🏆 **Mastery Overview**: Level-Verteilung, Gesamt-Statistiken, Performance-Highlights
+- 📊 **Detail-Karten**: Pro Kategorie mit Fortschrittsbalken zum nächsten Level
+- 👁️ **Visuelle Hierarchie**: Farbcodierte Badges und Borders, Sterne-Darstellung
+
 ### 💪 Challenge Mode System (NEU in v4.4.11)
 - ✅ **Tägliche & Wöchentliche Challenges**: Zeitlich begrenzte Herausforderungen
   - Tägliche Challenges wechseln um Mitternacht
@@ -236,11 +249,12 @@ ddev npm run bump:major        # 4.1.0 → 5.0.0
 
 ## 📋 Versionshistorie
 
-**Aktuelle Version: 4.4.11** - Challenge Mode System & PWA Navigation optimiert
+**Aktuelle Version: 4.5.2** - Category Mastery System mit TYPO3-Farbpalette
 
 📝 **[Vollständigen Changelog ansehen](./CHANGELOG.md)**
 
 ### Highlights der letzten Versionen:
+- **v4.5.2** - 🎯 Category Mastery: 5 deutsche Mastery-Level, TYPO3-Farbpalette mit Orange, Trend-Analyse
 - **v4.4.11** - 💪 Challenge Mode: Tägliche/wöchentliche Challenges, Expandable PWA Menu, Sticky Navigation
 - **v4.3.4** - 🎯 Level-System: 8 Level, XP-Vergabe, Level-Icons, vereinheitlichtes Benachrichtigungssystem
 - **v4.2.9** - 🔥 Streak-System: Counter, Heatmap, Zeit-Tracking, Dark Mode Fixes

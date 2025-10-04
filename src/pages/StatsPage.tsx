@@ -7,6 +7,10 @@ import { AnimatedProgressBar } from '../components/AnimatedProgressBar';
 import { TimeTrendChart } from '../components/TimeTrendChart';
 import { useNavigate } from 'react-router-dom';
 import { StreakCounter } from '../components/StreakCounter';
+import { CategoryMasteryCard } from '../components/CategoryMasteryCard';
+import { MasteryOverview } from '../components/MasteryOverview';
+import { calculateAllCategoryMastery } from '../utils/categoryMastery';
+import { CategoryMastery } from '../db/database';
 
 const SESSIONS_PER_PAGE = 10;
 
@@ -20,6 +24,7 @@ export function StatsPage() {
   const [allSessions, setAllSessions] = useState<QuizSession[]>([]);
   const [filteredSessions, setFilteredSessions] = useState<QuizSession[]>([]);
   const [categoryStats, setCategoryStats] = useState<Map<string, { correct: number; total: number }>>(new Map());
+  const [categoryMasteries, setCategoryMasteries] = useState<CategoryMastery[]>([]);
   
   // Pagination & Filter
   const [currentPage, setCurrentPage] = useState(1);
@@ -47,6 +52,7 @@ export function StatsPage() {
     setAllSessions(sessions);
 
     await loadCategoryStats();
+    await loadCategoryMastery();
   };
 
   const applyFilters = () => {
@@ -95,6 +101,18 @@ export function StatsPage() {
     }
 
     setCategoryStats(catStats);
+  };
+
+  const loadCategoryMastery = async () => {
+    const masteries = await calculateAllCategoryMastery();
+    // Sortiere nach Mastery Level (höchste zuerst), dann nach Success Rate
+    const sorted = masteries.sort((a, b) => {
+      if (b.masteryLevel !== a.masteryLevel) {
+        return b.masteryLevel - a.masteryLevel;
+      }
+      return b.successRate - a.successRate;
+    });
+    setCategoryMasteries(sorted);
   };
 
   const formatDate = (date: Date) => {
@@ -361,6 +379,37 @@ export function StatsPage() {
                 </Alert>
               </Col>
             </Row>
+          )}
+
+          {/* Kategorien-Meisterschaft (nur wenn abgeschlossene Sessions existieren) */}
+          {hasCompletedSessions && categoryMasteries.length > 0 && (
+            <>
+              {/* Mastery Overview */}
+              <MasteryOverview masteries={categoryMasteries} />
+
+              {/* Einzelne Kategorie-Karten */}
+              <Row className="mb-4">
+                <Col>
+                  <Card>
+                    <Card.Header>
+                      <div className="d-flex justify-content-between align-items-center">
+                        <h5 className="mb-0">🎯 Kategorie-Details</h5>
+                        <small className="text-muted">Sortiert nach Mastery Level</small>
+                      </div>
+                    </Card.Header>
+                    <Card.Body>
+                      <Row className="g-3">
+                        {categoryMasteries.map((mastery) => (
+                          <Col key={mastery.category} xs={12} sm={6} lg={4}>
+                            <CategoryMasteryCard mastery={mastery} />
+                          </Col>
+                        ))}
+                      </Row>
+                    </Card.Body>
+                  </Card>
+                </Col>
+              </Row>
+            </>
           )}
 
           {/* Kategorien-Performance (nur wenn abgeschlossene Sessions existieren) */}

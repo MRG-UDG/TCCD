@@ -71,6 +71,16 @@ export interface UserProgress {
   unlockedAchievements: string[]; // Array von Achievement IDs
 }
 
+export interface CategoryMastery {
+  category: string;
+  masteryLevel: number; // 0-5 Sterne
+  questionsAnswered: number;
+  successRate: number; // 0-100
+  trend: 'improving' | 'stable' | 'declining' | 'new'; // 'new' wenn weniger als 10 Fragen
+  recentPerformance: number; // Success Rate der letzten 10 Fragen dieser Kategorie
+  lastAsked?: Date;
+}
+
 export interface Challenge {
   id: string; // z.B. 'daily_2025-01-15', 'weekly_2025-W03'
   type: 'daily' | 'weekly';

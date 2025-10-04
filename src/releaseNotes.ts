@@ -19,6 +19,24 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '4.5.2',
+    message: 'Neue TYPO3-konforme Farbpalette',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.5.1',
+    message: 'Neue deutsche Mastery Level',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.5.0',
+    message: 'Mastery Progress System',
+    date: '2025-10-04'
+  },
+
+  {
     version: '4.4.11',
     message: '💪 Challenge Mode System komplett! Tägliche/wöchentliche Challenges mit Bonus-XP & Titeln. Expandierbares PWA-Menü vereint Gamification-Bereiche (3 statt 5 Icons). Sticky Navigation außerhalb PWA. Footer immer am unteren Viewport-Ende. Release Notes zeigen alle Änderungen zwischen Versionen.',
     date: '2025-10-04'
