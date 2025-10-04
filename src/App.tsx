@@ -1,10 +1,11 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useState } from 'react';
 import { Modal, Button } from 'react-bootstrap';
 import { Navigation } from './components/Navigation';
 import { PWAUpdatePrompt } from './components/PWAUpdatePrompt';
 import { PWAInstallPrompt } from './components/PWAInstallPrompt';
 import { PWABottomNav } from './components/PWABottomNav';
+import { PWAHeader } from './components/PWAHeader';
 import { useIsPWA } from './hooks/useIsPWA';
 import { useTheme } from './hooks/useTheme';
 import { useAutoInitializeDB } from './hooks/useAutoInitializeDB';
@@ -15,6 +16,7 @@ import { NewQuizPage } from './pages/NewQuizPage';
 import { QuizPage } from './pages/QuizPage';
 import { ResumeQuizPage } from './pages/ResumeQuizPage';
 import { StatsPage } from './pages/StatsPage';
+import { AchievementsPage } from './pages/AchievementsPage';
 import { QuestionsPage } from './pages/QuestionsPage';
 import { PDFViewerPage } from './pages/PDFViewerPage';
 import { SettingsPage } from './pages/SettingsPage';
@@ -90,6 +92,8 @@ function App() {
       <PWAInstallPrompt />
       <div className="min-vh-100 bg-light">
         <Navigation />
+        <PWAHeader />
+        {isPWA && <div className="pwa-header-spacer" />}
         {isInitializing ? (
           <div className="container py-5 text-center">
             <div className="spinner-border text-primary" role="status">
@@ -104,6 +108,9 @@ function App() {
             <Route path="/quiz/active" element={<QuizPage />} />
             <Route path="/quiz/resume" element={<ResumeQuizPage />} />
             <Route path="/stats" element={<StatsPage />} />
+            <Route path="/trophies" element={<AchievementsPage />} />
+            {/* Redirect alte URL */}
+            <Route path="/achievements" element={<Navigate to="/trophies" replace />} />
             <Route path="/questions" element={<QuestionsPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/pdf" element={<PDFViewerPage />} />

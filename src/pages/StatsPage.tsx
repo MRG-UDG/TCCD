@@ -222,6 +222,10 @@ export function StatsPage() {
     );
   }
 
+  // Prüfe ob überhaupt Sessions existieren (abgeschlossen oder offen)
+  const hasAnySessions = allSessions.length > 0;
+  const hasCompletedSessions = overallStats.totalQuestionsAsked > 0;
+
   return (
     <Container className="py-4">
       <Row className="mb-4">
@@ -231,7 +235,7 @@ export function StatsPage() {
         </Col>
       </Row>
 
-      {overallStats.totalQuestionsAsked === 0 ? (
+      {!hasAnySessions ? (
         <Row>
           <Col>
             <Card>
@@ -246,8 +250,9 @@ export function StatsPage() {
         </Row>
       ) : (
         <>
-          {/* Gesamt-Übersicht */}
-          <Row className="mb-4 g-3">
+          {/* Gesamt-Übersicht (nur wenn abgeschlossene Sessions existieren) */}
+          {hasCompletedSessions && (
+            <Row className="mb-4 g-3">
             <Col xs={6} md={3}>
               <Card className="text-center h-100">
                 <Card.Body>
@@ -281,9 +286,10 @@ export function StatsPage() {
               </Card>
             </Col>
           </Row>
+          )}
 
-          {/* Prüfungsbereit Alert */}
-          {overallStats.averageSuccessRate >= 70 && (
+          {/* Prüfungsbereit Alert (nur wenn abgeschlossene Sessions existieren) */}
+          {hasCompletedSessions && overallStats.averageSuccessRate >= 70 && (
             <Row className="mb-4">
               <Col>
                 <Card className="border-success">
@@ -306,8 +312,8 @@ export function StatsPage() {
             </Row>
           )}
 
-          {/* Zeit-Trend & Verbesserungs-Analyse */}
-          {allSessions.filter(s => s.completedAt).length >= 2 && (
+          {/* Zeit-Trend & Verbesserungs-Analyse (nur wenn min. 2 abgeschlossene Sessions) */}
+          {hasCompletedSessions && allSessions.filter(s => s.completedAt).length >= 2 && (
             <Row className="mb-4">
               <Col>
                 <TimeTrendChart sessions={allSessions} />
@@ -315,8 +321,8 @@ export function StatsPage() {
             </Row>
           )}
 
-          {/* Zeit-Verbesserung als Text */}
-          {overallStats.timeImprovement && (
+          {/* Zeit-Verbesserung als Text (nur wenn abgeschlossene Sessions existieren) */}
+          {hasCompletedSessions && overallStats.timeImprovement && (
             <Row className="mb-4">
               <Col>
                 <Alert variant={overallStats.timeImprovement.faster ? 'success' : 'info'}>
@@ -327,8 +333,9 @@ export function StatsPage() {
             </Row>
           )}
 
-          {/* Kategorien-Performance */}
-          <Row className="mb-4">
+          {/* Kategorien-Performance (nur wenn abgeschlossene Sessions existieren) */}
+          {hasCompletedSessions && (
+            <Row className="mb-4">
             <Col>
               <Card>
                 <Card.Header>
@@ -368,9 +375,11 @@ export function StatsPage() {
               </Card>
             </Col>
           </Row>
+          )}
 
-          {/* Stärken und Schwächen */}
-          <Row className="mb-4 g-3">
+          {/* Stärken und Schwächen (nur wenn abgeschlossene Sessions existieren) */}
+          {hasCompletedSessions && (
+            <Row className="mb-4 g-3">
             <Col xs={12} md={6}>
               <Card className="h-100">
                 <Card.Header className="bg-success text-white">
@@ -408,8 +417,9 @@ export function StatsPage() {
               </Card>
             </Col>
           </Row>
+          )}
 
-          {/* Quiz-Sessions mit Filter und Pagination */}
+          {/* Quiz-Sessions mit Filter und Pagination - IMMER anzeigen wenn Sessions existieren */}
           <Row>
             <Col>
               <Card>
@@ -423,6 +433,17 @@ export function StatsPage() {
                 <Card.Body>
                   {/* Filter */}
                   <Row className="mb-3 g-2">
+                    {/* Info-Box wenn nur offene Sessions existieren */}
+                    {!hasCompletedSessions && (
+                      <Col xs={12}>
+                        <Alert variant="info" className="mb-3">
+                          <small>
+                            <strong>💡 Hinweis:</strong> Du hast noch kein Quiz abgeschlossen. 
+                            Hier siehst du deine offenen Quiz-Sessions, die du fortsetzen oder löschen kannst.
+                          </small>
+                        </Alert>
+                      </Col>
+                    )}
                     <Col md={4}>
                       <Form.Group>
                         <Form.Label className="small mb-1">Modus</Form.Label>

@@ -28,3 +28,6 @@ src/version.ts
 # Local env files
 .env.local
 .env.*.local
+
+# Backup files
+*.backup

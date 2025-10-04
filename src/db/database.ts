@@ -49,18 +49,60 @@ export interface QuestionStats {
   averageTimeSpent: number;
 }
 
+export interface Achievement {
+  id: string; // eindeutige ID wie 'streak_7', 'questions_100'
+  category: 'streak' | 'quantity' | 'quality' | 'category' | 'speed' | 'endurance' | 'comeback';
+  name: string;
+  description: string;
+  icon: string; // Emoji oder Icon
+  unlockedAt?: Date;
+  progress?: number; // Optional: Fortschritt (z.B. 50 von 100 Fragen)
+  target?: number; // Optional: Zielwert
+}
+
+export interface UserProgress {
+  id?: number; // Immer 1, da nur ein User
+  currentStreak: number;
+  longestStreak: number;
+  lastActivityDate?: Date;
+  totalXP: number;
+  level: number;
+  unlockedAchievements: string[]; // Array von Achievement IDs
+}
+
 export class QuizDatabase extends Dexie {
   questions!: Table<Question>;
   sessions!: Table<QuizSession>;
   stats!: Table<QuestionStats>;
+  achievements!: Table<Achievement>;
+  userProgress!: Table<UserProgress>;
 
   constructor() {
     super('TCCDQuizDatabase');
     
+    // Version 1: Original tables
     this.version(1).stores({
       questions: '++id, category, difficulty',
       sessions: '++id, date, mode, difficulty',
       stats: 'questionId, timesAsked, timesCorrect, timesIncorrect'
+    });
+    
+    // Version 2: Gamification tables
+    this.version(2).stores({
+      questions: '++id, category, difficulty',
+      sessions: '++id, date, mode, difficulty',
+      stats: 'questionId, timesAsked, timesCorrect, timesIncorrect',
+      achievements: 'id, category, unlockedAt',
+      userProgress: '++id'
+    });
+    
+    // Version 3: completedAt Index für sessions (für Achievement-Queries)
+    this.version(3).stores({
+      questions: '++id, category, difficulty',
+      sessions: '++id, date, mode, difficulty, completedAt',
+      stats: 'questionId, timesAsked, timesCorrect, timesIncorrect',
+      achievements: 'id, category, unlockedAt',
+      userProgress: '++id'
     });
   }
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { db } from '../db/database';
 import { questions as initialQuestions } from '../db/questions';
+import { initializeAchievements, initializeUserProgress } from '../utils/achievementLogic';
 
 export function useAutoInitializeDB() {
   const [isInitializing, setIsInitializing] = useState(false);
@@ -27,6 +28,12 @@ export function useAutoInitializeDB() {
         console.log(`Datenbank bereits initialisiert (${count} Fragen)`);
         setIsInitialized(true);
       }
+      
+      // Achievements & User Progress immer initialisieren (falls noch nicht vorhanden)
+      await initializeAchievements();
+      await initializeUserProgress();
+      console.log('✓ Achievements & User Progress initialisiert');
+      
     } catch (error) {
       console.error('Fehler bei der Auto-Initialisierung:', error);
       setIsInitializing(false);

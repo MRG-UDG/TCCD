@@ -33,6 +33,7 @@ export function ResumeQuizPage() {
   const [results, setResults] = useState<QuestionResult[]>([]);
   const pauseStartTimeRef = useRef<number | null>(null);
   const totalPausedTimeRef = useRef(0);
+  const [answerCountWarning, setAnswerCountWarning] = useState<string | null>(null);
 
   // Page Visibility: Pausiere Zeitmessung wenn App im Hintergrund
   usePageVisibility(
@@ -63,6 +64,11 @@ export function ResumeQuizPage() {
   const handleAnswerToggle = (index: number) => {
     if (showFeedback && state.mode === 'dry-run') return;
 
+    // Warning zurücksetzen wenn User Auswahl ändert
+    if (answerCountWarning) {
+      setAnswerCountWarning(null);
+    }
+
     if (selectedAnswers.includes(index)) {
       setSelectedAnswers(selectedAnswers.filter(i => i !== index));
     } else {
@@ -72,6 +78,29 @@ export function ResumeQuizPage() {
 
   const checkAnswer = () => {
     if (selectedAnswers.length === 0) return;
+
+    // Validierung: Prüfe Anzahl der ausgewählten Antworten
+    const expectedCount = currentQuestion.correctAnswerIndices.length;
+    const selectedCount = selectedAnswers.length;
+
+    if (selectedCount < expectedCount) {
+      setAnswerCountWarning(
+        `⚠️ Du hast nur ${selectedCount} von ${expectedCount} Antworten markiert. ` +
+        `Bitte wähle noch ${expectedCount - selectedCount} weitere Antwort${expectedCount - selectedCount > 1 ? 'en' : ''} aus.`
+      );
+      return;
+    }
+
+    if (selectedCount > expectedCount) {
+      setAnswerCountWarning(
+        `⚠️ Du hast ${selectedCount} Antworten markiert, aber nur ${expectedCount} ${expectedCount > 1 ? 'sind' : 'ist'} richtig. ` +
+        `Bitte entferne ${selectedCount - expectedCount} Antwort${selectedCount - expectedCount > 1 ? 'en' : ''}.`
+      );
+      return;
+    }
+
+    // Warning zurücksetzen wenn Anzahl stimmt
+    setAnswerCountWarning(null);
 
     const rawTime = Date.now() - questionStartTime;
     const timeSpent = Math.floor((rawTime - totalPausedTimeRef.current) / 1000);
@@ -123,6 +152,7 @@ export function ResumeQuizPage() {
       setCurrentQuestionIndex(nextIndex);
       setSelectedAnswers([]);
       setShowFeedback(false);
+      setAnswerCountWarning(null); // Warning zurücksetzen
       setQuestionStartTime(Date.now());
       totalPausedTimeRef.current = 0;
       
@@ -344,9 +374,18 @@ export function ResumeQuizPage() {
               </div>
             </Card.Header>
             <Card.Body>
-              <Card.Title className="h5 mb-4" style={{ whiteSpace: 'pre-line' }}>
+              <Card.Title className="h5 mb-3" style={{ whiteSpace: 'pre-line' }}>
                 {currentQuestion.question}
               </Card.Title>
+              
+              {/* Hinweis: Anzahl richtiger Antworten */}
+              <Alert variant="info" className="mb-4 py-2">
+                <small>
+                  <strong>💡 Hinweis:</strong> Diese Frage hat{' '}
+                  <strong>{currentQuestion.correctAnswerIndices.length}</strong>{' '}
+                  richtige Antwort{currentQuestion.correctAnswerIndices.length !== 1 ? 'en' : ''}.
+                </small>
+              </Alert>
 
               <Form>
                 {currentQuestion.answers.map((answer, index) => {
@@ -390,6 +429,23 @@ export function ResumeQuizPage() {
                   );
                 })}
               </Form>
+
+              {/* Warnung bei falscher Anzahl ausgewählter Antworten */}
+              {answerCountWarning && !showFeedback && (
+                <Alert variant="warning" className="mt-3 mb-0 d-flex align-items-start">
+                  <div className="flex-grow-1">
+                    {answerCountWarning}
+                  </div>
+                  <Button 
+                    variant="outline-warning" 
+                    size="sm"
+                    onClick={() => setAnswerCountWarning(null)}
+                    className="ms-3 flex-shrink-0"
+                  >
+                    OK
+                  </Button>
+                </Alert>
+              )}
 
               {showFeedback && state.mode === 'dry-run' && (
                 <Alert variant={areAnswersCorrect(selectedAnswers, currentQuestion.correctAnswerIndices) ? 'success' : 'danger'} className="mt-4">

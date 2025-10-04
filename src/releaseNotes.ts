@@ -19,6 +19,78 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '4.1.0',
+    message: '🏆 Gamification-Update! 46 Trophäen in 7 Kategorien, Achievement-Feier mit Fanfare & Animationen, Antwort-Validierung, optimierte PWA-Navigation mit Home-Icon, CheatMode für Dev-Testing, Build-Optimierungen.',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.0.10',
+    message: 'Verbesserte Abstände & Layout:',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.0.9',
+    message: 'Quiz beenden → Achievement-Checks laufen',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.0.8',
+    message: 'Randomisierte CheatMode Defaults',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.0.7',
+    message: 'Achievement Modal - Prominente Anzeige mit Fanfare!',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.0.6',
+    message: 'Die StatsPage zeigt jetzt auch offene Quizzes an, selbst wenn noch keine abgeschlossen wurden.',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.0.5',
+    message: 'CheatMode - Vollständig implementiert!',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.0.4',
+    message: 'Neue URL-Struktur',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.0.3',
+    message: 'Datenbank-Schema Version 3; Info-Hinweis',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.0.2',
+    message: 'PWA Bottom Navigation',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.0.1',
+    message: 'React Chunking-Fehler behoben',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.0.0',
+    message: 'Achievement System implementiert! Step 1',
+    date: '2025-10-04'
+  },
+
+  {
     version: '3.10.1',
     message: '⏱️ Zeit-Tracking komplett! Präzise Zeitmessung mit Pause-Erkennung, Prüfungs-Tempo-Analyse, Zeit-Trend-Diagramm, intelligentes Feedback für optimale Prüfungsvorbereitung.',
     date: '2025-10-04'

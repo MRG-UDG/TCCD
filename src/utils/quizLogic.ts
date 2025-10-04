@@ -4,6 +4,7 @@ export interface QuizConfig {
   difficulty: 'easy' | 'medium' | 'hard' | 'mixed';
   numberOfQuestions: number;
   mode: 'dry-run' | 'exam';
+  cheatMode?: boolean; // Optional: Für Dev-Testing
 }
 
 /**

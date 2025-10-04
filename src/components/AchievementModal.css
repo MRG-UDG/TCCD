@@ -1,0 +1,263 @@
+/* Achievement Modal Styling */
+.achievement-modal .modal-content {
+  border: none;
+  border-radius: 20px;
+  overflow: visible;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.achievement-modal-body {
+  position: relative;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  overflow: hidden;
+  padding: 3rem 2rem; /* Konsistentes Padding */
+}
+
+/* Confetti Animation */
+.achievement-confetti {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: confetti-fall 3s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Trophy Container */
+.achievement-trophy-container {
+  position: relative;
+  display: inline-block;
+  animation: trophy-entrance 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes trophy-entrance {
+  0% {
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Glow Effect */
+.achievement-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.4) 0%, transparent 70%);
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Trophy Icon */
+.achievement-trophy {
+  font-size: 6rem;
+  animation: trophy-bounce 0.8s ease-in-out 0.6s;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes trophy-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-15px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Title */
+.achievement-title {
+  font-weight: bold;
+  color: #212529; /* Dunkelgrau statt TYPO3-Orange für bessere Lesbarkeit */
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 1.5rem;
+  animation: fade-in-up 0.5s ease-out 0.3s backwards;
+}
+
+/* Icon */
+.achievement-icon {
+  font-size: 4rem;
+  animation: icon-scale 0.5s ease-out 0.5s backwards;
+}
+
+@keyframes icon-scale {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Name */
+.achievement-name {
+  font-weight: bold;
+  font-size: 1.8rem;
+  color: #212529; /* Dunkle Farbe für beste Lesbarkeit */
+  animation: fade-in-up 0.5s ease-out 0.6s backwards;
+}
+
+/* Description */
+.achievement-description {
+  font-size: 1.1rem;
+  color: #6c757d; /* Mittleres Grau für besseren Kontrast */
+  animation: fade-in-up 0.5s ease-out 0.7s backwards;
+}
+
+/* Category Badge */
+.achievement-category-badge {
+  animation: fade-in-up 0.5s ease-out 0.8s backwards;
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Progress Dots */
+.achievement-progress {
+  display: flex;
+  gap: 12px; /* Erhöhter Abstand zwischen Dots */
+  justify-content: center;
+  align-items: center;
+  padding: 0.5rem 0; /* Vertikales Padding für Touch-Targets */
+}
+
+.achievement-progress-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.achievement-progress-dot.active {
+  transform: scale(1.5);
+  box-shadow: 0 0 10px rgba(255, 135, 0, 0.6);
+}
+
+.achievement-progress-dot.completed {
+  transform: scale(1);
+}
+
+/* Confirm Button */
+.achievement-confirm-btn {
+  animation: button-entrance 0.5s ease-out 0.9s backwards;
+  transition: transform 0.2s ease;
+}
+
+.achievement-confirm-btn:hover {
+  transform: scale(1.05);
+}
+
+.achievement-confirm-btn:active {
+  transform: scale(0.95);
+}
+
+@keyframes button-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Counter */
+.achievement-counter {
+  animation: fade-in 0.5s ease-out 1s backwards;
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Mobile Optimizations */
+@media (max-width: 576px) {
+  .achievement-modal-body {
+    padding: 2rem 1.5rem; /* Weniger Padding auf Mobile */
+  }
+  
+  .achievement-trophy {
+    font-size: 4rem;
+  }
+  
+  .achievement-icon {
+    font-size: 3rem;
+  }
+  
+  .achievement-name {
+    font-size: 1.4rem;
+  }
+  
+  .achievement-description {
+    font-size: 1rem;
+  }
+  
+  .achievement-title {
+    font-size: 1.2rem;
+  }
+  
+  .achievement-category-badge {
+    font-size: 0.8rem !important;
+    padding: 0.4rem 0.8rem !important;
+  }
+}

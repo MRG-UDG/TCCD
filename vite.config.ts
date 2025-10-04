@@ -41,18 +41,20 @@ export default defineConfig({
           {
             src: 'pwa-192x192.svg',
             sizes: '192x192',
-            type: 'image/svg+xml'
-          },
-          {
-            src: 'pwa-512x512.svg',
-            sizes: '512x512',
-            type: 'image/svg+xml'
+            type: 'image/svg+xml',
+            purpose: 'any'
           },
           {
             src: 'pwa-512x512.svg',
             sizes: '512x512',
             type: 'image/svg+xml',
-            purpose: 'any maskable'
+            purpose: 'any'
+          },
+          {
+            src: 'pwa-512x512.svg',
+            sizes: '512x512',
+            type: 'image/svg+xml',
+            purpose: 'maskable'
           }
         ]
       },
@@ -62,6 +64,50 @@ export default defineConfig({
     })
   ],
   build: {
-    outDir: 'dist'
+    outDir: 'dist',
+    chunkSizeWarningLimit: 1000,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          // WICHTIG: React, React-DOM und JSX-Runtime MÜSSEN zusammen bleiben
+          'vendor-react': [
+            'react', 
+            'react-dom',
+            'react-dom/client'
+          ],
+          // React Router separat
+          'vendor-router': ['react-router-dom'],
+          // Bootstrap separat
+          'vendor-bootstrap': ['bootstrap', 'react-bootstrap'],
+          // Dexie separat
+          'vendor-dexie': ['dexie']
+        },
+        chunkFileNames: 'js/[name]-[hash].js',
+        entryFileNames: 'js/[name]-[hash].js',
+        assetFileNames: (assetInfo) => {
+          const info = assetInfo.name?.split('.');
+          const ext = info?.[info.length - 1];
+          
+          if (/png|jpe?g|svg|gif|tiff|bmp|ico/i.test(ext || '')) {
+            return 'img/[name]-[hash][extname]';
+          }
+          if (/woff2?|ttf|eot/i.test(ext || '')) {
+            return 'fonts/[name]-[hash][extname]';
+          }
+          if (ext === 'css') {
+            return 'css/[name]-[hash][extname]';
+          }
+          return 'assets/[name]-[hash][extname]';
+        }
+      }
+    },
+    sourcemap: false,
+    minify: 'terser',
+    terserOptions: {
+      compress: {
+        drop_console: false,
+        drop_debugger: true
+      }
+    }
   }
 });

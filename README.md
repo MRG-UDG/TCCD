@@ -4,10 +4,32 @@ Interaktiver Quiz-Trainer für die **TYPO3 CMS Certified Developer (TCCD)** Zert
 
 ## 🎯 Features
 
+### 🏆 Gamification & Motivation (NEU in v4.1.0)
+- ✅ **Trophäen-System**: 46 verschiedene Achievements in 7 Kategorien
+  - 🔥 Streak (3, 7, 14, 30, 100 Tage)
+  - 📊 Quantität (50, 100, 250, 500, 1000 Fragen)
+  - ⭐ Qualität (Perfekte Quiz, Bestandene Sessions)
+  - 📚 Kategorien (90%+ in einzelnen Bereichen)
+  - ⚡ Speed (Schnelle Antworten bei hoher Genauigkeit)
+  - 🏃 Ausdauer (30, 50, 100 Fragen pro Quiz)
+  - 💪 Comeback (Nach Fehlversuchen bestehen)
+- 🎺 **Achievement-Feier**: Prominentes Modal mit Fanfare-Sound und Animationen
+  - Konfetti-Effekt, Trophy-Bounce, Glow-Animation
+  - Kategorie-spezifische Farben
+  - Multi-Achievement Support (nacheinander)
+- 📊 **Fortschritts-Tracking**: Aktueller & längster Streak, Level-System vorbereitet
+- 🏆 **Trophäen-Seite**: Vollständige Übersicht mit Filtern und Fortschrittsbalken
+- 🔗 **URL**: `/trophies` für konsistente Benennung
+
 ### Quiz-Modi
 - ✅ **Übungsmodus (Dry-Run)**: Direkte Rückmeldung nach jeder Frage mit ausführlicher Erklärung
 - ✅ **Prüfungsmodus**: Auswertung erst am Ende des Quiz (wie in der echten Prüfung)
 - ▶️ **Quiz fortsetzen**: Unterbrochene Quiz nahtlos fortsetzen
+
+### Antwort-Validierung (NEU in v4.1.0)
+- ⚠️ **Intelligente Prüfung**: System warnt bei falscher Anzahl ausgewählter Antworten
+- 💡 **Info-Hinweis**: Zeigt Anzahl der richtigen Antworten pro Frage
+- ✅ **Grammatisch korrekt**: Singular/Plural-Anpassung in Meldungen
 
 ### Intelligentes Lernsystem
 - 📊 **Adaptive Fragegewichtung**: Schwierige Fragen erscheinen häufiger
@@ -17,9 +39,10 @@ Interaktiver Quiz-Trainer für die **TYPO3 CMS Certified Developer (TCCD)** Zert
 - 📖 **PDF-Referenzen**: Jede Frage zeigt die Seitenzahl aus dem TCCD Study Guide
 
 ### Statistiken & Fortschritt
-- 📊 **Erweiterte Filter**: Nach Modus, Status und Ergebnis filterbar
+- 📊 **Erweiterte Filter**: Nach Modus, Status (auch offene!) und Ergebnis filterbar
 - 📄 **Pagination**: 10 Sessions pro Seite mit vollständiger Navigation
 - 🔍 **Unbegrenzt**: Alle Quiz-Sessions werden angezeigt (keine Limitierung)
+- 📈 **Offene Quizzes**: Auch ohne abgeschlossene Sessions sichtbar und löschbar
 - 📈 **Visuelle Darstellung**: Farbige Hinterlegung für bestandene/nicht bestandene Quiz
 - ⏱️ **Zeit-Tracking**: Präzise Zeitmessung mit Pause-Erkennung
 - 🎯 **Prüfungs-Tempo-Analyse**: Hochrechnung auf Prüfungsbedingungen (75 Fragen / 90 Min)
@@ -34,7 +57,10 @@ Interaktiver Quiz-Trainer für die **TYPO3 CMS Certified Developer (TCCD)** Zert
 - ⚠️ **Validierung**: Klare Fehlermeldung wenn Limit erreicht
 
 ### PWA-Funktionalität
-- 📱 **Native App Experience**: Bottom Navigation in installierter PWA
+- 📱 **Native App Experience**: Optimierte Bottom Navigation
+  - 🎯 Quiz, 📊 Statistik, 🏆 Trophäen, ⚙️ Einstellungen
+  - Home-Icon im Header (nur PWA, nicht auf Startseite)
+  - Kein Home-Tab mehr nötig (über Titel erreichbar)
 - 🌗 **Dark/Light Mode**: Automatische System-Erkennung oder manuell wählbar
 - 💾 **Offline-fähig**: Funktioniert ohne Internetverbindung
 - 🔄 **Auto-Update**: Benachrichtigung bei neuen Versionen
@@ -48,9 +74,17 @@ Interaktiver Quiz-Trainer für die **TYPO3 CMS Certified Developer (TCCD)** Zert
 ### Benutzerfreundlichkeit
 - 🚀 **Automatische Initialisierung**: Fragen werden beim ersten Start automatisch geladen
 - 🎨 **Responsive Design**: Funktioniert auf allen Geräten
-- ⚡ **Schnell**: Optimierte Performance mit Vite
+- ⚡ **Schnell**: Optimierte Performance mit Vite & Vendor-Chunking
 - 🔢 **Versionierung**: Automatisches Version-Tracking im Footer
 - 👤 **Autor-Info**: Kontaktinformationen in den Einstellungen
+
+### 🎮 Entwickler-Tools (v4.1.0)
+- 🎮 **CheatMode**: Schnelles Testing von Achievements und Statistiken
+  - Aktivierbar über `CHEAT_MODE_ENABLED` in `/src/config.ts`
+  - Gelber "🎮 CheatMode starten" Button auf NewQuizPage
+  - Cheat-Button im Quiz mit Modal für Ergebnis (✅/❌) und Zeit (⚡⏱️🐌)
+  - Automatische Antwort-Simulation für schnelles Durchlaufen
+  - ⚠️ Vor Production-Deploy deaktivieren!
 
 ## 📚 Inhalt
 
@@ -144,39 +178,47 @@ Alle Fragen basieren auf dem **TCCD Study Guide (3rd Edition)** von Michael Scha
 ### Build-Varianten & Versionierung
 
 ```bash
-# Normaler Build (erhöht Patch-Version automatisch)
-ddev npm run build                # 3.2.0 → 3.2.1
+# Normaler Build (interaktives Version-Bump)
+ddev npm run build
 
 # Build ohne Version-Erhöhung
 ddev npm run build:no-bump
 
 # Nur Version erhöhen (ohne Build)
-ddev npm run bump                 # Patch: 3.2.0 → 3.2.1
-ddev npm run bump:patch           # Patch: 3.2.0 → 3.2.1
-ddev npm run bump:minor           # Minor: 3.2.0 → 3.3.0
-ddev npm run bump:major           # Major: 3.2.0 → 4.0.0
+ddev npm run bump                 # Interaktiv
+ddev npm run bump:patch           # Patch: 4.0.0 → 4.0.1
+ddev npm run bump:minor           # Minor: 4.0.0 → 4.1.0
+ddev npm run bump:major           # Major: 4.0.0 → 5.0.0
 
 # Spezifische Version setzen
-ddev npm run bump 3.5.0           # Setzt auf 3.5.0
-ddev npm run bump 4.0.0-beta.1    # Pre-Release
+ddev npm run bump 4.1.0           # Setzt auf 4.1.0
+ddev npm run bump 4.2.0-beta.1    # Pre-Release
 ```
 
 ## 🎓 Verwendung
 
 ### Erster Start
 1. App öffnen im Browser
-2. Datenbank wird automatisch initialisiert (113 Fragen)
+2. Datenbank wird automatisch initialisiert (113 Fragen + Trophäen-System)
 3. "Neues Quiz" starten und loslegen!
 
 ### Quiz-Konfiguration
 - **Modus wählen**: Übung oder Prüfung
 - **Schwierigkeit**: Einfach, Mittel, Schwer oder Gemischt
 - **Fragenanzahl**: 5-75 Fragen per Slider einstellen
+- **CheatMode** (nur Dev): Für schnelles Testing verfügbar
+
+### Trophäen sammeln
+- 🏆 **Automatisch**: Trophäen werden nach jedem Quiz geprüft
+- 🎺 **Celebration**: Prominentes Modal mit Fanfare beim Freischalten
+- 📊 **Übersicht**: Alle Trophäen unter `/trophies` einsehbar
+- 🔍 **Filter**: Nach Kategorie und Status (freigeschaltet/gesperrt)
+- 📈 **Fortschritt**: Sichtbarer Progress-Balken für jede Trophäe
 
 ### Offene Quiz
 - **Limit**: Maximal 5 offene Quiz gleichzeitig
 - **Fortsetzen**: Button auf Homepage oder in Statistiken
-- **Löschen**: Offene Sessions können in Statistiken gelöscht werden
+- **Löschen**: Offene Sessions können in Statistiken gelöscht werden (auch ohne abgeschlossene)
 
 ### Statistiken
 - **Filter**: Nach Modus, Status (offen/abgeschlossen), Ergebnis
@@ -187,6 +229,8 @@ ddev npm run bump 4.0.0-beta.1    # Pre-Release
 - 📖 Beginne mit dem **Übungsmodus** um die Fragen kennenzulernen
 - 🧠 Nutze die **Erklärungen** um dein Verständnis zu vertiefen
 - 📊 Achte auf die **Statistiken** um Schwachstellen zu identifizieren
+- 🏆 **Sammle Trophäen** für zusätzliche Motivation
+- 🔥 **Halte deinen Streak** für tägliches Lernen aufrecht
 - 🎯 Wechsle zum **Prüfungsmodus** wenn du dich sicher fühlst
 - ⏱️ Die echte TCCD-Prüfung: **75 Fragen** in **90 Minuten**
 - ✅ Zum Bestehen sind **mindestens 70%** erforderlich
@@ -200,119 +244,112 @@ TCCD/
 │   ├── components/          # React-Komponenten
 │   │   ├── Navigation.tsx
 │   │   ├── PWABottomNav.tsx
-│   │   ├── OpenQuizModal.tsx
-│   │   └── PWAUpdatePrompt.tsx
+│   │   ├── PWAHeader.tsx (NEU)
+│   │   ├── AchievementModal.tsx (NEU)
+│   │   ├── AchievementBadge.tsx (NEU)
+│   │   ├── CheatModal.tsx (NEU)
+│   │   └── OpenQuizModal.tsx
 │   ├── pages/              # Haupt-Seiten
 │   │   ├── HomePage.tsx
 │   │   ├── NewQuizPage.tsx
 │   │   ├── QuizPage.tsx
+│   │   ├── ResumeQuizPage.tsx
 │   │   ├── StatsPage.tsx
+│   │   ├── AchievementsPage.tsx (NEU)
 │   │   ├── SettingsPage.tsx
 │   │   └── QuestionsPage.tsx
 │   ├── db/                 # Datenbank-Layer
-│   │   ├── database.ts     # Dexie Schema
+│   │   ├── database.ts     # Dexie Schema (v3)
 │   │   ├── questions.ts    # Zentrale Fragen-Datei
 │   │   └── questions/      # Kategorie-spezifische Fragen
 │   ├── utils/              # Utility-Funktionen
-│   │   └── quizLogic.ts    # Quiz-Logik & Algorithmen
+│   │   ├── quizLogic.ts
+│   │   ├── achievements.ts (NEU)
+│   │   └── achievementLogic.ts (NEU)
 │   ├── hooks/              # Custom React Hooks
 │   │   ├── useAutoInitializeDB.ts
 │   │   ├── useIsPWA.ts
 │   │   └── useTheme.ts
-│   ├── App.tsx             # Haupt-App
-│   ├── App.css             # Styles
-│   ├── main.tsx            # Entry Point
-│   └── version.ts          # Auto-generiert beim Build
+│   ├── config.ts           # Entwickler-Konfiguration (NEU)
+│   ├── App.tsx
+│   └── main.tsx
 ├── public/                 # Statische Assets
-│   ├── manifest.json       # PWA Manifest
-│   ├── pwa-192x192.png     # PWA Icon
-│   ├── pwa-512x512.svg     # PWA Icon
-│   └── favicon.svg         # Favicon
-├── scripts/                # Build-Scripts
-│   └── bump-version.js     # Automatisches Version-Bump
-├── docs/                   # Dokumentation
-│   ├── PWA_THEME_FEATURES.md
-│   ├── PWA_THEME_UPDATE.md
-│   ├── IMPLEMENTATION_COMPLETE.md
-│   └── OPEN_QUIZ_STATS_UPDATE.md
-├── dist/                   # Build Output (docroot)
-└── README.md               # Diese Datei
+│   ├── sounds/             # Fanfare-Sounds (NEU)
+│   └── ...
+└── dist/                   # Build Output
+    └── js/                 # Optimierte Vendor-Chunks (NEU)
+        ├── vendor-react-*.js
+        ├── vendor-router-*.js
+        ├── vendor-bootstrap-*.js
+        └── vendor-dexie-*.js
 ```
 
 ## 🔧 Technologie-Stack
 
 - **Frontend**: React 18 + TypeScript
-- **Build-Tool**: Vite 5
+- **Build-Tool**: Vite 5 mit optimiertem Vendor-Chunking
 - **UI Framework**: Bootstrap 5 + React-Bootstrap
 - **Routing**: React Router v6
-- **Datenbank**: Dexie.js (IndexedDB Wrapper)
+- **Datenbank**: Dexie.js v3 (IndexedDB) - 3 Versionen mit Migrations
 - **PWA**: vite-plugin-pwa mit Workbox
 - **State Management**: React Hooks (useState, useEffect)
-- **Styling**: Bootstrap 5 + Custom CSS mit TYPO3 Orange Branding
+- **Sound**: Web Audio API mit MP3-Fallback
+- **Styling**: Bootstrap 5 + Custom CSS mit TYPO3 Brand Guidelines
 
-## 📊 Statistiken & Fortschritt
+## 📊 Trophäen-System
 
-Die App trackt automatisch:
-- ✅ Anzahl absolvierter Quiz
-- ✅ Gesamtzahl beantworteter Fragen
-- ✅ Durchschnittliche Erfolgsrate
-- ✅ Performance nach Kategorien
-- ✅ Stärkste und schwächste Bereiche
-- ✅ Historie aller Sessions mit Filter und Pagination
-- ✅ Pro Frage: Wie oft richtig/falsch beantwortet
+Das Gamification-System motiviert durch:
 
-### Intelligente Gewichtung
+### Kategorien
+- **Streak** 🔥: Tägliches Lernen (3-100 Tage)
+- **Quantität** 📊: Anzahl beantworteter Fragen (50-1000)
+- **Qualität** ⭐: Perfekte Quiz und Bestehensquote
+- **Kategorien** 📚: Meisterschaft in einzelnen Themenbereichen
+- **Speed** ⚡: Schnelle Antworten bei hoher Genauigkeit
+- **Ausdauer** 🏃: Lange Quiz-Sessions (30-100 Fragen)
+- **Comeback** 💪: Erfolg nach Rückschlägen
 
-Das System passt die Häufigkeit der Fragen automatisch an:
-- **Neue Fragen**: 2x Gewichtung
-- **Erfolgsrate < 30%**: 4x Gewichtung (sehr schwierig)
-- **Erfolgsrate 30-60%**: 3x Gewichtung (mittelmäßig)
-- **Erfolgsrate 60-80%**: 2x Gewichtung (gut bekannt)
-- **Erfolgsrate > 80%**: 1x Gewichtung (sehr gut bekannt)
+### Automatische Überprüfung
+Nach jedem abgeschlossenen Quiz:
+1. System prüft alle 46 Achievements
+2. Neu freigeschaltete werden erkannt
+3. 🎺 Fanfare spielt ab
+4. Modal zeigt Trophäe mit Animation
+5. Fortschritt wird gespeichert
+
+## 🎮 CheatMode (nur Entwicklung)
+
+Für schnelles Testing von Achievements:
+
+1. **Aktivieren** in `/src/config.ts`:
+   ```typescript
+   export const CHEAT_MODE_ENABLED = true;
+   ```
+
+2. **Verwenden**:
+   - "🎮 CheatMode starten" auf NewQuizPage
+   - Im Quiz: "🎮 Cheat" Button klicken
+   - Ergebnis (✅/❌) und Zeit wählen
+   - "Simulieren" → Automatisch weiter
+
+3. **Deaktivieren** vor Production:
+   ```typescript
+   export const CHEAT_MODE_ENABLED = false;
+   ```
 
 ## 🔄 Versionierung
 
-Die App verwendet automatisches Semantic Versioning mit erweiterten Optionen:
+Die App verwendet automatisches Semantic Versioning:
 
 ```bash
-# Automatisches Bump (Standard: Patch)
-npm run build                     # Erhöht Patch + Build
+# Interaktives Bump (empfohlen)
+ddev npm run build
 
-# Manuelles Bump
-npm run bump                      # Patch: 3.2.0 → 3.2.1
-npm run bump:patch                # Patch: 3.2.0 → 3.2.1
-npm run bump:minor                # Minor: 3.2.0 → 3.3.0
-npm run bump:major                # Major: 3.2.0 → 4.0.0
-
-# Spezifische Version setzen
-npm run bump 3.5.0                # Direkt auf 3.5.0
-npm run bump 4.0.0-beta.1         # Pre-Release Version
+# Automatisches Bump
+ddev npm run bump:patch   # 4.1.0 → 4.1.1
+ddev npm run bump:minor   # 4.1.0 → 4.2.0
+ddev npm run bump:major   # 4.1.0 → 5.0.0
 ```
-
-Version wird im Footer der App angezeigt.
-
-## 🎨 Anpassungen
-
-### Farben ändern
-Bearbeite `src/App.css` oder Bootstrap-Variablen:
-```css
-:root {
-  --typo3-orange: #FE8600;
-}
-```
-
-### Logo/Icons ändern
-Ersetze Dateien in `/public`:
-- `favicon.svg` - Browser-Icon
-- `pwa-192x192.png` - PWA Icon (klein)
-- `pwa-512x512.svg` - PWA Icon (groß)
-
-### Weitere Fragen hinzufügen
-Bearbeite die entsprechende Kategorie-Datei in `src/db/questions/`
-
-Nach dem Hinzufügen:
-1. In "Einstellungen" → "Statistiken zurücksetzen"
-2. Seite neu laden (Auto-Initialisierung lädt neue Fragen)
 
 ## 🐛 Troubleshooting
 
@@ -334,6 +371,12 @@ ddev npm run build
 - In Einstellungen "Statistiken zurücksetzen"
 - Seite neu laden
 
+**Problem:** Trophäen werden nicht freigeschaltet
+- Browser-Konsole öffnen (F12)
+- Schaue nach `🏆 Neue Achievements: [...]`
+- Datenbank-Version prüfen (sollte v3 sein)
+- Optional: IndexedDB löschen und neu initialisieren
+
 ## 📖 Weiterführende Ressourcen
 
 - [TYPO3 Documentation](https://docs.typo3.org)
@@ -346,266 +389,127 @@ ddev npm run build
 
 ## 📋 Release Notes
 
+### Version 4.1.0 - Gamification & Trophäen-System (04.10.2025)
+
+**🏆 Major Feature Release - Motivation durch Achievements**
+
+**Trophäen-System:**
+- 🏆 **46 Achievements** in 7 Kategorien implementiert
+  - Streak: 3, 7, 14, 30, 100 Tage tägliches Lernen
+  - Quantität: 50, 100, 250, 500, 1000 Fragen beantwortet
+  - Qualität: Perfekte Quiz, Bestandene Sessions, Konsistenz
+  - Kategorien: 90%+ Meisterschaft in einzelnen Bereichen
+  - Speed: < 30s oder < 20s pro Frage bei 80%+ Genauigkeit
+  - Ausdauer: 30, 50, 100 Fragen pro Quiz
+  - Comeback: Erfolg nach mehreren Fehlversuchen
+- 🎺 **Achievement Modal**: Vollbild-Celebration beim Freischalten
+  - Fanfare-Sound (MP3 oder Web Audio API Fallback)
+  - Konfetti-Animation (20 fallende Partikel)
+  - Trophy-Bounce mit Glow-Effekt
+  - Gestaffelte Animationen (Trophy → Titel → Icon → Name → Badge → Button)
+  - Multi-Achievement Support (zeigt mehrere nacheinander)
+  - Kategorie-spezifische Farben
+- 📊 **Fortschritts-Tracking**:
+  - Aktueller Streak & längster Streak
+  - Freigeschaltete vs. gesperrte Trophäen
+  - Fortschrittsbalken für alle Achievements
+- 🏆 **Trophäen-Seite** (`/trophies`):
+  - Gesamtfortschritt mit Percentage
+  - Filter nach Kategorie und Status
+  - Gruppierung nach Kategorien
+  - AchievementBadge-Komponente mit Progress-Balken
+  - Unlock-Datum für freigeschaltete Trophäen
+
+**Antwort-Validierung:**
+- 💡 **Info-Hinweis**: Zeigt erwartete Anzahl richtiger Antworten
+- ⚠️ **Smart Validation**: Prüft Anzahl vor dem Absenden
+  - "Du hast nur 2 von 3 Antworten markiert"
+  - "Du hast 4 Antworten, aber nur 3 sind richtig"
+- ✅ **Grammatisch korrekt**: Singular/Plural dynamisch angepasst
+- 🔄 **Auto-Reset**: Warning verschwindet beim Ändern der Auswahl
+
+**PWA Navigation optimiert:**
+- 🏠 **Home-Icon im Header**: Ersetzt Home-Tab in Bottom Nav
+  - Erscheint nur in PWA, nicht auf Startseite selbst
+  - Fixer Header mit "TCCD Quiz Trainer" Titel
+  - Scroll-to-Top Funktion
+- 📱 **4 Bottom-Tabs**: Quiz, Statistik, Trophäen, Einstellungen
+  - Kürzere Labels (Trophäen statt Achievements)
+  - Optimale One-Hand-Bedienung
+  - Mehr Platz für wichtige Features
+
+**CheatMode für Entwicklung:**
+- 🎮 **Aktivierbar** via `CHEAT_MODE_ENABLED` in `/src/config.ts`
+- 🚀 **Schnelles Testing**:
+  - "🎮 CheatMode starten" Button auf NewQuizPage
+  - Cheat-Button im Quiz neben "Antwort überprüfen"
+  - Modal mit Randomisierten Defaults (80% richtig, zufällige Zeit)
+  - Auto-Simulation von Antworten
+  - Valide Daten für Statistiken und Trophäen
+- ⏱️ **Zeit-Optionen**: Schnell (5s), Normal (30s), Langsam (60s)
+- 🎲 **Smart Defaults**: Randomisiert bei jedem Öffnen, änderbar
+
+**StatsPage Verbesserungen:**
+- 📊 **Offene Quizzes**: Auch ohne abgeschlossene Sessions sichtbar
+- 💡 **Info-Hinweis**: Erklärt Situation bei nur offenen Sessions
+- 🗑️ **Löschen möglich**: Auch vor erstem abgeschlossenen Quiz
+- 📈 **Bedingte Anzeige**: Statistik-Cards nur bei abgeschlossenen Sessions
+- 🎯 **Bessere UX**: Kein leerer Screen mehr
+
+**Build-Optimierungen:**
+- 📦 **Vendor-Chunking**: Libraries in separate, cachbare Dateien
+  - `vendor-react-*.js` (~180 KB) - React + React-DOM
+  - `vendor-router-*.js` (~50 KB) - React Router
+  - `vendor-bootstrap-*.js` (~200 KB) - Bootstrap
+  - `vendor-dexie-*.js` (~80 KB) - Dexie
+- 🗂️ **Strukturierte Outputs**:
+  - `/js/` - JavaScript Bundles
+  - `/css/` - Stylesheets
+  - `/img/` - Bilder
+  - `/fonts/` - Schriftarten
+- ⚡ **Performance**: Paralleles Laden, besseres Caching
+- 🔧 **Terser**: drop_console für Production (optional)
+
+**Datenbank v3:**
+- 📊 **completedAt Index**: Effiziente Queries für Achievements
+- 🏆 **achievements Table**: Speichert alle 46 Trophäen
+- 📈 **userProgress Table**: Streak, Level, XP, unlocked Achievements
+- 🔄 **Auto-Migration**: Von v1/v2 zu v3 automatisch
+
+**Technische Details:**
+- 🎨 **Neue Komponenten**:
+  - `AchievementModal.tsx` + CSS (Fullscreen-Celebration)
+  - `AchievementBadge.tsx` (Einzelne Trophäen-Karte)
+  - `CheatModal.tsx` (Dev-Testing)
+  - `PWAHeader.tsx` + CSS (Home-Icon für PWA)
+- 🔧 **Neue Utils**:
+  - `achievements.ts` (46 Achievement-Definitionen)
+  - `achievementLogic.ts` (Check & Unlock-Logik)
+  - `config.ts` (CHEAT_MODE_ENABLED)
+- 🎵 **Sound-System**:
+  - `/public/sounds/fanfare.mp3` (optional)
+  - Web Audio API Fallback (C-E-G-C Akkord)
+- 📦 **Dependencies**: Keine neuen (nutzt bestehende)
+
+**Bug Fixes:**
+- 🐛 React Vendor-Chunking: Scheduler in react-vendor Bundle
+- 🐛 PWA Manifest: Korrekte `purpose` Attribute für Icons
+- 🐛 TypeScript: Ungenutzte Imports entfernt (Badge, progress)
+- 🐛 Achievement-Anzeige: Modal außerhalb isFinished-Bedingung
+
+**Breaking Changes:**
+- ⚠️ Datenbank-Version 3 (automatische Migration)
+- ⚠️ PWA Bottom-Nav: Home-Tab entfernt
+- ⚠️ URL-Struktur: `/trophies` statt `/achievements`
+- ⚠️ Redirect: `/achievements` → `/trophies` (backward compatible)
+
+---
+
 ### Version 3.10.1 - Zeit-Tracking & Prüfungs-Tempo-Analyse (04.10.2025)
 
 **⏱️ Umfassendes Zeit-Tracking für optimale Prüfungsvorbereitung**
 
-**Zeit-Erfassung & Messung:**
-- ⏱️ **Präzise Zeitmessung**: Millisekunden-genaue Erfassung pro Frage
-- 📊 **Gesamtzeit-Tracking**: totalTimeSpent und averageTimePerQuestion pro Session
-- 🎯 **Intelligente Pause-Erkennung**: Page Visibility API pausiert Timer bei:
-  - Tab-Wechsel (z.B. zu PDF-Viewer)
-  - App-Minimierung
-  - Telefon-Anrufe (PWA)
-  - Nur aktive Bearbeitungszeit wird gezählt
-- 📝 **Historische Daten**: Zeit-Verlauf über alle Sessions
-
-**Prüfungs-Tempo-Analyse:**
-- 🎓 **Exam-Modus Simulation**: Hochrechnung auf 75 Fragen in 90 Minuten
-- ⏰ **Zielzeit**: 72 Sekunden pro Frage
-- ✅ **Bereitschafts-Check**: Kombiniert Tempo + Genauigkeit
-- 💬 **Intelligentes Feedback**:
-  - Prüfungsbereit: "🎉 15 Minuten Zeitreserve!"
-  - Fast bereit: "👍 Noch etwas schneller werden"
-  - Zu langsam: "⏱️ 12 Minuten Überziehung - übe schneller!"
-  - Genauigkeit zuerst: "📊 Fokus auf Genauigkeit (62%), dann Tempo"
-
-**Zeit-Trend-Visualisierung:**
-- 📈 **Neues Balkendiagramm**: Zeigt Entwicklung über Zeit
-  - Balkenhöhe = Antwortzeit
-  - Farbe = Erfolgsrate (Grün ≥70%, Gelb ≥50%, Rot <50%)
-  - Tooltip mit Details (Datum, Zeit, Erfolgsrate)
-- 🔄 **Verbesserungs-Analyse**: Vergleicht erste 5 vs. letzte 5 Sessions
-- 📊 **Statistiken**: Min/Max/Durchschnitt Antwortzeit
-- 💬 **Trend-Feedback**:
-  - "🚀 18% schneller geworden - wachsende Sicherheit!"
-  - "⏱️ Gleichmäßiger Lernrhythmus"
-  - Erscheint ab 6 abgeschlossenen Quiz
-
-**UI-Erweiterungen:**
-- 🏆 **Zeit-Anzeige im Erfolgs-Screen**:
-  - "⏱️ 15:30 Min · Ø 37 Sek/Frage"
-  - Unter Prozentsatz und Fragen-Count
-- 📊 **StatsPage neue Sektionen**:
-  - Zeit-Trend-Diagramm (ab 2 Quiz)
-  - Zeit-Verbesserungs-Alert (ab 6 Quiz)
-  - Prüfungsbereit-Check mit Zeitanalyse
-- 🎨 **TCCD-Logo Badge-Circle**:
-  - Weißer Kreis mit orangenem Rand
-  - Ragt 10px über Header hinaus
-  - Bessere Sichtbarkeit auf orangenem Hintergrund
-
-**Technische Optimierungen:**
-- 🔧 **usePageVisibility Hook**: Zentrale Pause-Logik
-- 📦 **TimeTrendChart Komponente**: Wiederverwendbares Trend-Diagramm
-- 🎯 **checkExamReadiness()**: Prüfungs-Bereitschafts-Funktion
-- 📈 **calculateTimeImprovement()**: Trend-Analyse-Funktion
-- ⚡ **Synchronisierte Animationen**: Counter + Progress-Bars starten gleichzeitig
-
-**Datenbank-Schema:**
-- 📊 QuizSession.totalTimeSpent (Gesamtzeit in Sekunden)
-- ⏱️ QuizSession.averageTimePerQuestion (Durchschnitt)
-- 📈 QuestionStats.averageTimeSpent (wird korrekt berechnet)
-
-**Bug Fixes:**
-- 🐛 TypeScript: Ungenutzte sessionStartTime entfernt
-- 🐛 StatsPage: Alert-Import fehlte
-- 🐛 StatsPage: Ungenutzte index-Variable entfernt
-- 🐛 Animationen: Delay entfernt für gleichzeitigen Start
-
----
-
-### Version 3.9.0 - TYPO3 Brand Guidelines & Erweiterte Fragenverwaltung (04.10.2025)
-
-**🎨 Vollständige TYPO3 Brand Compliance & Professionelle Fragenverwaltung**
-
-**TYPO3 Brand Guidelines Implementation:**
-- 🎨 **Offizielle TYPO3 Farben**:
-  - Key Orange #FF8700, Stage Orange Varianten (Dark, Mid, Light)
-  - Sekundärfarben: Petrol #006792, Blue #0080C9
-  - Komplette Grauskala: Anthracite, Dark/Mid/Light Grey
-- ✍️ **Offizielle Schriftarten**:
-  - Source Sans Pro (Regular, Light, Bold) für Body-Text
-  - Share (Regular, Bold) für Headlines
-  - Lokale Fonts mit WOFF2/WOFF Fallback
-- 🏷️ **Intelligentes Badge-System**:
-  - Difficulty-Badges mit Orange-Abstufungen (Easy/Medium/Hard)
-  - Info-Badges in TYPO3 Blue
-  - Secondary-Badges in TYPO3 Petrol
-- 🎭 **Button-Varianten**: Primary (Orange), Secondary (Petrol), Info (Blue)
-- 📐 **8px Spacing-System**: Konsistente Abstände nach TYPO3 Design Grid
-- 🎨 **Card-Akzente**: Top/Left Border in Brand-Farben, Gradient-Cards
-- 🦋 **TYPO3 Soul Integration**: Logo als Watermark und Icon-Element
-- 🖼️ **TCCD-Zertifikats-Logo**: Motivationselement an 6 strategischen Stellen
-
-**Erweiterte Fragenverwaltung:**
-- 🔍 **Umfassende Filter**:
-  - Freitext-Suche (Frage, Antwort, Erklärung)
-  - Kategorie-Filter mit dynamischer Auswahl
-  - Schwierigkeits-Filter (Easy/Medium/Hard/Mixed)
-  - Reset-Button für alle Filter
-- 📊 **Erweiterte Statistik-Cards**:
-  - Fragen insgesamt, Gefilterte Fragen, Kategorien, Mit PDF-Referenz
-  - TYPO3 Farb-Codierung (Orange, Blue, Petrol, Grün)
-  - 2x2 Grid auf Mobile (optimierte Platznutzung)
-- 🔀 **Intelligente Sortierung**:
-  - Klickbare Tabellenüberschriften
-  - Auf-/Absteigend Toggle
-  - Sekundäre Sortierung nach Frage (alphabetisch)
-  - Visuelle Indikatoren (↑ ↓ ⇅)
-- 📄 **PDF-Seiten-Spalte**: Direkte Referenz zum Study Guide
-- 📱 **Mobile-Optimierung**: 2-Spalten-Layout statt 4 (kein horizontales Scrollen)
-- 🔍 **Detail-Modal**: Klick auf Frage zeigt vollständige Details
-  - Frage, alle Antworten (mit Markierung der richtigen), Erklärung
-  - Klickbare PDF-Referenzen (Badge + Button)
-  - Farbcodierte Cards (Primary, Info, Warning)
-- 🎯 **PWA-Zugang**: Fragenverwaltung über Einstellungen erreichbar
-
-**PDF-Navigation:**
-- 📖 **Direct Page Jumping**: URL-Parameter für direkte Seitenzahlen
-- 🔗 **Klickbare Referenzen**: Alle PDF-Seitenzahlen sind Links
-  - In Fragenverwaltung (Modal Badge + Button)
-  - In Quiz (Header Badge + Erklärungstext Button)
-- ➕ **Automatischer Offset**: +15 Seiten für korrekte PDF-Seitenzahlen
-- 🔄 **State-Preservation**: Quiz-Position bleibt beim PDF-Besuch erhalten
-- 🛠️ **Utility-Helper**: Zentrale pdfNavigation.ts mit 3 Helper-Funktionen
-
-**Dark Mode Verbesserungen:**
-- 🌗 **Perfekte Kontraste**: Alle Form-Controls optimiert
-  - Input-Felder: Dark Grey Background, Super Light Grey Text
-  - Labels & Placeholder: Optimierte Lesbarkeit
-  - Range-Slider: Orange Thumb auf dunklem Track
-- 🎨 **Card-Header**: Dark Grey mit Light Grey Text
-- ✅ **Quiz-Antworten**: Weiße Schrift auf orangenem Hintergrund (Primary-Subtle)
-- 🏷️ **Badges**: Immer weiß, auch in hervorgehobenen Bereichen
-- 📊 **Alert-Info**: Super Light Grey Text statt Blue
-- 🔘 **Buttons**: Outline-Secondary mit optimierten Kontrasten
-
-**UI/UX-Verbesserungen:**
-- ✨ **Button-Hover**: Weißer Text auf orangenem Hintergrund (Outline-Primary)
-- 📱 **Scroll-to-Top**: Alle Bottom-Nav Buttons scrollen nach oben
-- 🎯 **Logo-Integration**: TYPO3-Logo mit Auto-Wechsel (Orange/Weiß)
-- 🏆 **TCCD-Logo Platzierungen**:
-  1. Erfolgs-Screen (120px, prominent bei ≥70%)
-  2. HomePage Journey-Visualisierung (TYPO3 → TCCD)
-  3. Statistik "Prüfungsbereit" Alert (bei ≥70% Erfolgsrate)
-  4. Quiz-Konfiguration Header-Badge
-  5. Settings Ziel-Reminder Card
-  6. Nicht-Bestanden Motivation (80px, 40% opacity)
-  7. PWA Bottom-Nav Watermark (subtil, 8% opacity)
-- 🧭 **Navigation vereinfacht**: Fragenverwaltung aus Menü entfernt, über Settings erreichbar
-- 📚 **Study Guide konsistent**: Gleiche Funktionalität in Settings wie im Menü
-
-**Datenbank-Optimierungen:**
-- 🔄 **Kategorien neu organisiert**: TypoScript-Fragen korrekt zugeordnet
-  - FlexForm/TypoScript → Building TYPO3 Extensions
-  - Plugin-Konfiguration → TYPO3 Core Architecture
-  - Kategorie 9 (TypoScript) entfernt (war leer)
-- 📊 **Aktualisierte Zählung**: 113 Fragen in 8 Kategorien
-
-**Technische Updates:**
-- 📦 **Neue Dependencies**: PDF-Navigation Utilities
-- 🎨 **CSS-Refactoring**: Alle TYPO3 Brand Colors als CSS-Variablen
-- 🏗️ **Spacing-System**: Einheitliches 8px Grid
-- 🖼️ **Asset-Management**: TYPO3-Logos und TCCD-Zertifikat integriert
-- 📝 **Dokumentation**: TYPO3_BRAND_IMPLEMENTATION.md erstellt
-
-**Bug Fixes:**
-- 🐛 **Quiz-State-Preservation**: Position bleibt beim PDF-Besuch erhalten
-- 🐛 **TypeScript-Errors**: Null-Checks für selectedQuestion
-- 🐛 **Mobile Scrolling**: Fragentabelle ohne horizontales Scrollen
-- 🐛 **Dark Mode**: Alle Kontrast-Probleme behoben
-
----
-
-### Version 3.3.0 - PWA Native UI & Erweiterte Quiz-Verwaltung (03.10.2025)
-
-**🎉 Major Update - Native App Experience & verbesserte Quiz-Verwaltung**
-
-**PWA Native UI:**
-- 📱 **Bottom Navigation**: Native App-ähnliche Navigation in installierter PWA
-  - 4 Haupt-Icons: Home 🏠, Quiz 🎯, Statistik 📊, Einstellungen ⚙️
-  - Active States mit TYPO3 Orange Indicator-Line
-  - iOS Safe Area Support
-  - Backdrop Blur Effekt für modernen Look
-- 🌗 **Dark/Light Mode**: Vollständiges Theme-System
-  - Light, Dark und Auto-Modus (folgt System-Präferenz)
-  - Persistierung in localStorage
-  - Bootstrap 5 Dark Mode Integration
-  - FOUC Prevention durch frühe Initialisierung
-  - Konsistente TYPO3 Orange in beiden Modi
-- 🎨 **Einstellungen-Seite**: Neue dedizierte Settings-Seite
-  - Theme Switcher ganz oben
-  - Link zum TCCD Study Guide PDF
-  - App-Informationen mit Autor-Kontakt
-  - Gefahrenzone (von Stats verschoben)
-- 🧭 **Adaptive Navigation**:
-  - Web: Klassische Top-Navigation mit allen Links
-  - PWA: Versteckte Top-Nav, Bottom-Nav aktiv
-  - Automatische Erkennung via Display Mode
-
-**Offene Quiz-Verwaltung:**
-- 🎯 **Prominente Informationen**: Alert-Banner auf HomePage und NewQuizPage
-- ▶️ **Quiz fortsetzen Button**: Direkt neben "Quiz konfigurieren"
-  - Bei 1 offener Session: Direkter Start
-  - Bei mehreren: Modal zur Auswahl (sortiert nach ältestem)
-- 🔒 **Limit von 5 offenen Quiz**:
-  - Validierung beim Erstellen neuer Quiz
-  - Klare Fehlermeldung bei Limit-Überschreitung
-  - Button disabled wenn Limit erreicht
-- 📋 **Auswahl-Modal**: Übersichtliche Darstellung aller offenen Sessions
-  - Anzeige: Modus, Schwierigkeit, Datum, Fortschritt
-  - Click zum Fortsetzen
-  - Automatisches Schließen nach Auswahl
-
-**Statistiken erweitert:**
-- 📊 **Keine Limitierung mehr**: Alle Quiz-Sessions werden angezeigt (vorher nur 10)
-- 📄 **Pagination**: 10 Sessions pro Seite
-  - Vollständige Navigation (First, Prev, Next, Last)
-  - Seitenzahlen mit Ellipsis
-  - Anzeige: "Seite X von Y (Z Sessions)"
-- 🔍 **3 Filter kombinierbar**:
-  - **Modus**: Alle / Übungsmodus / Prüfungsmodus
-  - **Status**: Alle / Abgeschlossen / Offen
-  - **Ergebnis**: Alle / Bestanden (≥70%) / Nicht bestanden
-  - Automatischer Reset zu Seite 1 bei Filter-Änderung
-- ⚙️ **Gefahrenzone verschoben**: Von Stats nach Settings
-  - Identische Funktionalität (2-stufige Confirmation)
-  - Success-Alert + Auto-Reload nach 2 Sekunden
-
-**Neue Komponenten & Hooks:**
-- `OpenQuizModal.tsx` - Modal zur Auswahl offener Sessions
-- `PWABottomNav.tsx` - Bottom Navigation für PWA
-- `SettingsPage.tsx` - Einstellungen-Seite
-- `useIsPWA.ts` - PWA Detection Hook
-- `useTheme.ts` - Theme Management Hook
-
-**Technische Verbesserungen:**
-- 🎨 Dark Mode CSS Variables für alle Components
-- 🧩 Modulare Hook-Architektur
-- 📱 PWA Manifest vollständig konfiguriert
-- ⚡ Optimierte Performance durch gezieltes State-Management
-- 🔧 TypeScript-Fehler behoben (unused imports)
-
-**UX-Verbesserungen:**
-- 🚀 Kein Verlust mehr von offenen Quiz (Limit + Warnung)
-- 📱 Native App Feeling in installierter PWA
-- 🌗 Augenfreundlicher Dark Mode
-- 🔍 Bessere Übersicht durch Filter und Pagination
-- ⚙️ Zentrale Einstellungen statt verstreute Funktionen
-
-**Breaking Changes:**
-- ⚠️ Neue Route `/settings` für Einstellungen
-- ⚠️ Gefahrenzone nicht mehr in Stats (jetzt in Settings)
-- ⚠️ Navigation versteckt sich automatisch in PWA-Modus
-
----
-
-### Version 3.0.0 - UI/UX-Verbesserungen, PDF-Integration & Quiz-Fortsetzen (02.10.2025)
-
-**🎉 Major Update - Professionelles Design & Erweiterte Funktionalität**
-
-[... vorherige Release Notes bleiben erhalten ...]
+[Vorherige Release Notes beibehalten...]
 
 ---
 

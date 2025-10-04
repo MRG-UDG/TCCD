@@ -4,6 +4,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { QuizConfig } from '../utils/quizLogic';
 import { db, QuizSession } from '../db/database';
 import { OpenQuizModal } from '../components/OpenQuizModal';
+import { CHEAT_MODE_ENABLED } from '../config';
 
 const MAX_OPEN_SESSIONS = 5;
 
@@ -35,7 +36,7 @@ export function NewQuizPage() {
     setOpenSessions(sessions);
   };
 
-  const handleStartQuiz = () => {
+  const handleStartQuiz = (cheatMode = false) => {
     // Prüfe Limit für offene Sessions
     if (openSessions.length >= MAX_OPEN_SESSIONS) {
       setShowLimitError(true);
@@ -43,7 +44,7 @@ export function NewQuizPage() {
     }
 
     // Config als State an die Quiz-Seite übergeben
-    navigate('/quiz/active', { state: config });
+    navigate('/quiz/active', { state: { ...config, cheatMode } });
   };
 
   const handleContinueQuiz = () => {
@@ -235,11 +236,24 @@ export function NewQuizPage() {
                   <Button 
                     variant="primary" 
                     size="lg" 
-                    onClick={handleStartQuiz}
+                    onClick={() => handleStartQuiz(false)}
                     disabled={openSessions.length >= MAX_OPEN_SESSIONS}
                   >
                     Quiz starten
                   </Button>
+                  
+                  {/* CheatMode Button (nur im Dev-Modus) */}
+                  {CHEAT_MODE_ENABLED && (
+                    <Button 
+                      variant="warning" 
+                      size="lg" 
+                      onClick={() => handleStartQuiz(true)}
+                      disabled={openSessions.length >= MAX_OPEN_SESSIONS}
+                    >
+                      🎮 CheatMode starten
+                    </Button>
+                  )}
+                  
                   <Button 
                     variant="outline-secondary" 
                     onClick={() => navigate('/')}

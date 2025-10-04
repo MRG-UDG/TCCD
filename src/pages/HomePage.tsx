@@ -3,18 +3,21 @@ import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { calculateOverallStats } from '../utils/quizLogic';
 import { useCountUp } from '../hooks/useCountUp';
-import { db, QuizSession } from '../db/database';
+import { db, QuizSession, Achievement } from '../db/database';
 import { OpenQuizModal } from '../components/OpenQuizModal';
+import { getUnlockedAchievements } from '../utils/achievementLogic';
 
 export function HomePage() {
   const navigate = useNavigate();
   const [stats, setStats] = useState<any>(null);
   const [openSessions, setOpenSessions] = useState<QuizSession[]>([]);
   const [showOpenQuizModal, setShowOpenQuizModal] = useState(false);
+  const [recentAchievements, setRecentAchievements] = useState<Achievement[]>([]);
 
   useEffect(() => {
     loadStats();
     loadOpenSessions();
+    loadRecentAchievements();
   }, []);
 
   const loadStats = async () => {
@@ -27,6 +30,19 @@ export function HomePage() {
       .filter(s => !s.completedAt)
       .sortBy('date'); // Älteste zuerst
     setOpenSessions(sessions);
+  };
+
+  const loadRecentAchievements = async () => {
+    const unlocked = await getUnlockedAchievements();
+    // Zeige die letzten 3 freigeschalteten Achievements
+    const recent = unlocked
+      .sort((a, b) => {
+        const dateA = a.unlockedAt ? new Date(a.unlockedAt).getTime() : 0;
+        const dateB = b.unlockedAt ? new Date(b.unlockedAt).getTime() : 0;
+        return dateB - dateA;
+      })
+      .slice(0, 3);
+    setRecentAchievements(recent);
   };
 
   const handleContinueQuiz = () => {
@@ -168,6 +184,57 @@ export function HomePage() {
               <Card.Body>
                 <h3 className="text-primary mb-2">{averageScore}%</h3>
                 <small className="text-muted">Durchschnitt</small>
+              </Card.Body>
+            </Card>
+          </Col>
+        </Row>
+      )}
+
+      {/* Recent Achievements */}
+      {recentAchievements.length > 0 && (
+        <Row className="mb-4">
+          <Col>
+            <Card>
+              <Card.Header className="d-flex justify-content-between align-items-center">
+                <h5 className="mb-0">🏆 Kürzlich freigeschaltet</h5>
+                <Button 
+                  variant="link" 
+                  size="sm"
+                  onClick={() => navigate('/trophies')}
+                  className="text-decoration-none"
+                >
+                  Alle anzeigen →
+                </Button>
+              </Card.Header>
+              <Card.Body>
+                <Row className="g-2">
+                  {recentAchievements.map(achievement => (
+                    <Col key={achievement.id} xs={12} sm={4}>
+                      <div 
+                        className="d-flex align-items-center p-2 border rounded"
+                        style={{ 
+                          backgroundColor: 'var(--bs-light)',
+                          cursor: 'pointer'
+                        }}
+                        onClick={() => navigate('/trophies')}
+                      >
+                        <div style={{ fontSize: '2rem' }} className="me-3">
+                          {achievement.icon}
+                        </div>
+                        <div className="flex-grow-1">
+                          <strong className="d-block" style={{ fontSize: '0.9rem' }}>
+                            {achievement.name}
+                          </strong>
+                          <small className="text-muted">
+                            {achievement.unlockedAt && 
+                              new Date(achievement.unlockedAt).toLocaleDateString('de-DE')
+                            }
+                          </small>
+                        </div>
+                      </div>
+                    </Col>
+                  ))}
+                </Row>
               </Card.Body>
             </Card>
           </Col>

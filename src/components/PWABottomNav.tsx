@@ -21,22 +21,6 @@ export function PWABottomNav() {
   return (
     <nav className="pwa-bottom-nav">
       <NavLink 
-        to="/" 
-        className="pwa-nav-item"
-        onClick={(e) => {
-          e.preventDefault();
-          handleNavigation('/');
-        }}
-      >
-        {({ isActive }) => (
-          <>
-            <span className={`pwa-nav-icon ${isActive ? 'active' : ''}`}>🏠</span>
-            <span className={`pwa-nav-label ${isActive ? 'active' : ''}`}>Home</span>
-          </>
-        )}
-      </NavLink>
-
-      <NavLink 
         to="/quiz/new" 
         className="pwa-nav-item"
         onClick={(e) => {
@@ -64,6 +48,22 @@ export function PWABottomNav() {
           <>
             <span className={`pwa-nav-icon ${isActive ? 'active' : ''}`}>📊</span>
             <span className={`pwa-nav-label ${isActive ? 'active' : ''}`}>Statistik</span>
+          </>
+        )}
+      </NavLink>
+
+      <NavLink 
+        to="/trophies" 
+        className="pwa-nav-item"
+        onClick={(e) => {
+          e.preventDefault();
+          handleNavigation('/trophies');
+        }}
+      >
+        {({ isActive }) => (
+          <>
+            <span className={`pwa-nav-icon ${isActive ? 'active' : ''}`}>🏆</span>
+            <span className={`pwa-nav-label ${isActive ? 'active' : ''}`}>Trophäen</span>
           </>
         )}
       </NavLink>
