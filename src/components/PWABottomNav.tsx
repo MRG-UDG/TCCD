@@ -69,6 +69,22 @@ export function PWABottomNav() {
       </NavLink>
 
       <NavLink 
+        to="/level" 
+        className="pwa-nav-item"
+        onClick={(e) => {
+          e.preventDefault();
+          handleNavigation('/level');
+        }}
+      >
+        {({ isActive }) => (
+          <>
+            <span className={`pwa-nav-icon ${isActive ? 'active' : ''}`}>🎯</span>
+            <span className={`pwa-nav-label ${isActive ? 'active' : ''}`}>Level</span>
+          </>
+        )}
+      </NavLink>
+
+      <NavLink 
         to="/settings" 
         className="pwa-nav-item"
         onClick={(e) => {

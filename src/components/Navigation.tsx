@@ -23,6 +23,7 @@ export function Navigation() {
             <Nav.Link as={Link} to="/quiz/new">Neues Quiz</Nav.Link>
             <Nav.Link as={Link} to="/stats">Statistiken</Nav.Link>
             <Nav.Link as={Link} to="/trophies">🏆 Trophäen</Nav.Link>
+            <Nav.Link as={Link} to="/level">🎯 Level</Nav.Link>
             <Nav.Link as={Link} to="/settings">Einstellungen</Nav.Link>
             <Nav.Link as={Link} to="/pdf">
               📚 Study Guide

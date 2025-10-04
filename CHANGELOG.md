@@ -7,6 +7,149 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ---
 
+## [4.3.4] - 2025-10-04
+
+### 🎯 Level-System & XP-Progression
+
+**🎯 Vollständiges Leveling-System mit Experience Points & Icon-Design**
+
+**Level-System Implementation:**
+- 🎯 **8 Erfahrungsstufen** mit TYPO3-inspirierten Titeln:
+    - Level 1: Junior Developer (0 XP)
+    - Level 2: Developer (100 XP)
+    - Level 3: Senior Developer (300 XP)
+    - Level 4: Team Lead (600 XP)
+    - Level 5: TYPO3 Specialist (1000 XP)
+    - Level 6: Solution Architect (1500 XP)
+    - Level 7: TYPO3 Expert (2500 XP)
+    - Level 8: CMS Master (4000 XP)
+- ⭐ **XP-Vergabe-System**:
+    - +10 XP pro korrekt beantworteter Frage
+    - +20 XP für schwere Fragen korrekt
+    - +50 XP Bonus für bestandenes Quiz (≥70%)
+    - +100 XP Bonus für perfektes Quiz (100%)
+    - -5 XP Malus für falsche Antworten (motiviert sorgfältiges Lernen)
+- 📈 **Automatische Level-Berechnung**: XP werden nach jedem Quiz vergeben
+- 📊 **Progress-Tracking**: XP-Balken zeigt Fortschritt zum nächsten Level
+- 🎯 **Level-Seite** (`/level`):
+    - Aktueller Level-Status mit Icon und Fortschrittsbalken
+    - XP-Vergabe-Regeln erklärt
+    - Alle 8 Level im Überblick mit Checkmarks für erreichte
+    - Detaillierte XP-Anforderungen pro Level
+
+**Level-Icon-System:**
+- 🎨 **Passende Icons pro Level**:
+    - 🌱 Level 1: Sprössling (Wachstum, Beginn)
+    - 💻 Level 2: Computer (Standard-Entwicklung)
+    - 🏅 Level 3: Medaille (Erfahrung/Erfolg)
+    - 👥 Level 4: Gruppe (Führung/Moderation)
+    - ⚙️ Level 5: Zahnrad (TYPO3 Specialist)
+    - 🏛️ Level 6: Gebäude (Solution Architect)
+    - ⭐ Level 7: Stern (TYPO3 Expert)
+    - 👑 Level 8: Krone (CMS Master)
+- 🎨 **Farbkodierung**: Jedes Level hat eigene Farbe und Hintergrund
+- 💡 **Integration**:
+    - LevelDisplay (compact): Icon statt Zahl auf HomePage
+    - LevelPage: Große Icons bei allen Level-Karten
+    - GamificationModal: Level-Icon bei Level-Up Celebration
+- ✅ **Lesbarkeit**: Kreisförmiger Badge mit passendem Background (Light & Dark Mode)
+
+**Vereinheitlichtes Benachrichtigungssystem:**
+- 🎉 **GamificationModal**: Ersetzt AchievementModal + XPGainToast
+    - Kombiniert Achievements und Level-Ups in einem Modal
+    - Sequentielle Darstellung (nacheinander durchklicken)
+    - Verhindert Sound-Überlagerungen durch sequentielle Wiedergabe
+    - Einheitliches Design für beide Notification-Typen
+- 🎯 **NotificationItem-System**:
+    - `type: 'achievement' | 'levelup'`
+    - Alle Benachrichtigungen in einem Array
+    - Progress-Dots zeigen Position in der Sequenz
+- 🎆 **Level-Up Celebration**:
+    - Großes Icon (6rem) mit Konfetti-Animation
+    - Kategorie-spezifische Farben für Level
+    - "Level X erreicht!" mit Titel-Anzeige
+    - Level Badge statt Kategorie-Badge
+- ❌ **Kein Auto-Hide**: Muss manuell geschlossen werden
+    - Verhindert versehentliches Übersehen von Benachrichtigungen
+    - Klarer "Weiter" / "Schließen" Button
+
+**Sound-System verbessert:**
+- 🔊 **Level-Up Sound**: `applause.wav` als Hauptsound
+    - Fallback zu `levelup.mp3`
+    - Synthetischer Fallback (aufsteigendes C-Dur Arpeggio)
+    - Lautstärke: 60%
+- 🎺 **Achievement Sound**: `fanfare.mp3`
+    - Synthetischer Fallback (C-E-G-C Akkord)
+    - Lautstärke: 50%
+- 🔊 **WAV-Format Support**: applause.wav wird korrekt abgespielt
+- 🔍 **Debugging**: Ausführliches Console-Logging
+    - "🔊 Versuche Level-Up Sound abzuspielen..."
+    - "✅ applause.wav erfolgreich abgespielt"
+    - "❌ applause.wav konnte nicht geladen werden: [Error]"
+- 🔄 **Sequentielle Wiedergabe**: Sounds spielen nacheinander
+    - Kein Überlappen mehr möglich
+    - Ein Sound pro Benachrichtigung
+    - Nahtloser Übergang zwischen Notifications
+
+**PWA Navigation erweitert:**
+- 📱 **5 Menüpunkte** in Bottom Navigation:
+    1. 🎯 Quiz - Neues Quiz starten
+    2. 📊 Statistik - Statistiken ansehen
+    3. 🏆 Trophäen - Achievements
+    4. 🎯 Level - Level-Übersicht ← **NEU**
+    5. ⚙️ Einstellungen - App-Einstellungen
+- 💡 **Konsistentes Design**: Alle Items gleichmäßig verteilt
+- 📱 **iOS Safe Area**: Unterstützung für iPhone-Notch
+- 🎨 **Active States**: Orange Indicator-Line bei aktivem Tab
+
+**Technische Details:**
+- 🏛️ **Neue Dateien**:
+    - `utils/levelingSystem.ts` - Komplette Level-Logik (calculateXPGain, addXP, getLevelProgress)
+    - `utils/levelIcons.ts` - Icon-Definitionen für alle 8 Level
+    - `components/LevelDisplay.tsx` - Level-Anzeige (compact/full Varianten)
+    - `components/GamificationModal.tsx` - Vereinheitlichtes Notification-Modal
+    - `pages/LevelPage.tsx` - Detaillierte Level-Übersicht
+    - `utils/soundEffects.ts` - Zentrales Sound-System
+- 💾 **Datenbank**: Nutzt bestehende `UserProgress` (totalXP, level)
+- ⚙️ **Interface-Erweiterungen**:
+    - `XPBreakdown` - Detaillierte XP-Aufschlüsselung
+    - `NotificationItem` - Unified notification type
+    - `LevelIconData` - Icon + Farben pro Level
+- 🗑️ **Entfernte Komponenten**:
+    - `XPGainToast.tsx` - Durch GamificationModal ersetzt
+    - `AchievementModal.tsx` - Durch GamificationModal ersetzt
+
+**UI/UX-Verbesserungen:**
+- ✅ **Bessere Lesbarkeit**: Level-Icon statt Zahl im Light Mode
+- 💡 **Visuelle Hierarchie**: Große Icons zeigen Bedeutung
+- 🎨 **Konsistente Farben**: Jedes Level hat eigene Brand-Farbe
+- 👁️ **Klare Fortschrittsanzeige**: XP-Balken mit Prozentangabe
+- 📱 **Mobile-optimiert**: Alle neuen Komponenten responsive
+- 🎆 **Motivierend**: Große Celebration bei Level-Up
+- 🎯 **Zentraler Zugriff**: Level in Navigation und auf HomePage
+
+**Bug Fixes:**
+- 🐛 **TypeScript**: Ungenutzter `unlockedAchievements` State entfernt
+- 🐛 **Toast Auto-Hide**: Level-Up Toast verschwindet nicht mehr automatisch
+- 🐛 **Kontrast**: Level-Badge in Light Mode jetzt gut lesbar
+- 🐛 **Sound-Loading**: Klare Fehlerbehandlung mit Console-Logging
+- 🐛 **Modal-Reihenfolge**: Level-Ups erscheinen nach Achievements
+
+**Breaking Changes:**
+- ⚠️ `XPGainToast.tsx` wird nicht mehr verwendet
+- ⚠️ `AchievementModal.tsx` durch `GamificationModal.tsx` ersetzt
+- ⚠️ Neue Route `/level` für Level-Übersicht
+- ⚠️ PWA Bottom-Nav: 5 statt 4 Menüpunkte
+- ⚠️ `NotificationItem` Interface für unified notifications
+
+**Performance:**
+- ⚡ Effiziente XP-Berechnung nach Quiz
+- ⚡ Optimierte Icon-Rendering durch cached LevelIconData
+- ⚡ Reduzierte Re-Renders durch useEffect-Optimierung
+- ⚡ Schnellere Sound-Wiedergabe durch Fallback-Kette
+
+---
+
 ## [4.2.9] - 2025-10-04
 
 ### 🔥 Streak-System & Lernfortschritt-Visualisierung

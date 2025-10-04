@@ -17,6 +17,7 @@ import { QuizPage } from './pages/QuizPage';
 import { ResumeQuizPage } from './pages/ResumeQuizPage';
 import { StatsPage } from './pages/StatsPage';
 import { AchievementsPage } from './pages/AchievementsPage';
+import { LevelPage } from './pages/LevelPage';
 import { QuestionsPage } from './pages/QuestionsPage';
 import { PDFViewerPage } from './pages/PDFViewerPage';
 import { SettingsPage } from './pages/SettingsPage';
@@ -111,6 +112,7 @@ function App() {
             <Route path="/trophies" element={<AchievementsPage />} />
             {/* Redirect alte URL */}
             <Route path="/achievements" element={<Navigate to="/trophies" replace />} />
+            <Route path="/level" element={<LevelPage />} />
             <Route path="/questions" element={<QuestionsPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/pdf" element={<PDFViewerPage />} />

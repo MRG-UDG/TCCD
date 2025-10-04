@@ -19,6 +19,36 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '4.3.4',
+    message: '🎯 Level-System komplett! 8 Level mit XP-Progression, passende Icons pro Level (🌱💻🏅👥⚙️🏛️⭐👑), vereinheitlichtes Benachrichtigungssystem (Achievements + Level-Ups), Applaus-Sound bei Level-Up, 5 Menüpunkte in PWA Navigation.',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.3.3',
+    message: 'Neues GamificationModal (Level ups in Trophäen Modal)',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.3.2',
+    message: 'LevelDisplay angepasst',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.3.1',
+    message: 'Level-Up Sound',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.3.0',
+    message: 'Leveling System implementiert',
+    date: '2025-10-04'
+  },
+
+  {
     version: '4.2.9',
     message: 'neue "Dauer"-Spalte hinzugefügt',
     date: '2025-10-04'

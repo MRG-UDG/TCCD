@@ -9,6 +9,7 @@ import { getUnlockedAchievements } from '../utils/achievementLogic';
 import { StreakCounter } from '../components/StreakCounter';
 import { StreakHeatmap } from '../components/StreakHeatmap';
 import { AchievementBadge } from '../components/AchievementBadge';
+import { LevelDisplay } from '../components/LevelDisplay';
 
 export function HomePage() {
   const navigate = useNavigate();
@@ -135,9 +136,10 @@ export function HomePage() {
               </p>
             </div>
           </div>
-          {/* Compact Streak Counter */}
-          <div className="d-flex justify-content-center mt-3">
+          {/* Compact Streak Counter & Level Display */}
+          <div className="d-flex justify-content-center gap-3 mt-3 flex-wrap">
             <StreakCounter variant="compact" />
+            <LevelDisplay variant="compact" />
           </div>
         </Col>
       </Row>

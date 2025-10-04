@@ -6,7 +6,8 @@ import { Question, QuestionResult, db } from '../db/database';
 import { navigateToPDFPage } from '../utils/pdfNavigation';
 import { usePageVisibility } from '../hooks/usePageVisibility';
 import { checkAchievements, updateStreak } from '../utils/achievementLogic';
-import { AchievementModal } from '../components/AchievementModal';
+import { calculateXPGain, addXP } from '../utils/levelingSystem';
+import { GamificationModal, NotificationItem } from '../components/GamificationModal';
 import { CheatModal } from '../components/CheatModal';
 
 export function QuizPage() {
@@ -26,9 +27,9 @@ export function QuizPage() {
   const [results, setResults] = useState<QuestionResult[]>([]);
   const pauseStartTimeRef = useRef<number | null>(null);
   const totalPausedTimeRef = useRef(0);
-  const [unlockedAchievements, setUnlockedAchievements] = useState<string[]>([]);
   const [answerCountWarning, setAnswerCountWarning] = useState<string | null>(null);
   const [showCheatModal, setShowCheatModal] = useState(false);
+  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
 
   usePageVisibility(
     () => {
@@ -259,8 +260,50 @@ export function QuizPage() {
     
     console.log('🏆 Neue Achievements:', allNewAchievements);
     
-    if (allNewAchievements.length > 0) {
-      setUnlockedAchievements(allNewAchievements);
+    // XP berechnen und vergeben
+    const { totalXP, breakdown } = await calculateXPGain(
+      questionResults,
+      correctCount,
+      questions.length
+    );
+    
+    console.log('⭐ XP Gewinn:', totalXP);
+    console.log('📊 XP Breakdown:', breakdown);
+    
+    // Sammle alle Benachrichtigungen
+    const allNotifications: NotificationItem[] = [];
+    
+    // Füge Achievements hinzu
+    for (const achievementId of allNewAchievements) {
+      allNotifications.push({
+        type: 'achievement',
+        achievementId
+      });
+    }
+    
+    // XP vergeben und Level-Up prüfen
+    if (totalXP > 0) {
+      const levelResult = await addXP(totalXP);
+      
+      console.log('📈 Level Update:', {
+        oldLevel: levelResult.oldLevel,
+        newLevel: levelResult.newLevel,
+        leveledUp: levelResult.leveledUp
+      });
+      
+      // Füge Level-Up Benachrichtigung hinzu
+      if (levelResult.leveledUp) {
+        allNotifications.push({
+          type: 'levelup',
+          newLevel: levelResult.newLevel,
+          oldLevel: levelResult.oldLevel
+        });
+      }
+    }
+    
+    // Zeige alle Benachrichtigungen sequentiell
+    if (allNotifications.length > 0) {
+      setNotifications(allNotifications);
     }
 
     setResults(questionResults);
@@ -329,10 +372,10 @@ export function QuizPage() {
   if (!currentQuestion) {
     return (
       <>
-        {unlockedAchievements.length > 0 && (
-          <AchievementModal
-            achievementIds={unlockedAchievements}
-            onClose={() => setUnlockedAchievements([])}
+        {notifications.length > 0 && (
+          <GamificationModal
+            notifications={notifications}
+            onClose={() => setNotifications([])}
           />
         )}
         <Container className="py-5">
@@ -362,10 +405,10 @@ export function QuizPage() {
 
     return (
       <>
-        {unlockedAchievements.length > 0 && (
-          <AchievementModal
-            achievementIds={unlockedAchievements}
-            onClose={() => setUnlockedAchievements([])}
+        {notifications.length > 0 && (
+          <GamificationModal
+            notifications={notifications}
+            onClose={() => setNotifications([])}
           />
         )}
         <Container className="py-4">
@@ -457,10 +500,10 @@ export function QuizPage() {
   // Quiz Screen
   return (
     <>
-      {unlockedAchievements.length > 0 && (
-        <AchievementModal
-          achievementIds={unlockedAchievements}
-          onClose={() => setUnlockedAchievements([])}
+      {notifications.length > 0 && (
+        <GamificationModal
+          notifications={notifications}
+          onClose={() => setNotifications([])}
         />
       )}
       

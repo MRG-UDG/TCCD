@@ -2,6 +2,7 @@ import { Modal, Button, Badge } from 'react-bootstrap';
 import { useState, useEffect } from 'react';
 import { Achievement } from '../db/database';
 import { getAchievementById } from '../utils/achievementLogic';
+import { playAchievementSound } from '../utils/soundEffects';
 import './AchievementModal.css';
 
 interface AchievementModalProps {
@@ -23,7 +24,7 @@ export function AchievementModal({ achievementIds, onClose }: AchievementModalPr
   useEffect(() => {
     if (achievements.length > 0) {
       setShow(true);
-      playFanfareSound();
+      playAchievementSound();
     }
   }, [achievements]);
 
@@ -38,47 +39,10 @@ export function AchievementModal({ achievementIds, onClose }: AchievementModalPr
     setAchievements(loaded);
   };
 
-  const playFanfareSound = () => {
-    // Versuche erst eine Audio-Datei zu laden
-    const audio = new Audio('/sounds/fanfare.mp3');
-    audio.volume = 0.5;
-    
-    audio.play().catch(() => {
-      // Fallback: Synthetischer Sound mit Web Audio API
-      const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
-      
-      // Ta-da! Fanfare (C-E-G-C Akkord)
-      const notes = [
-        { freq: 523.25, time: 0, duration: 0.15 },      // C5
-        { freq: 659.25, time: 0.15, duration: 0.15 },   // E5
-        { freq: 783.99, time: 0.3, duration: 0.15 },    // G5
-        { freq: 1046.50, time: 0.45, duration: 0.4 }    // C6
-      ];
-      
-      notes.forEach(note => {
-        const oscillator = audioContext.createOscillator();
-        const gainNode = audioContext.createGain();
-        
-        oscillator.connect(gainNode);
-        gainNode.connect(audioContext.destination);
-        
-        oscillator.frequency.value = note.freq;
-        oscillator.type = 'sine';
-        
-        gainNode.gain.setValueAtTime(0, audioContext.currentTime + note.time);
-        gainNode.gain.linearRampToValueAtTime(0.3, audioContext.currentTime + note.time + 0.01);
-        gainNode.gain.linearRampToValueAtTime(0, audioContext.currentTime + note.time + note.duration);
-        
-        oscillator.start(audioContext.currentTime + note.time);
-        oscillator.stop(audioContext.currentTime + note.time + note.duration);
-      });
-    });
-  };
-
   const handleNext = () => {
     if (currentIndex < achievements.length - 1) {
       setCurrentIndex(currentIndex + 1);
-      playFanfareSound();
+      playAchievementSound();
     } else {
       setShow(false);
       setTimeout(() => {

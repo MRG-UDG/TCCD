@@ -4,7 +4,33 @@ Interaktiver Quiz-Trainer für die **TYPO3 CMS Certified Developer (TCCD)** Zert
 
 ## 🎯 Features
 
-### 🔥 Streak-System & Lernfortschritt (NEU in v4.2.9)
+### 🎯 Level-System & XP-Progression (NEU in v4.3.4)
+- ✅ **8 Erfahrungsstufen**: Junior Developer → CMS Master
+  - Level 1: Junior Developer (🌱 Sprössling)
+  - Level 2: Developer (💻 Computer)
+  - Level 3: Senior Developer (🏅 Medaille)
+  - Level 4: Team Lead (👥 Gruppe)
+  - Level 5: TYPO3 Specialist (⚙️ Zahnrad)
+  - Level 6: Solution Architect (🏛️ Gebäude)
+  - Level 7: TYPO3 Expert (⭐ Stern)
+  - Level 8: CMS Master (👑 Krone)
+- ⭐ **XP-System**: Sammle Experience Points durch Quiz-Sessions
+  - +10 XP pro richtiger Antwort
+  - +20 XP für schwere Fragen korrekt
+  - +50 XP Bonus für bestandenes Quiz (≥70%)
+  - +100 XP Bonus für perfekte Quiz (100%)
+  - -5 XP für falsche Antworten
+- 🎆 **Level-Up Celebration**: Großes Modal mit passendem Icon und Sound
+  - Applaus-Sound beim Erreichen eines neuen Levels
+  - Animierte Konfetti und Icon-Darstellung
+  - Sequentielle Anzeige mit Achievements
+- 🎯 **Level-Seite**: Detaillierte Übersicht mit allen Levels
+  - Aktueller Fortschritt und XP-Balken
+  - XP-Vergabe-Regeln erklärt
+  - Alle Level mit Icons und XP-Anforderungen
+- 📱 **PWA Integration**: Level in Bottom Navigation (5 Menüpunkte)
+
+### 🔥 Streak-System & Lernfortschritt (v4.2.9)
 - ✅ **Streak Counter**: Tägliche Lern-Serien verfolgen
   - Kompakte Ansicht auf HomePage
   - Detaillierte Ansicht in Statistiken
@@ -183,11 +209,12 @@ ddev npm run bump:major        # 4.1.0 → 5.0.0
 
 ## 📋 Versionshistorie
 
-**Aktuelle Version: 4.2.9** - Streak-System & UI-Verbesserungen
+**Aktuelle Version: 4.3.4** - Level-System mit XP-Progression und Icons
 
 📝 **[Vollständigen Changelog ansehen](./CHANGELOG.md)**
 
 ### Highlights der letzten Versionen:
+- **v4.3.4** - 🎯 Level-System: 8 Level, XP-Vergabe, Level-Icons, vereinheitlichtes Benachrichtigungssystem
 - **v4.2.9** - 🔥 Streak-System: Counter, Heatmap, Zeit-Tracking, Dark Mode Fixes
 - **v4.1.0** - 🏆 Gamification: 46 Trophäen, Achievement-Feier, Antwort-Validierung, CheatMode
 - **v3.10.1** - ⏱️ Zeit-Tracking: Präzise Messung, Prüfungs-Tempo-Analyse, Trend-Diagramm
