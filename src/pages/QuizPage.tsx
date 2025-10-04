@@ -7,6 +7,7 @@ import { navigateToPDFPage } from '../utils/pdfNavigation';
 import { usePageVisibility } from '../hooks/usePageVisibility';
 import { checkAchievements, updateStreak } from '../utils/achievementLogic';
 import { calculateXPGain, addXP } from '../utils/levelingSystem';
+import { checkChallengesAfterQuiz } from '../utils/challengeLogic';
 import { GamificationModal, NotificationItem } from '../components/GamificationModal';
 import { CheatModal } from '../components/CheatModal';
 
@@ -84,7 +85,8 @@ export function QuizPage() {
       questionResults: [],
       questionIds: selected.map(q => q.id!),
       currentQuestionIndex: 0,
-      selectedAnswersMap: {}
+      selectedAnswersMap: {},
+      challengeId: config.challengeId // Challenge-ID speichern falls vorhanden
     });
     setSessionId(id as number);
     setQuestionStartTime(Date.now());
@@ -260,6 +262,13 @@ export function QuizPage() {
     
     console.log('🏆 Neue Achievements:', allNewAchievements);
     
+    // Challenge-Überprüfung nach Quiz-Abschluss
+    const challengeResults = await checkChallengesAfterQuiz(sessionId!);
+    const newlyCompletedChallenges = challengeResults.filter(r => r.completed);
+    
+    console.log('💪 Challenges geprüft:', challengeResults);
+    console.log('✅ Neu abgeschlossene Challenges:', newlyCompletedChallenges);
+    
     // XP berechnen und vergeben
     const { totalXP, breakdown } = await calculateXPGain(
       questionResults,
@@ -278,6 +287,14 @@ export function QuizPage() {
       allNotifications.push({
         type: 'achievement',
         achievementId
+      });
+    }
+    
+    // Füge abgeschlossene Challenges hinzu
+    for (const challengeResult of newlyCompletedChallenges) {
+      allNotifications.push({
+        type: 'challenge',
+        challengeId: challengeResult.challengeId
       });
     }
     

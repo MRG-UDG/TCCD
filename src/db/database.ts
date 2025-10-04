@@ -27,6 +27,7 @@ export interface QuizSession {
   questionResults: QuestionResult[];
   totalTimeSpent?: number; // Gesamtzeit in Sekunden
   averageTimePerQuestion?: number; // Durchschnitt in Sekunden
+  challengeId?: string; // Optional: Challenge-ID falls aus Challenge gestartet
   // Für fortsetzen eines unterbrochenen Quiz
   questionIds?: number[]; // IDs der Fragen in diesem Quiz
   currentQuestionIndex?: number; // Aktuelle Fragenposition
@@ -70,12 +71,44 @@ export interface UserProgress {
   unlockedAchievements: string[]; // Array von Achievement IDs
 }
 
+export interface Challenge {
+  id: string; // z.B. 'daily_2025-01-15', 'weekly_2025-W03'
+  type: 'daily' | 'weekly';
+  challengeType: 'speed-run' | 'perfect' | 'mixed-master' | 'category-conqueror' | 'endurance' | 'accuracy';
+  category?: string; // Optional: spezifische Kategorie für Category-Challenges
+  name: string;
+  description: string;
+  icon: string;
+  requirements: ChallengeRequirements;
+  rewards: ChallengeRewards;
+  startDate: Date;
+  endDate: Date;
+  completed?: boolean;
+  completedAt?: Date;
+  progress?: number; // 0-100%
+}
+
+export interface ChallengeRequirements {
+  questionCount: number;
+  timeLimit?: number; // in Sekunden
+  minAccuracy?: number; // 0-100%
+  categories?: string[]; // Spezifische Kategorien
+  difficulty?: 'easy' | 'medium' | 'hard';
+  perfectRequired?: boolean; // Alle Fragen müssen korrekt sein
+}
+
+export interface ChallengeRewards {
+  xp: number;
+  title?: string; // Optional: Titel bei Abschluss
+}
+
 export class QuizDatabase extends Dexie {
   questions!: Table<Question>;
   sessions!: Table<QuizSession>;
   stats!: Table<QuestionStats>;
   achievements!: Table<Achievement>;
   userProgress!: Table<UserProgress>;
+  challenges!: Table<Challenge>;
 
   constructor() {
     super('TCCDQuizDatabase');
@@ -103,6 +136,16 @@ export class QuizDatabase extends Dexie {
       stats: 'questionId, timesAsked, timesCorrect, timesIncorrect',
       achievements: 'id, category, unlockedAt',
       userProgress: '++id'
+    });
+    
+    // Version 4: Challenges table
+    this.version(4).stores({
+      questions: '++id, category, difficulty',
+      sessions: '++id, date, mode, difficulty, completedAt',
+      stats: 'questionId, timesAsked, timesCorrect, timesIncorrect',
+      achievements: 'id, category, unlockedAt',
+      userProgress: '++id',
+      challenges: 'id, type, startDate, endDate, completed'
     });
   }
 }

@@ -10,7 +10,7 @@ import { useIsPWA } from './hooks/useIsPWA';
 import { useTheme } from './hooks/useTheme';
 import { useAutoInitializeDB } from './hooks/useAutoInitializeDB';
 import { APP_VERSION } from './version';
-import { getReleaseNote } from './releaseNotes';
+import { getReleaseNotesBetween } from './releaseNotes';
 import { HomePage } from './pages/HomePage';
 import { NewQuizPage } from './pages/NewQuizPage';
 import { QuizPage } from './pages/QuizPage';
@@ -18,6 +18,7 @@ import { ResumeQuizPage } from './pages/ResumeQuizPage';
 import { StatsPage } from './pages/StatsPage';
 import { AchievementsPage } from './pages/AchievementsPage';
 import { LevelPage } from './pages/LevelPage';
+import ChallengesPage from './pages/ChallengesPage';
 import { QuestionsPage } from './pages/QuestionsPage';
 import { PDFViewerPage } from './pages/PDFViewerPage';
 import { SettingsPage } from './pages/SettingsPage';
@@ -30,14 +31,19 @@ const VERSION_KEY = 'app-last-seen-version';
 const checkVersionSync = () => {
   const lastSeenVersion = localStorage.getItem(VERSION_KEY);
   const hasNewVersion = lastSeenVersion && lastSeenVersion !== APP_VERSION;
-  const releaseNote = hasNewVersion ? getReleaseNote(APP_VERSION) : null;
+  
+  // Hole alle Release Notes zwischen alter und neuer Version
+  const releaseNotes = hasNewVersion 
+    ? getReleaseNotesBetween(lastSeenVersion, APP_VERSION)
+    : [];
   
   // Speichere aktuelle Version sofort
   localStorage.setItem(VERSION_KEY, APP_VERSION);
   
   return {
     hasNewVersion: !!hasNewVersion,
-    releaseMessage: releaseNote?.message || (hasNewVersion ? 'Die App wurde aktualisiert.' : null)
+    oldVersion: lastSeenVersion,
+    releaseNotes
   };
 };
 
@@ -66,16 +72,53 @@ function App() {
         centered 
         backdrop="static" 
         keyboard={false}
+        size="lg"
       >
         <Modal.Header>
-          <Modal.Title>🎉 App aktualisiert</Modal.Title>
+          <Modal.Title>
+            🎉 App aktualisiert
+            {versionInfo.oldVersion && (
+              <span className="ms-2 text-muted" style={{ fontSize: '0.9rem' }}>
+                {versionInfo.oldVersion} → {APP_VERSION}
+              </span>
+            )}
+          </Modal.Title>
         </Modal.Header>
-        <Modal.Body>
-          <p className="mb-2">
-            <strong>Version {APP_VERSION}</strong>
-          </p>
-          {versionInfo.releaseMessage && (
-            <p className="mb-0">{versionInfo.releaseMessage}</p>
+        <Modal.Body style={{ maxHeight: '60vh', overflowY: 'auto' }}>
+          {versionInfo.releaseNotes.length > 0 ? (
+            <div>
+              <p className="text-muted mb-3">
+                <strong>Was ist neu?</strong> Hier sind alle Änderungen seit deinem letzten Besuch:
+              </p>
+              {versionInfo.releaseNotes.map((note, index) => (
+                <div 
+                  key={note.version}
+                  className="mb-3 pb-3"
+                  style={{
+                    borderBottom: index < versionInfo.releaseNotes.length - 1 
+                      ? '1px solid var(--bs-border-color)' 
+                      : 'none'
+                  }}
+                >
+                  <div className="d-flex align-items-center gap-2 mb-2">
+                    <span 
+                      className="badge bg-primary"
+                      style={{ fontSize: '0.75rem' }}
+                    >
+                      v{note.version}
+                    </span>
+                    {note.date && (
+                      <small className="text-muted">
+                        {new Date(note.date).toLocaleDateString('de-DE')}
+                      </small>
+                    )}
+                  </div>
+                  <p className="mb-0">{note.message}</p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="mb-0">Die App wurde aktualisiert.</p>
           )}
         </Modal.Body>
         <Modal.Footer>
@@ -91,32 +134,35 @@ function App() {
     <BrowserRouter>
       <PWAUpdatePrompt />
       <PWAInstallPrompt />
-      <div className="min-vh-100 bg-light">
+      <div className="min-vh-100 bg-light d-flex flex-column">
         <Navigation />
         <PWAHeader />
         {isPWA && <div className="pwa-header-spacer" />}
         {isInitializing ? (
-          <div className="container py-5 text-center">
+          <div className="container py-5 text-center flex-grow-1">
             <div className="spinner-border text-primary" role="status">
               <span className="visually-hidden">Initialisiere Datenbank...</span>
             </div>
             <p className="mt-3 text-muted">Lade Fragen...</p>
           </div>
         ) : (
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/quiz/new" element={<NewQuizPage />} />
-            <Route path="/quiz/active" element={<QuizPage />} />
-            <Route path="/quiz/resume" element={<ResumeQuizPage />} />
-            <Route path="/stats" element={<StatsPage />} />
-            <Route path="/trophies" element={<AchievementsPage />} />
-            {/* Redirect alte URL */}
-            <Route path="/achievements" element={<Navigate to="/trophies" replace />} />
-            <Route path="/level" element={<LevelPage />} />
-            <Route path="/questions" element={<QuestionsPage />} />
-            <Route path="/settings" element={<SettingsPage />} />
-            <Route path="/pdf" element={<PDFViewerPage />} />
-          </Routes>
+          <div className="flex-grow-1">
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/quiz/new" element={<NewQuizPage />} />
+              <Route path="/quiz/active" element={<QuizPage />} />
+              <Route path="/quiz/resume" element={<ResumeQuizPage />} />
+              <Route path="/stats" element={<StatsPage />} />
+              <Route path="/trophies" element={<AchievementsPage />} />
+              {/* Redirect alte URL */}
+              <Route path="/achievements" element={<Navigate to="/trophies" replace />} />
+              <Route path="/level" element={<LevelPage />} />
+              <Route path="/challenges" element={<ChallengesPage />} />
+              <Route path="/questions" element={<QuestionsPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/pdf" element={<PDFViewerPage />} />
+            </Routes>
+          </div>
         )}
         
         {/* PWA Bottom Navigation */}

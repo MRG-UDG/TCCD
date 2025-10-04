@@ -7,6 +7,179 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ---
 
+## [4.4.11] - 2025-10-04
+
+### 💪 Challenge Mode System & PWA Navigation optimiert
+
+**💪 Vollständiges Challenge-System mit zeitlich begrenzten Herausforderungen**
+
+**Challenge Mode Implementation:**
+- 🎯 **Tägliche Challenges**: Wechseln jeden Tag um Mitternacht
+  - 10+ verschiedene Challenge-Typen zur Auswahl
+  - Zufällige Auswahl aus Template-Pool
+  - Bonus-XP: 100-150 XP pro Challenge
+- 🏆 **Wöchentliche Challenges**: Wechseln jeden Montag
+  - Höhere Schwierigkeit & bessere Belohnungen
+  - 5 verschiedene Challenge-Typen
+  - Bonus-XP: 500-800 XP pro Challenge
+- 🎯 **Challenge-Typen**:
+  - **Speed-Run**: Zeitlimit + Genauigkeits-Anforderung (z.B. 10 Fragen in 3 Min, 80%+)
+  - **Perfect**: Alle Fragen müssen korrekt sein (z.B. 20 Fragen, 100%)
+  - **Mixed-Master**: Gemischte Fragen mit hoher Genauigkeit (z.B. 30 Fragen, 90%+)
+  - **Category-Conqueror**: Mehrere Kategorien abdecken (z.B. 80 Fragen aus allen, 80%+)
+  - **Accuracy**: Sehr hohe Genauigkeit erforderlich (z.B. 25 Fragen, 95%+)
+  - **Endurance**: Lange Quiz-Sessions (z.B. 100 Fragen, 75%+)
+- 🏆 **Belohnungen**:
+  - Bonus-XP (100-800 je nach Challenge)
+  - Spezielle Titel ("Speed Demon", "Code Perfectionist", "Category Master")
+- 📊 **Challenge-Cards**: Vollständige Darstellung mit:
+  - Icon, Name, Beschreibung, Challenge-Typ Badge
+  - Anforderungen (Fragen, Zeit, Genauigkeit, Kategorie)
+  - Fortschrittsbalken (50% Fragen + 50% Genauigkeit)
+  - Zeit bis Ablauf / Abgeschlossen-Status
+  - CheatMode-Button (wenn aktiviert)
+- 🔔 **Challenge-Completion**: Integration in GamificationModal
+  - Celebration mit Konfetti & Trophy-Animation
+  - XP-Belohnung + optionaler Titel angezeigt
+  - Sequentielle Anzeige mit Achievements & Level-Ups
+  - Orange TYPO3-Branding
+- 💪 **Challenges-Seite** (`/challenges`):
+  - Aktive Challenges (Täglich + Wöchentlich)
+  - Abgeschlossene Challenges (letzte 10)
+  - Statistik-Übersicht (Abgeschlossen, Tägliche, Wöchentliche, XP verdient)
+  - Direkter Challenge-Start mit Buttons
+- 🏠 **HomePage Integration**: Aktive Challenges in eigenem Card-Bereich
+  - Verwendet ChallengeCard-Komponente
+  - "Alle anzeigen" Link zur Challenge-Seite
+- ⏱️ **Automatisches Cleanup**: Löscht Challenges älter als 30 Tage
+
+**Challenge-Start-Flow:**
+- 🚀 **Direkter Quiz-Start**: "Challenge starten" → Quiz läuft sofort
+  - Keine zusätzliche Konfigurations-Seite mehr
+  - Quiz mit exakten Challenge-Parametern vorkonfiguriert
+  - Kategorie-Filter: Nur Fragen aus erlaubten Kategorien
+  - challengeId wird in QuizSession gespeichert
+- 🎮 **CheatMode-Support**: Separater Button für schnelles Testing
+  - "Challenge starten" (normaler Modus)
+  - "🎮 CheatMode starten" (nur wenn CHEAT_MODE_ENABLED)
+  - Funktioniert auf ChallengesPage UND HomePage
+
+**Challenge-Überprüfung:**
+- ✅ **Automatische Validierung** nach Quiz-Abschluss:
+  1. Anzahl der Fragen erfüllt?
+  2. Kategorien korrekt? (wenn spezifiziert)
+  3. Zeit-Limit eingehalten? (wenn spezifiziert)
+  4. Genauigkeit erreicht? (minAccuracy oder perfectRequired)
+- 🔍 **Debug-Logging**: Detaillierte Console-Ausgabe
+  - "💪 Challenge Check: [Name]"
+  - Zeigt Requirements vs. Session-Daten
+  - Klar markierte Erfolge/Fehler (✓/❌)
+  - Genauigkeits-Prozente und Vergleichswerte
+- 📈 **Fortschritts-Berechnung**:
+  - 50% = Alle Fragen beantwortet
+  - +50% = Genauigkeit erfüllt
+  - Realistischer Progress (nicht sofort 100%)
+
+**PWA Navigation Redesign:**
+- 📊 **Expandierbares Menü**: Gamification-Bereiche vereint
+  - **Vorher**: 5 Icons (Quiz, Statistik, Trophäen, Challenges, Level, Settings)
+  - **Jetzt**: 3 Icons (Quiz, Stats, Settings)
+  - Stats-Icon öffnet Popup nach oben mit 4 Unterpunkten
+- 🎨 **Menu-Popup Design**:
+  - Weißer Background (Light) / #2c3e50 (Dark)
+  - Border-Radius 16px mit Box-Shadow
+  - Arrow-Indicator zeigt nach unten zum Icon
+  - Slide-up Animation mit Cubic-Bezier
+  - Gestaffelte Item-Animations (0.05s Delay)
+- 👁️ **Visuelles Feedback**:
+  - **Sub-Indicator Badge**: Kleines Icon zeigt aktiven Bereich
+    - Orange Badge rechts oben am Haupt-Icon
+    - Zeigt Icon des aktiven Unterbereichs (z.B. 💪 bei Challenges)
+    - 2px weißer Rand, Box-Shadow
+  - **Label Änderung**: Zeigt aktiven Bereich ("Challenges" statt "Stats")
+  - **Active State**: Orange Hintergrund im Popup-Menü
+  - **Hover**: Orange-transparente Hintergrundfarbe (10% Opacity)
+- 💭 **Auto-Close**: Menü schließt bei Klick außerhalb
+  - Click-Outside Detection via useEffect + useRef
+  - Schließt sich auch bei Navigation
+- 📱 **Responsive**: Mobile-optimiert mit kleinerem Font bei <380px
+
+**UI/UX-Verbesserungen:**
+- 📍 **Sticky Navigation**: Bleibt beim Scrollen oben sichtbar (nur außerhalb PWA)
+  - `sticky="top"` Prop
+  - Box-Shadow für bessere Sichtbarkeit
+  - zIndex: 1020
+- 📄 **Footer am Viewport-Ende**: Flexbox-Layout für konsistente Positionierung
+  - Haupt-Container: `d-flex flex-column min-vh-100`
+  - Content: `flex-grow-1` füllt verfügbaren Raum
+  - Footer klebt am unteren Ende (nicht sticky!)
+- 🏆 **Achievement Badges optimiert**:
+  - Category Badge in obere linke Ecke verschoben
+  - Teil des Card-Rahmens (absolute positioning)
+  - Graue Farbe bei gesperrten Trophäen (#dee2e6)
+  - Kategorie-Farbe nur bei freigeschalteten
+  - minHeight für einheitliche Card-Höhen
+  - Deutsche Labels: "Streak", "Menge", "Qualität", etc.
+- 📝 **Release Notes erweitert**: Zeigt alle Änderungen zwischen Versionen
+  - Vorher: Nur letzte Version
+  - Jetzt: Alle Versionen zwischen Browser & Server
+  - Aufsteigende Reihenfolge (älteste zuerst)
+  - Scrollbar bei vielen Updates (maxHeight: 60vh)
+  - Version-Badge + Datum pro Note
+  - Versions-Sprung im Titel (z.B. "4.2.0 → 4.4.11")
+
+**Technische Details:**
+- 🏛️ **Neue Komponenten**:
+  - `ChallengeCard.tsx` - Challenge-Darstellung mit Progress & Buttons
+  - `PWAExpandableMenu.tsx` + CSS - Expandierbares Navigation-Menü
+  - `ChallengesPage.tsx` - Übersichtsseite für Challenges
+- 🛠️ **Neue Utils**:
+  - `challenges.ts` - Challenge-Templates (Daily/Weekly)
+  - `challengeLogic.ts` - Challenge-Generierung & -Überprüfung
+  - `compareVersions()` in releaseNotes.ts - Semantic Versioning Compare
+  - `getReleaseNotesBetween()` - Release Notes zwischen Versionen
+- 💾 **Datenbank Version 4**: Challenges-Tabelle hinzugefügt
+  - Challenge Interface mit Requirements & Rewards
+  - Automatische Migration von v3 → v4
+  - Index: id, type, startDate, endDate, completed
+- 🔧 **QuizConfig erweitert**:
+  - `categories?: string[]` - Kategorie-Filter
+  - `challengeId?: string` - Challenge-Tracking
+  - QuizSession speichert challengeId
+- 🎯 **selectQuestions() erweitert**: Unterstützt Kategorie-Filter
+
+**Bug Fixes:**
+- 🐛 **Challenge-Routing**: `/new-quiz` → `/quiz/new` korrigiert
+- 🐛 **AnimatedProgressBar Props**: `percentage` statt `value/max/color`
+- 🐛 **GamificationModal Type Guards**: Prüft `item.category` vor Zugriff
+- 🐛 **Ungenutzte Imports entfernt**: CHEAT_MODE_ENABLED, Badge, ReleaseNote
+- 🐛 **CSS Newlines**: PWAExpandableMenu.css mit echten Zeileumbrüchen
+- 🐛 **Kategorie-Namen korrigiert**:
+  - "TypoScript" → "Templating and Outputs (Fluid)"
+  - "Extension Architecture" → "Extension Software Architecture"
+
+**Performance:**
+- ⚡ Effiziente Challenge-Überprüfung mit früher Rückkehr
+- ⚡ Progress-Berechnung berücksichtigt Zeit & Genauigkeit
+- ⚡ Optimierte Popup-Animationen (CSS transform statt left/top)
+- ⚡ Release Notes werden nur beim App-Start berechnet
+
+**Breaking Changes:**
+- ⚠️ Datenbank-Version 4 (automatische Migration)
+- ⚠️ PWA Bottom-Nav: 3 statt 5 Icons
+- ⚠️ ChallengeCard benötigt `onStart` mit optionalem `cheatMode` Parameter
+- ⚠️ QuizConfig Interface erweitert (categories, challengeId)
+
+**UX-Verbesserungen:**
+- 🎯 Challenge-Start ohne Umwege (direkt ins Quiz)
+- 📱 Übersichtlichere PWA-Navigation (weniger Überladung)
+- 👁️ Klares visuelles Feedback bei Unterbereich-Navigation
+- 📖 Vollständige Release-Historie beim App-Update
+- 📄 Footer immer sichtbar (auch bei wenig Content)
+- 📍 Sticky Navigation für bessere Orientierung
+
+---
+
 ## [4.3.4] - 2025-10-04
 
 ### 🎯 Level-System & XP-Progression

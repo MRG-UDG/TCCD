@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { db } from '../db/database';
 import { questions as initialQuestions } from '../db/questions';
 import { initializeAchievements, initializeUserProgress } from '../utils/achievementLogic';
+import { initializeChallenges } from '../utils/challengeLogic';
 
 export function useAutoInitializeDB() {
   const [isInitializing, setIsInitializing] = useState(false);
@@ -33,6 +34,10 @@ export function useAutoInitializeDB() {
       await initializeAchievements();
       await initializeUserProgress();
       console.log('✓ Achievements & User Progress initialisiert');
+      
+      // Challenges initialisieren (generiert tägliche und wöchentliche Challenges)
+      await initializeChallenges();
+      console.log('✓ Challenges initialisiert');
       
     } catch (error) {
       console.error('Fehler bei der Auto-Initialisierung:', error);

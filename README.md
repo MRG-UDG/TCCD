@@ -4,7 +4,34 @@ Interaktiver Quiz-Trainer für die **TYPO3 CMS Certified Developer (TCCD)** Zert
 
 ## 🎯 Features
 
-### 🎯 Level-System & XP-Progression (NEU in v4.3.4)
+### 💪 Challenge Mode System (NEU in v4.4.11)
+- ✅ **Tägliche & Wöchentliche Challenges**: Zeitlich begrenzte Herausforderungen
+  - Tägliche Challenges wechseln um Mitternacht
+  - Wöchentliche Challenges wechseln jeden Montag
+  - 10+ verschiedene Challenge-Typen
+- 🎯 **Challenge-Typen**: Speed-Runs, Perfect, Mixed-Master, Category-Conqueror, Accuracy, Endurance
+  - Security Speed Run (10 Fragen in 3 Min, 80%+)
+  - Extension Sprint (15 Fragen in 5 Min, 75%+)
+  - Fluid/TypoScript Blitz (10 Fragen in 4 Min, 80%+)
+  - Perfekte Programmierung (20 Fragen, alle richtig)
+  - Category Conqueror (80 Fragen aus allen Kategorien, 80%+)
+  - Endurance Master (100 Fragen, 75%+)
+- 🏆 **Belohnungen**: Bonus-XP (100-800 XP) und spezielle Titel
+  - "Speed Demon", "Code Perfectionist", "Category Master"
+- 📊 **Challenge-Integration**: Direkt aus Cards startbar mit CheatMode-Support
+- 🔔 **Benachrichtigungen**: Challenge-Completion im GamificationModal
+- 📈 **Fortschritts-Tracking**: Live-Progress-Anzeige auf Challenge-Cards
+
+### 📱 PWA Navigation optimiert (v4.4.11)
+- ✅ **Expandierbares Menü**: Gamification-Bereiche in einem Icon vereint
+  - 3 Haupt-Icons statt 5: Quiz | Stats | Settings
+  - Stats-Icon öffnet Popup-Menü nach oben
+  - 4 Unterpunkte: Statistik, Trophäen, Challenges, Level
+- 🎯 **Visuelles Feedback**: Kleines Badge-Icon zeigt aktiven Unterbereich
+- ✨ **Smooth Animationen**: Slide-up mit gestaffelten Item-Delays
+- 💡 **Auto-Close**: Menü schließt bei Klick außerhalb
+
+### 🎯 Level-System & XP-Progression (v4.3.4)
 - ✅ **8 Erfahrungsstufen**: Junior Developer → CMS Master
   - Level 1: Junior Developer (🌱 Sprössling)
   - Level 2: Developer (💻 Computer)
@@ -209,17 +236,17 @@ ddev npm run bump:major        # 4.1.0 → 5.0.0
 
 ## 📋 Versionshistorie
 
-**Aktuelle Version: 4.3.4** - Level-System mit XP-Progression und Icons
+**Aktuelle Version: 4.4.11** - Challenge Mode System & PWA Navigation optimiert
 
 📝 **[Vollständigen Changelog ansehen](./CHANGELOG.md)**
 
 ### Highlights der letzten Versionen:
+- **v4.4.11** - 💪 Challenge Mode: Tägliche/wöchentliche Challenges, Expandable PWA Menu, Sticky Navigation
 - **v4.3.4** - 🎯 Level-System: 8 Level, XP-Vergabe, Level-Icons, vereinheitlichtes Benachrichtigungssystem
 - **v4.2.9** - 🔥 Streak-System: Counter, Heatmap, Zeit-Tracking, Dark Mode Fixes
 - **v4.1.0** - 🏆 Gamification: 46 Trophäen, Achievement-Feier, Antwort-Validierung, CheatMode
 - **v3.10.1** - ⏱️ Zeit-Tracking: Präzise Messung, Prüfungs-Tempo-Analyse, Trend-Diagramm
 - **v3.9.0** - 🎨 TYPO3 Brand Guidelines, erweiterte Fragenverwaltung, PDF-Navigation
-- **v3.3.0** - 📱 PWA Native UI, Dark/Light Mode, offene Quiz-Verwaltung
 
 ## 🐛 Troubleshooting
 

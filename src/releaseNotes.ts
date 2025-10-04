@@ -19,6 +19,78 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '4.4.11',
+    message: '💪 Challenge Mode System komplett! Tägliche/wöchentliche Challenges mit Bonus-XP & Titeln. Expandierbares PWA-Menü vereint Gamification-Bereiche (3 statt 5 Icons). Sticky Navigation außerhalb PWA. Footer immer am unteren Viewport-Ende. Release Notes zeigen alle Änderungen zwischen Versionen.',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.4.10',
+    message: 'Challenge-Benachrichtigungen in GamificationModal integriert',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.4.9',
+    message: 'Challenge-Start direkt aus Cards mit allen Parametern',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.4.8',
+    message: 'Challenge-Überprüfung nach Quiz-Abschluss implementiert',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.4.7',
+    message: 'Category Badges verwenden jetzt die gleiche graue Farbe wie der Rand',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.4.6',
+    message: 'Category Badge in obere linke Ecke verschoben',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.4.5',
+    message: 'PWAExpandableMenu Komponente',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.4.4',
+    message: 'HomePage verwendet jetzt ChallengeCard-Komponente',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.4.3',
+    message: 'Cheat-Mode in Challenge-Config',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.4.2',
+    message: 'Challenge startet sofort ein Quiz',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.4.1',
+    message: 'div. Korrekturen bei der Challenge Auswertung',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.4.0',
+    message: 'Challenge Mode System',
+    date: '2025-10-04'
+  },
+
+  {
     version: '4.3.4',
     message: '🎯 Level-System komplett! 8 Level mit XP-Progression, passende Icons pro Level (🌱💻🏅👥⚙️🏛️⭐👑), vereinheitlichtes Benachrichtigungssystem (Achievements + Level-Ups), Applaus-Sound bei Level-Up, 5 Menüpunkte in PWA Navigation.',
     date: '2025-10-04'
@@ -116,7 +188,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
 
   {
     version: '4.0.10',
-    message: 'Verbesserte Abstände & Layout:',
+    message: 'Verbesserte Abstände & Layout',
     date: '2025-10-04'
   },
 
@@ -250,241 +322,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     version: '3.7.0',
     message: 'PDF-Seiten-Navigation vollständig implementiert',
     date: '2025-10-03'
-  },
-
-  {
-    version: '3.6.8',
-    message: 'Mobile-optimierte Tabelle',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.6.7',
-    message: 'Card-Abstände optimiert',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.6.6',
-    message: 'Responsive Layout-Verbesserung',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.6.5',
-    message: 'Hover-Lesbarkeit für Outline-Primary Buttons verbessert',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.6.4',
-    message: 'Study Guide Button mit voller Funktionalität',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.6.3',
-    message: 'Fragenverwaltung in Einstellungen hinzugefügt',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.6.2',
-    message: 'Badge-Farbe in hervorgehobenen Antworten korrigiert',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.6.1',
-    message: 'Darkmode Verbesserungen',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.6.0',
-    message: 'Vollständige TYPO3 Brand Guidelines Implementation',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.5.0',
-    message: 'Neue Sortier-Funktion',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.4.1',
-    message: 'Fragen verschoben',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.4.0',
-    message: 'Fragenverwaltung',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.3.1',
-    message: 'Verbesserte Textfarbe im Darkmode',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.3.0',
-    message: 'Offizielle TYPO3 Farbpalette implementiert',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.2.2',
-    message: 'Nach oben Scrollen bei Menüwechsel',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.2.1',
-    message: 'Ein paar CSS Verbesserungen',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.2.0',
-    message: 'Offene Quiz-Verwaltung',
-    date: '2025-10-03'
-  },
-
-  {
-    version: '3.1.0',
-    message: 'PWA Bottom Navigation',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '3.0.0',
-    message: 'Umfassende UI/UX-Verbesserungen und PDF-Integration',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.5.5',
-    message: 'CSS fixes',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.5.3',
-    message: 'Neue PDF-Viewer-Seite',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.5.2',
-    message: 'Bootstrap Modal für Versionsupdate',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.5.1',
-    message: 'Overlay und Modal getrennt',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.5.0',
-    message: 'PDF Integration',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.4.4',
-    message: 'Versionsprüfung verschoben',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.4.2',
-    message: 'Letzte Quiz-Sessions besser eingefärbt',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.4.1',
-    message: 'Neue Reihenfolge auf der StatsPage',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.4.0',
-    message: 'Gefahrenzone Features',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.3.2',
-    message: 'Responsive Datums-/Uhrzeitanzeige',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.3.1',
-    message: 'Optimierungen für mobile Ansicht',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.3.0',
-    message: 'Quiz fortsetzen & Löschen',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.2.6',
-    message: 'Balkenanimation',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.2.5',
-    message: 'kleine Spielerei mit Zahlenanimationen',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.2.4',
-    message: 'Noch bessere Responsivität.',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.2.3',
-    message: 'Resp. Verbesserungen',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.2.2',
-    message: 'Icon verbessert',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.2.1',
-    message: 'Farbanpassungen',
-    date: '2025-10-02'
-  },
-
-  {
-    version: '2.1.4',
-    message: 'Hallo neue Version :-)',
-    date: '2025-10-02'
   }
-  // Weitere Release-Notes hier hinzufügen
-  // {
-  //   version: '2.2.0',
-  //   message: 'Neue Features: PWA-Installation und Versionserkennung!',
-  //   date: '2025-10-03'
-  // }
 ];
 
 /**
@@ -492,4 +330,37 @@ export const RELEASE_NOTES: ReleaseNote[] = [
  */
 export function getReleaseNote(version: string): ReleaseNote | undefined {
   return RELEASE_NOTES.find(note => note.version === version);
+}
+
+/**
+ * Vergleicht zwei Versionen nach Semantic Versioning
+ * Returns: -1 wenn v1 < v2, 0 wenn gleich, 1 wenn v1 > v2
+ */
+function compareVersions(v1: string, v2: string): number {
+  const parts1 = v1.split('.').map(Number);
+  const parts2 = v2.split('.').map(Number);
+  
+  for (let i = 0; i < Math.max(parts1.length, parts2.length); i++) {
+    const num1 = parts1[i] || 0;
+    const num2 = parts2[i] || 0;
+    
+    if (num1 < num2) return -1;
+    if (num1 > num2) return 1;
+  }
+  
+  return 0;
+}
+
+/**
+ * Gibt alle Release Notes zwischen zwei Versionen zurück (exklusiv fromVersion, inklusiv toVersion)
+ * Reihenfolge: Aufsteigend (älteste zuerst)
+ */
+export function getReleaseNotesBetween(fromVersion: string, toVersion: string): ReleaseNote[] {
+  return RELEASE_NOTES
+    .filter(note => {
+      const isNewerThanFrom = compareVersions(note.version, fromVersion) > 0;
+      const isUpToTarget = compareVersions(note.version, toVersion) <= 0;
+      return isNewerThanFrom && isUpToTarget;
+    })
+    .sort((a, b) => compareVersions(a.version, b.version)); // Aufsteigend sortieren
 }

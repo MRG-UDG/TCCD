@@ -1,15 +1,18 @@
 import { Container, Row, Col, Card, Button, Alert } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { calculateOverallStats } from '../utils/quizLogic';
+import { calculateOverallStats, QuizConfig } from '../utils/quizLogic';
 import { useCountUp } from '../hooks/useCountUp';
 import { db, QuizSession, Achievement } from '../db/database';
 import { OpenQuizModal } from '../components/OpenQuizModal';
 import { getUnlockedAchievements } from '../utils/achievementLogic';
+import { getTodayChallenge, getCurrentWeekChallenge } from '../utils/challengeLogic';
 import { StreakCounter } from '../components/StreakCounter';
 import { StreakHeatmap } from '../components/StreakHeatmap';
 import { AchievementBadge } from '../components/AchievementBadge';
 import { LevelDisplay } from '../components/LevelDisplay';
+import { Challenge } from '../db/database';
+import ChallengeCard from '../components/ChallengeCard';
 
 export function HomePage() {
   const navigate = useNavigate();
@@ -17,11 +20,13 @@ export function HomePage() {
   const [openSessions, setOpenSessions] = useState<QuizSession[]>([]);
   const [showOpenQuizModal, setShowOpenQuizModal] = useState(false);
   const [recentAchievements, setRecentAchievements] = useState<Achievement[]>([]);
+  const [activeChallenges, setActiveChallenges] = useState<Challenge[]>([]);
 
   useEffect(() => {
     loadStats();
     loadOpenSessions();
     loadRecentAchievements();
+    loadActiveChallenges();
   }, []);
 
   const loadStats = async () => {
@@ -47,6 +52,30 @@ export function HomePage() {
       })
       .slice(0, 3);
     setRecentAchievements(recent);
+  };
+  
+  const loadActiveChallenges = async () => {
+    const daily = await getTodayChallenge();
+    const weekly = await getCurrentWeekChallenge();
+    
+    // Nur nicht-abgeschlossene Challenges anzeigen
+    const active = [daily, weekly].filter(c => !c.completed);
+    setActiveChallenges(active);
+  };
+  
+  const startChallengeQuiz = async (challenge: Challenge, cheatMode = false) => {
+    // Starte Quiz DIREKT mit Challenge-Parametern
+    const config: QuizConfig = {
+      mode: 'exam', // Challenges immer im Exam-Mode
+      difficulty: challenge.requirements.difficulty || 'mixed',
+      numberOfQuestions: challenge.requirements.questionCount,
+      categories: challenge.requirements.categories || [],
+      challengeId: challenge.id,
+      cheatMode // Cheat-Mode übernehmen
+    };
+    
+    // Navigiere direkt zur aktiven Quiz-Seite mit Config
+    navigate('/quiz/active', { state: config });
   };
 
   const handleContinueQuiz = () => {
@@ -206,6 +235,39 @@ export function HomePage() {
                 </Card>
               </div>
             </div>
+          </Col>
+        </Row>
+      )}
+
+      {/* Active Challenges */}
+      {activeChallenges.length > 0 && (
+        <Row className="mb-4">
+          <Col>
+            <Card className="border-primary">
+              <Card.Header className="bg-primary text-white d-flex justify-content-between align-items-center">
+                <h5 className="mb-0">💪 Aktive Challenges</h5>
+                <Button 
+                  variant="light" 
+                  size="sm"
+                  onClick={() => navigate('/challenges')}
+                  className="text-decoration-none"
+                >
+                  Alle anzeigen →
+                </Button>
+              </Card.Header>
+              <Card.Body>
+                <Row className="g-3">
+                  {activeChallenges.map(challenge => (
+                    <Col key={challenge.id} xs={12} md={6}>
+                      <ChallengeCard
+                        challenge={challenge}
+                        onStart={(cheatMode) => startChallengeQuiz(challenge, cheatMode)}
+                      />
+                    </Col>
+                  ))}
+                </Row>
+              </Card.Body>
+            </Card>
           </Col>
         </Row>
       )}

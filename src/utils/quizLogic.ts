@@ -4,6 +4,8 @@ export interface QuizConfig {
   difficulty: 'easy' | 'medium' | 'hard' | 'mixed';
   numberOfQuestions: number;
   mode: 'dry-run' | 'exam';
+  categories?: string[]; // Optional: Spezifische Kategorien
+  challengeId?: string; // Optional: Challenge-ID falls aus Challenge gestartet
   cheatMode?: boolean; // Optional: Für Dev-Testing
 }
 
@@ -13,7 +15,12 @@ export interface QuizConfig {
 export async function selectQuestions(config: QuizConfig): Promise<Question[]> {
   let allQuestions: Question[];
 
-  if (config.difficulty === 'mixed') {
+  // 1. Nach Kategorien filtern (falls angegeben)
+  if (config.categories && config.categories.length > 0) {
+    allQuestions = await db.questions
+      .filter(q => config.categories!.includes(q.category))
+      .toArray();
+  } else if (config.difficulty === 'mixed') {
     allQuestions = await db.questions.toArray();
   } else {
     allQuestions = await db.questions
@@ -21,11 +28,16 @@ export async function selectQuestions(config: QuizConfig): Promise<Question[]> {
       .equals(config.difficulty)
       .toArray();
   }
+  
+  // 2. Schwierigkeit filtern (falls mixed und Kategorien angegeben)
+  if (config.categories && config.difficulty !== 'mixed') {
+    allQuestions = allQuestions.filter(q => q.difficulty === config.difficulty);
+  }
 
-  // Gewichtung basierend auf Statistiken
+  // 3. Gewichtung basierend auf Statistiken
   const weightedQuestions = await weightQuestionsByStats(allQuestions);
   
-  // Shufflen und begrenzen
+  // 4. Shufflen und begrenzen
   const shuffled = shuffleArray(weightedQuestions);
   return shuffled.slice(0, Math.min(config.numberOfQuestions, shuffled.length));
 }

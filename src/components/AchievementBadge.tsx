@@ -29,6 +29,16 @@ export function AchievementBadge({ achievement, size = 'medium' }: AchievementBa
   };
 
   const categoryColor = categoryColors[achievement.category];
+  
+  const categoryLabels: Record<Achievement['category'], string> = {
+    streak: 'Streak',
+    quantity: 'Menge',
+    quality: 'Qualität',
+    category: 'Kategorie',
+    speed: 'Speed',
+    endurance: 'Ausdauer',
+    comeback: 'Comeback'
+  };
 
   return (
     <Card 
@@ -37,10 +47,33 @@ export function AchievementBadge({ achievement, size = 'medium' }: AchievementBa
         opacity: isUnlocked ? 1 : 0.5,
         border: isUnlocked ? `2px solid ${categoryColor}` : '1px solid #dee2e6',
         transition: 'all 0.3s ease',
-        cursor: 'default'
+        cursor: 'default',
+        position: 'relative',
+        overflow: 'visible'
       }}
     >
-      <Card.Body className="text-center d-flex flex-column">
+      {/* Category Badge - Oben links als Teil des Rahmens */}
+      <div 
+        style={{
+          position: 'absolute',
+          top: '-1px',
+          left: '-1px',
+          backgroundColor: isUnlocked ? categoryColor : '#dee2e6',
+          color: isUnlocked ? 'white' : '#6c757d',
+          fontSize: '0.65rem',
+          fontWeight: 'bold',
+          padding: '4px 8px',
+          borderTopLeftRadius: 'calc(0.375rem - 1px)',
+          borderBottomRightRadius: '8px',
+          zIndex: 1,
+          textTransform: 'uppercase',
+          letterSpacing: '0.5px'
+        }}
+      >
+        {categoryLabels[achievement.category]}
+      </div>
+
+      <Card.Body className="text-center d-flex flex-column" style={{ paddingTop: '2rem' }}>
         {/* Icon */}
         <div 
           style={{ 
@@ -66,7 +99,10 @@ export function AchievementBadge({ achievement, size = 'medium' }: AchievementBa
         {/* Description */}
         <Card.Text 
           className="text-muted small mb-2 flex-grow-1"
-          style={{ fontSize: size === 'small' ? '0.75rem' : '0.85rem' }}
+          style={{ 
+            fontSize: size === 'small' ? '0.75rem' : '0.85rem',
+            minHeight: size === 'medium' ? '2.5rem' : 'auto' // Mindesthöhe für einheitliches Layout
+          }}
         >
           {achievement.description}
         </Card.Text>
@@ -88,7 +124,7 @@ export function AchievementBadge({ achievement, size = 'medium' }: AchievementBa
 
         {/* Unlocked Date */}
         {isUnlocked && achievement.unlockedAt && (
-          <div className="mt-2">
+          <div className="mt-auto">
             <small 
               className="text-muted"
               style={{ fontSize: '0.7rem' }}
@@ -97,20 +133,6 @@ export function AchievementBadge({ achievement, size = 'medium' }: AchievementBa
             </small>
           </div>
         )}
-
-        {/* Category Badge */}
-        <div className="mt-2">
-          <span 
-            className="badge"
-            style={{ 
-              backgroundColor: categoryColor,
-              color: 'white',
-              fontSize: '0.7rem'
-            }}
-          >
-            {achievement.category.toUpperCase()}
-          </span>
-        </div>
       </Card.Body>
     </Card>
   );
