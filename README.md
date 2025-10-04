@@ -4,7 +4,28 @@ Interaktiver Quiz-Trainer für die **TYPO3 CMS Certified Developer (TCCD)** Zert
 
 ## 🎯 Features
 
-### 🏆 Gamification & Motivation (NEU in v4.1.0)
+### 🔥 Streak-System & Lernfortschritt (NEU in v4.2.9)
+- ✅ **Streak Counter**: Tägliche Lern-Serien verfolgen
+  - Kompakte Ansicht auf HomePage
+  - Detaillierte Ansicht in Statistiken
+  - Aktueller Streak & Rekord-Anzeige
+  - Motivations-Texte & Warnung bei Unterbrechung
+- 📅 **Aktivitäts-Heatmap**: GitHub-Style Visualisierung
+  - Letzte 12 Wochen Lernaktivität
+  - 5 Intensitäts-Level in TYPO3-Orange
+  - Tooltip mit Details (Datum, Anzahl Quiz)
+  - Monatslabels & Wochentags-Grid
+  - Mobile-optimiert mit horizontalem Scroll
+- ⏱️ **Zeit-Tracking erweitert**: Neue Dauer-Spalte in Quiz-Sessions
+  - Gesamtzeit & Durchschnitt pro Frage
+  - Vergleich zum Gesamtdurchschnitt (↑ rot / ↓ grün)
+  - Tooltip mit Durchschnittswert
+- 🎨 **Dark Mode perfektioniert**: Alle Kontrast-Probleme behoben
+  - StreakCounter, Heatmap, HomePage, Trophäen
+  - Pagination aktive Seite gut lesbar
+  - Einheitliche Opacity-Werte statt text-muted
+
+### 🏆 Gamification & Motivation (v4.1.0)
 - ✅ **Trophäen-System**: 46 verschiedene Achievements in 7 Kategorien
   - 🔥 Streak (3, 7, 14, 30, 100 Tage)
   - 📊 Quantität (50, 100, 250, 500, 1000 Fragen)
@@ -162,11 +183,12 @@ ddev npm run bump:major        # 4.1.0 → 5.0.0
 
 ## 📋 Versionshistorie
 
-**Aktuelle Version: 4.1.0** - Gamification-Update mit Trophäen-System
+**Aktuelle Version: 4.2.9** - Streak-System & UI-Verbesserungen
 
 📝 **[Vollständigen Changelog ansehen](./CHANGELOG.md)**
 
 ### Highlights der letzten Versionen:
+- **v4.2.9** - 🔥 Streak-System: Counter, Heatmap, Zeit-Tracking, Dark Mode Fixes
 - **v4.1.0** - 🏆 Gamification: 46 Trophäen, Achievement-Feier, Antwort-Validierung, CheatMode
 - **v3.10.1** - ⏱️ Zeit-Tracking: Präzise Messung, Prüfungs-Tempo-Analyse, Trend-Diagramm
 - **v3.9.0** - 🎨 TYPO3 Brand Guidelines, erweiterte Fragenverwaltung, PDF-Navigation

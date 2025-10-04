@@ -19,6 +19,66 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '4.2.9',
+    message: 'neue "Dauer"-Spalte hinzugefügt',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.2.8',
+    message: 'Custom CSS für die Pagination',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.2.7',
+    message: 'Erklärung hinzugefügt',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.2.6',
+    message: '"Kürzlich freigeschaltet" Section komplett überarbeitet',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.2.5',
+    message: 'Trophäen-Seite für besseren Kontrast optimiert',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.2.4',
+    message: 'Layout optimiert für eine bessere Raumnutzung auf Desktop',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.2.3',
+    message: 'Monatslabels absolute positioniert',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.2.2',
+    message: 'Logik für die Monatsbezeichnungen verbessert',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.2.1',
+    message: 'Dark Mode Kontrast-Probleme behoben',
+    date: '2025-10-04'
+  },
+
+  {
+    version: '4.2.0',
+    message: 'Streak Counter System',
+    date: '2025-10-04'
+  },
+
+  {
     version: '4.1.0',
     message: '🏆 Gamification-Update! 46 Trophäen in 7 Kategorien, Achievement-Feier mit Fanfare & Animationen, Antwort-Validierung, optimierte PWA-Navigation mit Home-Icon, CheatMode für Dev-Testing, Build-Optimierungen.',
     date: '2025-10-04'

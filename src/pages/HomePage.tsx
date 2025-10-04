@@ -6,6 +6,9 @@ import { useCountUp } from '../hooks/useCountUp';
 import { db, QuizSession, Achievement } from '../db/database';
 import { OpenQuizModal } from '../components/OpenQuizModal';
 import { getUnlockedAchievements } from '../utils/achievementLogic';
+import { StreakCounter } from '../components/StreakCounter';
+import { StreakHeatmap } from '../components/StreakHeatmap';
+import { AchievementBadge } from '../components/AchievementBadge';
 
 export function HomePage() {
   const navigate = useNavigate();
@@ -104,7 +107,7 @@ export function HomePage() {
 
   return (
     <Container className="py-5">
-      <Row className="mb-5">
+      <Row className="mb-4">
         <Col>
           <div className="text-center mb-4">
             <div className="d-flex justify-content-center align-items-center gap-3 flex-wrap mb-3">
@@ -122,12 +125,20 @@ export function HomePage() {
               />
             </div>
           </div>
-          <h1 className="display-4 text-center mb-3">
-            TCCD Quiz Trainer
-          </h1>
-          <p className="lead text-center text-muted">
-            Dein Weg zur TYPO3 CMS Certified Developer Zertifizierung
-          </p>
+          <div className="d-flex justify-content-center align-items-center gap-3 mb-3">
+            <div>
+              <h1 className="display-4 text-center mb-2">
+                TCCD Quiz Trainer
+              </h1>
+              <p className="lead text-center text-muted mb-0">
+                Dein Weg zur TYPO3 CMS Certified Developer Zertifizierung
+              </p>
+            </div>
+          </div>
+          {/* Compact Streak Counter */}
+          <div className="d-flex justify-content-center mt-3">
+            <StreakCounter variant="compact" />
+          </div>
         </Col>
       </Row>
 
@@ -153,39 +164,46 @@ export function HomePage() {
         </Row>
       )}
 
+      {/* Streak Heatmap + Stats Grid (nur wenn Statistiken vorhanden) */}
       {stats && stats.totalQuestionsAsked > 0 && (
         <Row className="mb-4 g-3">
-          <Col xs={6} md={3}>
-            <Card className="text-center h-100">
-              <Card.Body>
-                <h3 className="text-primary mb-2">{sessionsCount}</h3>
-                <small className="text-muted">Abgeschlossene Quiz</small>
-              </Card.Body>
-            </Card>
+          {/* Heatmap links */}
+          <Col xs={12} lg={6}>
+            <StreakHeatmap />
           </Col>
-          <Col xs={6} md={3}>
-            <Card className="text-center h-100">
-              <Card.Body>
-                <h3 className="text-primary mb-2">{questionsCount}</h3>
-                <small className="text-muted">Beantwortete Fragen</small>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col xs={6} md={3}>
-            <Card className="text-center h-100">
-              <Card.Body>
-                <h3 className="text-primary mb-2">{successRate}%</h3>
-                <small className="text-muted">Erfolgsrate</small>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col xs={6} md={3}>
-            <Card className="text-center h-100">
-              <Card.Body>
-                <h3 className="text-primary mb-2">{averageScore}%</h3>
-                <small className="text-muted">Durchschnitt</small>
-              </Card.Body>
-            </Card>
+          
+          {/* Stats rechts als 2x2 Grid */}
+          <Col xs={12} lg={6}>
+            <div className="d-flex flex-column gap-3 h-100">
+              <div className="d-flex gap-3 flex-fill">
+                <Card className="text-center flex-fill">
+                  <Card.Body className="d-flex flex-column justify-content-center">
+                    <h3 className="text-primary mb-2">{sessionsCount}</h3>
+                    <small style={{ opacity: 0.7 }}>Abgeschlossene Quiz</small>
+                  </Card.Body>
+                </Card>
+                <Card className="text-center flex-fill">
+                  <Card.Body className="d-flex flex-column justify-content-center">
+                    <h3 className="text-primary mb-2">{questionsCount}</h3>
+                    <small style={{ opacity: 0.7 }}>Beantwortete Fragen</small>
+                  </Card.Body>
+                </Card>
+              </div>
+              <div className="d-flex gap-3 flex-fill">
+                <Card className="text-center flex-fill">
+                  <Card.Body className="d-flex flex-column justify-content-center">
+                    <h3 className="text-primary mb-2">{successRate}%</h3>
+                    <small style={{ opacity: 0.7 }}>Erfolgsrate</small>
+                  </Card.Body>
+                </Card>
+                <Card className="text-center flex-fill">
+                  <Card.Body className="d-flex flex-column justify-content-center">
+                    <h3 className="text-primary mb-2">{averageScore}%</h3>
+                    <small style={{ opacity: 0.7 }}>Durchschnitt</small>
+                  </Card.Body>
+                </Card>
+              </div>
+            </div>
           </Col>
         </Row>
       )}
@@ -207,30 +225,11 @@ export function HomePage() {
                 </Button>
               </Card.Header>
               <Card.Body>
-                <Row className="g-2">
+                <Row className="g-3">
                   {recentAchievements.map(achievement => (
-                    <Col key={achievement.id} xs={12} sm={4}>
-                      <div 
-                        className="d-flex align-items-center p-2 border rounded"
-                        style={{ 
-                          backgroundColor: 'var(--bs-light)',
-                          cursor: 'pointer'
-                        }}
-                        onClick={() => navigate('/trophies')}
-                      >
-                        <div style={{ fontSize: '2rem' }} className="me-3">
-                          {achievement.icon}
-                        </div>
-                        <div className="flex-grow-1">
-                          <strong className="d-block" style={{ fontSize: '0.9rem' }}>
-                            {achievement.name}
-                          </strong>
-                          <small className="text-muted">
-                            {achievement.unlockedAt && 
-                              new Date(achievement.unlockedAt).toLocaleDateString('de-DE')
-                            }
-                          </small>
-                        </div>
+                    <Col key={achievement.id} xs={12} sm={6} md={4}>
+                      <div onClick={() => navigate('/trophies')} style={{ cursor: 'pointer' }}>
+                        <AchievementBadge achievement={achievement} size="medium" />
                       </div>
                     </Col>
                   ))}

@@ -85,6 +85,7 @@ export function TimeTrendChart({ sessions }: TimeTrendChartProps) {
     <Card>
       <Card.Header>
         <h5 className="mb-0">📈 Zeit-Trend & Lernfortschritt</h5>
+        <small style={{ opacity: 0.7 }}>Durchschnittliche Zeit pro Frage in Sekunden</small>
       </Card.Header>
       <Card.Body>
         {improvement && (
@@ -106,8 +107,8 @@ export function TimeTrendChart({ sessions }: TimeTrendChartProps) {
         {/* Simple Trend Visualization */}
         <div className="mb-3">
           <div className="d-flex justify-content-between mb-2">
-            <small className="text-muted">Älteste Sessions</small>
-            <small className="text-muted">Neueste Sessions</small>
+            <small style={{ opacity: 0.7 }}>Älteste Sessions</small>
+            <small style={{ opacity: 0.7 }}>Neueste Sessions</small>
           </div>
           <div style={{ 
             display: 'flex', 
@@ -160,23 +161,23 @@ export function TimeTrendChart({ sessions }: TimeTrendChartProps) {
         <div className="border-top pt-3">
           <div className="row g-2 text-center small">
             <div className="col-4">
-              <div className="text-muted">Durchschnitt</div>
+              <div style={{ opacity: 0.7 }}>Durchschnitt</div>
               <strong>{(trendData.reduce((sum, d) => sum + d.avgTime, 0) / trendData.length).toFixed(0)}s</strong>
             </div>
             <div className="col-4">
-              <div className="text-muted">Schnellste</div>
+              <div style={{ opacity: 0.7 }}>Schnellste</div>
               <strong className="text-success">{minTime.toFixed(0)}s</strong>
             </div>
             <div className="col-4">
-              <div className="text-muted">Langsamste</div>
+              <div style={{ opacity: 0.7 }}>Langsamste</div>
               <strong className="text-warning">{maxTime.toFixed(0)}s</strong>
             </div>
           </div>
         </div>
 
         <div className="mt-3 pt-3 border-top">
-          <small className="text-muted">
-            <strong>Legende:</strong> Balkenhöhe = Antwortzeit · Farbe = Erfolgsrate
+          <small style={{ opacity: 0.7 }}>
+            <strong>Legende:</strong> Balkenhöhe = Antwortzeit (Sek/Frage) · Farbe = Erfolgsrate
             <br />
             🟢 Grün ≥70% · 🟡 Gelb ≥50% · 🔴 Rot &lt;50%
           </small>

@@ -6,6 +6,7 @@ import { useCountUp } from '../hooks/useCountUp';
 import { AnimatedProgressBar } from '../components/AnimatedProgressBar';
 import { TimeTrendChart } from '../components/TimeTrendChart';
 import { useNavigate } from 'react-router-dom';
+import { StreakCounter } from '../components/StreakCounter';
 
 const SESSIONS_PER_PAGE = 10;
 
@@ -154,6 +155,12 @@ export function StatsPage() {
   const endIndex = startIndex + SESSIONS_PER_PAGE;
   const currentSessions = filteredSessions.slice(startIndex, endIndex);
 
+  // Berechne den Gesamtdurchschnitt (Sek/Frage) aller abgeschlossenen Sessions
+  const completedSessions = allSessions.filter(s => s.completedAt && s.averageTimePerQuestion);
+  const globalAverageTime = completedSessions.length > 0
+    ? completedSessions.reduce((sum, s) => sum + (s.averageTimePerQuestion || 0), 0) / completedSessions.length
+    : 0;
+
   const renderPagination = () => {
     if (totalPages <= 1) return null;
 
@@ -228,6 +235,22 @@ export function StatsPage() {
 
   return (
     <Container className="py-4">
+      {/* Custom Pagination Styles */}
+      <style>
+        {`
+          .pagination .page-item.active .page-link {
+            background-color: var(--bs-primary);
+            border-color: var(--bs-primary);
+            color: #ffffff !important;
+            font-weight: bold;
+          }
+          
+          [data-bs-theme="dark"] .pagination .page-item.active .page-link {
+            color: #000000 !important;
+          }
+        `}
+      </style>
+      
       <Row className="mb-4">
         <Col>
           <h2>📊 Deine Lernstatistiken</h2>
@@ -250,6 +273,13 @@ export function StatsPage() {
         </Row>
       ) : (
         <>
+          {/* Streak-Übersicht (immer wenn Sessions existieren) */}
+          <Row className="mb-4">
+            <Col>
+              <StreakCounter variant="full" />
+            </Col>
+          </Row>
+
           {/* Gesamt-Übersicht (nur wenn abgeschlossene Sessions existieren) */}
           {hasCompletedSessions && (
             <Row className="mb-4 g-3">
@@ -499,6 +529,7 @@ export function StatsPage() {
                               <th>Datum</th>
                               <th>Modus</th>
                               <th>Level</th>
+                              <th>Dauer</th>
                               <th>Ergebnis</th>
                               <th>Aktionen</th>
                             </tr>
@@ -546,14 +577,37 @@ export function StatsPage() {
                                        session.difficulty === 'medium' ? 'Mittel' : 'Schwer'}
                                     </Badge>
                                   </td>
+                                  <td style={{ backgroundColor: 'inherit', whiteSpace: 'nowrap' }}>
+                                    {session.completedAt && session.totalTimeSpent && session.averageTimePerQuestion ? (
+                                      <>
+                                        <div>
+                                          {Math.floor(session.totalTimeSpent / 60)}:{String(session.totalTimeSpent % 60).padStart(2, '0')} Min
+                                        </div>
+                                        <small style={{ opacity: 0.7 }}>
+                                          Ø {session.averageTimePerQuestion.toFixed(0)}s/Frage
+                                          {globalAverageTime > 0 && (
+                                            <span
+                                              style={{
+                                                marginLeft: '4px',
+                                                color: session.averageTimePerQuestion > globalAverageTime ? '#dc3545' : '#198754'
+                                              }}
+                                              title={`Durchschnitt: ${globalAverageTime.toFixed(0)}s/Frage`}
+                                            >
+                                              {session.averageTimePerQuestion > globalAverageTime ? '↑' : '↓'}
+                                            </span>
+                                          )}
+                                        </small>
+                                      </>
+                                    ) : (
+                                      <span style={{ opacity: 0.7 }}>-</span>
+                                    )}
+                                  </td>
                                   <td style={{ backgroundColor: 'inherit' }}>
                                     {session.completedAt ? (
                                       <span className="text-nowrap">
                                         {session.correctAnswers} / {session.totalQuestions}
                                         <br className="d-md-none" />
-                                        <span className="text-muted">
-                                          ({percentage.toFixed(1)}%)
-                                        </span>
+                                        <span className="text-muted"> ({percentage.toFixed(1)}%)</span>
                                       </span>
                                     ) : (
                                       <span className="text-muted text-nowrap">
@@ -595,8 +649,7 @@ export function StatsPage() {
                         <div className="mt-3">
                           {renderPagination()}
                           <p className="text-center text-muted small mt-2 mb-0">
-                            Seite {currentPage} von {totalPages} 
-                            ({filteredSessions.length} Session{filteredSessions.length !== 1 ? 's' : ''})
+                            Seite {currentPage} von {totalPages} ({filteredSessions.length} Session{filteredSessions.length !== 1 ? 's' : ''})
                           </p>
                         </div>
                       )}

@@ -1,4 +1,4 @@
-import { Container, Row, Col, Card, Nav, Badge, ProgressBar } from 'react-bootstrap';
+import { Container, Row, Col, Card, Badge, ProgressBar } from 'react-bootstrap';
 import { useState, useEffect } from 'react';
 import { Achievement } from '../db/database';
 import { getAllAchievements, getUserProgress } from '../utils/achievementLogic';
@@ -83,7 +83,7 @@ export function AchievementsPage() {
       <Row className="mb-4">
         <Col>
           <h2>🏆 Trophäen</h2>
-          <p className="text-muted">Sammle Erfolge und verfolge deinen Lernfortschritt</p>
+          <p style={{ opacity: 0.7 }}>Sammle Erfolge und verfolge deinen Lernfortschritt</p>
         </Col>
       </Row>
 
@@ -101,22 +101,22 @@ export function AchievementsPage() {
                     style={{ height: '30px', fontSize: '1rem' }}
                   />
                   <div className="d-flex justify-content-between mt-2">
-                    <small className="text-muted">
+                    <small style={{ opacity: 0.7 }}>
                       {unlockedCount} freigeschaltet
                     </small>
-                    <small className="text-muted">
+                    <small style={{ opacity: 0.7 }}>
                       {completionPercentage.toFixed(1)}% abgeschlossen
                     </small>
                   </div>
                 </Col>
                 <Col md={4} className="text-center">
                   <div className="mb-2">
-                    <h3 className="mb-0">{userProgress?.currentStreak || 0}🔥</h3>
-                    <small className="text-muted">Aktueller Streak</small>
+                    <h3 className="mb-0">{userProgress?.currentStreak || 0}&nbsp;🔥</h3>
+                    <small style={{ opacity: 0.7 }}>Aktueller Streak</small>
                   </div>
                   <div>
-                    <h3 className="mb-0">{userProgress?.longestStreak || 0}👑</h3>
-                    <small className="text-muted">Längster Streak</small>
+                    <h3 className="mb-0">{userProgress?.longestStreak || 0}&nbsp;👑</h3>
+                    <small style={{ opacity: 0.7 }}>Längster Streak</small>
                   </div>
                 </Col>
               </Row>
@@ -133,60 +133,46 @@ export function AchievementsPage() {
               <Row>
                 <Col md={6} className="mb-3 mb-md-0">
                   <strong className="d-block mb-2">Kategorie</strong>
-                  <Nav variant="pills" className="flex-wrap">
-                    <Nav.Item>
-                      <Nav.Link 
-                        active={filterCategory === 'all'}
-                        onClick={() => setFilterCategory('all')}
-                        className="py-1 px-2 me-1 mb-1"
-                      >
-                        Alle
-                      </Nav.Link>
-                    </Nav.Item>
+                  <div className="d-flex flex-wrap gap-2">
+                    <button
+                      className={`btn btn-sm ${filterCategory === 'all' ? 'btn-primary' : 'btn-outline-secondary'}`}
+                      onClick={() => setFilterCategory('all')}
+                    >
+                      Alle
+                    </button>
                     {(['streak', 'quantity', 'quality', 'category', 'speed', 'endurance', 'comeback'] as Achievement['category'][]).map(cat => (
-                      <Nav.Item key={cat}>
-                        <Nav.Link 
-                          active={filterCategory === cat}
-                          onClick={() => setFilterCategory(cat)}
-                          className="py-1 px-2 me-1 mb-1"
-                        >
-                          {categoryIcons[cat]} {categoryNames[cat]}
-                        </Nav.Link>
-                      </Nav.Item>
+                      <button
+                        key={cat}
+                        className={`btn btn-sm ${filterCategory === cat ? 'btn-primary' : 'btn-outline-secondary'}`}
+                        onClick={() => setFilterCategory(cat)}
+                      >
+                        {categoryIcons[cat]} {categoryNames[cat]}
+                      </button>
                     ))}
-                  </Nav>
+                  </div>
                 </Col>
                 <Col md={6}>
                   <strong className="d-block mb-2">Status</strong>
-                  <Nav variant="pills">
-                    <Nav.Item>
-                      <Nav.Link 
-                        active={filterStatus === 'all'}
-                        onClick={() => setFilterStatus('all')}
-                        className="py-1 px-3 me-2"
-                      >
-                        Alle
-                      </Nav.Link>
-                    </Nav.Item>
-                    <Nav.Item>
-                      <Nav.Link 
-                        active={filterStatus === 'unlocked'}
-                        onClick={() => setFilterStatus('unlocked')}
-                        className="py-1 px-3 me-2"
-                      >
-                        Freigeschaltet
-                      </Nav.Link>
-                    </Nav.Item>
-                    <Nav.Item>
-                      <Nav.Link 
-                        active={filterStatus === 'locked'}
-                        onClick={() => setFilterStatus('locked')}
-                        className="py-1 px-3"
-                      >
-                        Gesperrt
-                      </Nav.Link>
-                    </Nav.Item>
-                  </Nav>
+                  <div className="d-flex flex-wrap gap-2">
+                    <button
+                      className={`btn btn-sm ${filterStatus === 'all' ? 'btn-primary' : 'btn-outline-secondary'}`}
+                      onClick={() => setFilterStatus('all')}
+                    >
+                      Alle
+                    </button>
+                    <button
+                      className={`btn btn-sm ${filterStatus === 'unlocked' ? 'btn-primary' : 'btn-outline-secondary'}`}
+                      onClick={() => setFilterStatus('unlocked')}
+                    >
+                      Freigeschaltet
+                    </button>
+                    <button
+                      className={`btn btn-sm ${filterStatus === 'locked' ? 'btn-primary' : 'btn-outline-secondary'}`}
+                      onClick={() => setFilterStatus('locked')}
+                    >
+                      Gesperrt
+                    </button>
+                  </div>
                 </Col>
               </Row>
             </Card.Body>
@@ -230,8 +216,8 @@ export function AchievementsPage() {
           <Col>
             <Card>
               <Card.Body className="text-center py-5">
-                <h5 className="text-muted">Keine Trophäen gefunden</h5>
-                <p className="text-muted mb-0">
+                <h5 style={{ opacity: 0.7 }}>Keine Trophäen gefunden</h5>
+                <p style={{ opacity: 0.7 }} className="mb-0">
                   Ändere deine Filtereinstellungen, um mehr zu sehen.
                 </p>
               </Card.Body>

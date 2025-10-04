@@ -7,6 +7,104 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ---
 
+## [4.2.9] - 2025-10-04
+
+### 🔥 Streak-System & Lernfortschritt-Visualisierung
+
+**🔥 Motivation durch tägliche Lern-Serien & Aktivitäts-Tracking**
+
+**Streak Counter System:**
+- 🔥 **Zwei Anzeigevarianten**:
+    - **Compact**: Kompakte Ansicht auf HomePage unter dem Header
+    - **Full**: Detaillierte Card-Ansicht in Statistiken
+- 📊 **Funktionen**:
+    - Aktueller Streak & Rekord-Anzeige
+    - Emoji-Visualisierung (Flammen 🔥 basierend auf Streak-Länge)
+    - Farbcodierte Badges (Warning/Primary/Success/Danger)
+    - Motivations-Texte & Ermutigung
+    - Warnung bei Streak-Gefahr ("Nicht verlieren!")
+- 📍 **Tooltip**: Zeigt Details beim Hover (Aktuell, Rekord, Status)
+- 🏆 **Achievement-Integration**: Streak-Trophies 3, 7, 14, 30, 100 Tage
+
+**GitHub-Style Aktivitäts-Heatmap:**
+- 📅 **Visualisierung**: Letzte 12 Wochen Lernaktivität
+    - 7x12 Grid (Wochentage x Wochen)
+    - Monatslabels (absolute Positionierung, kein Layout-Einfluss)
+    - Wochentags-Labels (Mo, Mi, Fr, So)
+- 🎨 **5 Intensitäts-Level**:
+    - Level 0: Keine Aktivität (Grau)
+    - Level 1-4: 1-5+ Quiz (TYPO3-Orange mit steigender Deckkraft)
+    - Light Mode: `#ff8700` mit 30-100% Opacity
+    - Dark Mode: `#ff9933` (heller) mit 40-100% Opacity
+- 💬 **Tooltips**: Datum + Anzahl absolvierter Quiz
+- 📏 **Legende**: "Weniger - Mehr" mit 5 Beispiel-Zellen
+- 📱 **Mobile-optimiert**: Horizontales Scrollen bei Bedarf
+
+**Zeit-Tracking Erweiterungen:**
+- ⏱️ **Neue "Dauer"-Spalte** in Quiz-Sessions Tabelle:
+    - Gesamtzeit im Format "MM:SS Min" (z.B. "5:32 Min")
+    - Durchschnitt pro Frage ("Ø 40s/Frage")
+- 📉 **Vergleichsindikator**:
+    - ↑ Roter Pfeil: Langsamer als Gesamtdurchschnitt
+    - ↓ Grüner Pfeil: Schneller als Gesamtdurchschnitt
+    - Tooltip zeigt exakten Durchschnittswert
+- 📊 **Globaler Durchschnitt**: Berechnet aus allen abgeschlossenen Sessions
+- 📄 **TimeTrendChart**: Einheit "Sek/Frage" in Header & Legende ergänzt
+
+**Dark Mode Perfektion:**
+- 🎨 **Kontrast-Verbesserungen** in allen Komponenten:
+    - **StreakCounter**: `bg-body-secondary` statt `bg-light`, `opacity: 0.7` statt `text-muted`
+    - **StreakHeatmap**: Labels mit `text-body` + `opacity: 0.6`, helleres Orange im Dark Mode
+    - **HomePage**: Achievement-Cards mit `bg-body-secondary` & optimierter Opacity
+    - **Trophäen-Seite**: Filter als Buttons statt Nav Pills (klare Farben)
+    - **Pagination**: Weiße Schrift (Light) / Schwarze Schrift (Dark) auf Orange
+- 🖘️ **Einheitliche Opacity-Werte**: `0.6-0.7` statt Bootstrap `text-muted` Klasse
+- ✅ **Theme-spezifisches CSS**: `[data-bs-theme="light/dark"]` Selektoren
+
+**Layout-Optimierungen:**
+- 📏 **HomePage 50/50 Layout**:
+    - Heatmap: 50% Breite (statt 66%)
+    - Stats-Grid: 50% Breite als 2x2 Flexbox (statt Bootstrap Grid)
+    - Beide Bereiche exakt gleich hoch mit `h-100` + `flex-fill`
+- 🎲 **Achievement-Cards auf HomePage**:
+    - Nutzt `AchievementBadge` Komponente (wie auf Trophäen-Seite)
+    - Zeigt Icon, Name, Beschreibung, Kategorie-Badge, Datum
+    - Farbiger Rahmen je nach Kategorie
+    - Grid: 1 Spalte (Mobile) / 2 Spalten (Tablet) / 3 Spalten (Desktop)
+- 🔘 **Trophäen-Filter**: Button-Chips statt Nav Pills für bessere Lesbarkeit
+    - Aktiv: `btn-primary` (Orange)
+    - Inaktiv: `btn-outline-secondary`
+    - Flexbox mit `gap-2` für konsistente Abstände
+
+**Technische Details:**
+- 🏛️ **Neue Komponenten**:
+    - `StreakCounter.tsx`: Zwei Varianten (compact/full)
+    - `StreakHeatmap.tsx`: GitHub-Style Heatmap mit Monatslabels
+- 🛠️ **Utility-Funktionen**:
+    - `getMonthLabelForWeek()`: Intelligente Monatslabel-Logik
+    - Globaler Durchschnitt-Berechnung in StatsPage
+- 🎨 **CSS-Optimierungen**:
+    - Custom Pagination Styles für beide Themes
+    - Heatmap-Farben theme-spezifisch
+    - Absolute Positionierung für Monatslabels
+- 📊 **Datenbank**: Nutzt bestehende `UserProgress` (currentStreak, longestStreak)
+
+**Bug Fixes:**
+- 🐛 **TypeScript**: Ungenutzte Imports entfernt (`Nav`, `lastActivity`)
+- 🐛 **Heatmap Monatslabels**: Fehlerhafte Logik durch intelligente Prüfung ersetzt
+- 🐛 **Heatmap Abstand**: Labels mit absoluter Positionierung (kein Layout-Einfluss)
+- 🐛 **Pagination Lesbarkeit**: Kontrast in beiden Modi optimiert
+- 🐛 **Stats Flexbox**: Pure Flexbox statt Bootstrap Grid für exakte Höhen
+
+**UX-Verbesserungen:**
+- 🚀 **Motivations-System**: Tägliche Erinnerung durch Streak-Counter
+- 📈 **Visuelle Fortschritte**: Heatmap zeigt Lernkonsistenz auf einen Blick
+- ⏱️ **Geschwindigkeits-Tracking**: Vergleich mit eigenem Durchschnitt
+- 🎨 **Professionelles Design**: Konsistente Farben & Kontraste in beiden Themes
+- 📱 **Mobile-First**: Alle neuen Features responsive optimiert
+
+---
+
 ## [4.1.0] - 2025-10-04
 
 ### 🏆 Gamification & Trophäen-System
